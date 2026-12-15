@@ -28,7 +28,11 @@
   // Returns [{id,subject,topic,question,options,answer,explanation}] with answer remapped.
   function buildPaper(bank, opts) {
     var rng = seededRng(opts.seed);
-    var pool = bank.filter(function (q) { return !opts.subject || q.subject === opts.subject; });
+    var pool = bank.filter(function (q) {
+      return (!opts.subject || q.subject === opts.subject) &&
+        (!opts.chapter || (q.chapter || q.topic || 'সাধারণ') === opts.chapter) &&
+        (!opts.difficulty || q.difficulty === opts.difficulty);
+    });
     var picked;
     if (opts.balanced && !opts.subject) {
       // round-robin across subjects so a model test covers every subject
@@ -52,7 +56,9 @@
     return picked.map(function (q) {
       var order = shuffle(q.options.map(function (_, i) { return i; }), rng);
       return {
-        id: q.id, subject: q.subject, topic: q.topic || 'সাধারণ', question: q.question,
+        id: q.id, subject: q.subject, topic: q.topic || q.chapter || 'সাধারণ',
+        chapter: q.chapter || q.topic || 'সাধারণ', difficulty: q.difficulty || 'মাঝারি',
+        marks: q.marks || 1, question: q.question,
         options: order.map(function (oi) { return q.options[oi]; }),
         answer: order.indexOf(q.answer), explanation: q.explanation || ''
       };
@@ -70,11 +76,11 @@
       else if (a === q.answer) { correct++; bySubject[q.subject].correct++; }
       else {
         wrong++; bySubject[q.subject].wrong++;
-        var key = q.subject + '|' + q.topic;
-        if (!weakMap[key]) weakMap[key] = { subject: q.subject, topic: q.topic, missed: 0, total: 0 };
+        var key = q.subject + '|' + (q.chapter || q.topic);
+        if (!weakMap[key]) weakMap[key] = { subject: q.subject, topic: q.chapter || q.topic, missed: 0, total: 0 };
         weakMap[key].missed++;
       }
-      var k2 = q.subject + '|' + q.topic;
+      var k2 = q.subject + '|' + (q.chapter || q.topic);
       if (weakMap[k2]) weakMap[k2].total++;
     });
     var totalMarks = Math.round(paper.length * marksPerQ * 100) / 100;
@@ -118,6 +124,22 @@
   var bank = window.ILMPATH_QUESTION_BANK || [];
   var subjects = [];
   bank.forEach(function (q) { if (subjects.indexOf(q.subject) < 0) subjects.push(q.subject); });
+  function chaptersOf(subject) {
+    var list = [];
+    bank.forEach(function (q) {
+      if (q.subject === subject) {
+        var c = q.chapter || q.topic || 'সাধারণ';
+        if (list.indexOf(c) < 0) list.push(c);
+      }
+    });
+    return list;
+  }
+  function chapterCount(subject, chapter, difficulty) {
+    return bank.filter(function (q) {
+      return q.subject === subject && (q.chapter || q.topic || 'সাধারণ') === chapter &&
+        (!difficulty || q.difficulty === difficulty);
+    }).length;
+  }
   var ATTEMPTS_KEY = 'ilmpath_exam_attempts';
   function bn(n) { return String(n).replace(/\d/g, function (d) { return '০১২৩৪৫৬৭৮৯'[d]; }); }
   function fmt(n) { var s = (Math.round(n * 100) / 100).toString(); return bn(s); }
@@ -129,10 +151,12 @@
     daily: { icon: '🌅', title: 'Daily Quiz — আজকের কুইজ', count: 10, minutes: 10, marksPerQ: 1,
       desc: 'প্রতিদিন নতুন ১০টি প্রশ্ন (সব বিষয় মিশিয়ে)। একই দিনে সবার জন্য একই সেট।' },
     subject: { icon: '📚', title: 'বিষয়ভিত্তিক টেস্ট', count: 8, minutes: 8, marksPerQ: 1,
-      desc: 'একটি বিষয়ের সব প্রশ্ন। অধ্যায়ভিত্তিক প্রশ্ন ব্যাংকে যোগ হচ্ছে — এখন বিষয়ভিত্তিক।' },
+      desc: 'একটি বিষয় থেকে ৮টি প্রশ্ন।' },
+    chapter: { icon: '📖', title: 'Chapter Test — অধ্যায়ভিত্তিক টেস্ট', count: 8, minutes: 8, marksPerQ: 1,
+      desc: 'বিষয় ও অধ্যায় বেছে সেই অধ্যায়ের প্রশ্নে টেস্ট দাও। চাইলে কঠিনতার স্তরও বেছে নাও।' },
     model: { icon: '📝', title: 'Full Model Test', count: 30, minutes: 30, marksPerQ: 1, balanced: true,
       desc: 'সব বিষয় থেকে সমানভাবে ৩০টি প্রশ্ন, আসল পরীক্ষার মতো টাইমারসহ।' },
-    marks100: { icon: '💯', title: '১০০ নম্বরের মডেল টেস্ট', count: 64, minutes: 60, totalMarks: 100, balanced: true,
+    marks100: { icon: '💯', title: '১০০ নম্বরের মডেল টেস্ট', count: 9999, minutes: 60, totalMarks: 100, balanced: true,
       desc: 'প্রশ্নব্যাংকের সব প্রশ্নে মোট ১০০ নম্বর (প্রশ্ন অনুযায়ী ভাগ করে)।' }
   };
 
@@ -149,17 +173,27 @@
       var extra = key === 'marks100'
         ? '<br>সৎ হিসাব: ব্যাংকে এখন ' + bn(bank.length) + 'টি প্রশ্ন, তাই প্রতি প্রশ্নে ' + fmt(100 / bank.length) + ' নম্বর করে মোট ১০০।'
         : '';
-      var subjSel = key === 'subject'
-        ? '<select id="subjectSel" style="padding:10px;border:1.5px solid var(--line);border-radius:12px;font-family:inherit;margin:8px 0;width:100%">' +
+      var selStyle = 'padding:10px;border:1.5px solid var(--line);border-radius:12px;font-family:inherit;margin:8px 0;width:100%';
+      var subjSel = '';
+      if (key === 'subject') {
+        subjSel = '<select id="subjectSel" style="' + selStyle + '">' +
           subjects.map(function (s) {
             var c = bank.filter(function (q) { return q.subject === s; }).length;
             return '<option value="' + esc(s) + '">' + esc(s) + ' (' + bn(c) + 'টি প্রশ্ন)</option>';
-          }).join('') + '</select>'
-        : '';
+          }).join('') + '</select>';
+      } else if (key === 'chapter') {
+        subjSel = '<select id="chSubjectSel" style="' + selStyle + '">' +
+          subjects.map(function (s) { return '<option value="' + esc(s) + '">' + esc(s) + '</option>'; }).join('') + '</select>' +
+          '<select id="chapterSel" style="' + selStyle + '"></select>' +
+          '<select id="difficultySel" style="' + selStyle + '">' +
+          '<option value="">সব স্তর (সহজ+মাঝারি+কঠিন)</option><option value="সহজ">সহজ</option>' +
+          '<option value="মাঝারি">মাঝারি</option><option value="কঠিন">কঠিন</option></select>' +
+          '<p id="chapterInfo" style="color:var(--mut);font-size:13px;line-height:1.7"></p>';
+      }
       return '<div class="bar"><b style="font-size:17px">' + m.icon + ' ' + m.title + '</b>' +
         (key === 'daily' && dailyDone ? ' <span class="tag">আজ দেওয়া হয়েছে ✅</span>' : '') +
         '<p style="color:var(--mut);font-size:14px;line-height:1.7;margin-top:6px">' + m.desc + extra + '</p>' +
-        '<p style="font-size:14px;margin-top:6px">❓ ' + bn(count) + 'টি প্রশ্ন · 🏆 ' + fmt(marks) + ' নম্বর · ⏱️ ' + bn(m.minutes) + ' মিনিট</p>' +
+        '<p style="font-size:14px;margin-top:6px">❓ ' + (key === 'chapter' ? 'সর্বোচ্চ ' : '') + bn(count) + 'টি প্রশ্ন · 🏆 ' + fmt(marks) + ' নম্বর · ⏱️ ' + bn(m.minutes) + ' মিনিট</p>' +
         subjSel +
         '<button class="btn" data-start="' + key + '" style="margin-top:10px">▶️ শুরু করো</button></div>';
     }).join('');
@@ -195,19 +229,46 @@
     document.querySelectorAll('[data-start]').forEach(function (b) {
       b.addEventListener('click', function () { startExam(b.getAttribute('data-start')); });
     });
+    function fillChapters() {
+      var sub = $('chSubjectSel').value;
+      $('chapterSel').innerHTML = chaptersOf(sub).map(function (c) {
+        return '<option value="' + esc(c) + '">' + esc(c) + ' (' + bn(chapterCount(sub, c, '')) + 'টি প্রশ্ন)</option>';
+      }).join('');
+      chapterInfo();
+    }
+    function chapterInfo() {
+      var n = chapterCount($('chSubjectSel').value, $('chapterSel').value, $('difficultySel').value);
+      $('chapterInfo').textContent = n
+        ? 'এই অধ্যায়ে ' + bn(n) + 'টি প্রশ্ন আছে — টেস্টে সর্বোচ্চ ' + bn(Math.min(8, n)) + 'টি আসবে।'
+        : 'এই স্তরে এই অধ্যায়ে প্রশ্ন নেই — অন্য স্তর বা "সব স্তর" বেছে নাও।';
+    }
+    if ($('chSubjectSel')) {
+      fillChapters();
+      $('chSubjectSel').addEventListener('change', fillChapters);
+      $('chapterSel').addEventListener('change', chapterInfo);
+      $('difficultySel').addEventListener('change', chapterInfo);
+    }
   }
 
   function startExam(modeKey) {
     var m = MODES[modeKey];
-    var subject = modeKey === 'subject' ? $('subjectSel').value : null;
-    var pool = subject ? bank.filter(function (q) { return q.subject === subject; }) : bank;
+    var subject = modeKey === 'subject' ? $('subjectSel').value
+      : modeKey === 'chapter' ? $('chSubjectSel').value : null;
+    var chapter = modeKey === 'chapter' ? $('chapterSel').value : null;
+    var difficulty = modeKey === 'chapter' ? ($('difficultySel').value || null) : null;
+    var pool = bank.filter(function (q) {
+      return (!subject || q.subject === subject) &&
+        (!chapter || (q.chapter || q.topic || 'সাধারণ') === chapter) &&
+        (!difficulty || q.difficulty === difficulty);
+    });
+    if (!pool.length) { alert('এই অধ্যায়/স্তরে প্রশ্ন নেই। অন্য স্তর বেছে নাও।'); return; }
     var count = Math.min(m.count, pool.length);
     var marksPerQ = m.totalMarks ? m.totalMarks / count : m.marksPerQ;
     var seed = modeKey === 'daily' ? dateSeed() : Math.floor(Math.random() * 1e9);
-    var paper = buildPaper(bank, { subject: subject, count: count, seed: seed, balanced: !!m.balanced });
+    var paper = buildPaper(bank, { subject: subject, chapter: chapter, difficulty: difficulty, count: count, seed: seed, balanced: !!m.balanced });
     state = {
       mode: modeKey, subject: subject,
-      title: m.title + (subject ? ' — ' + subject : ''),
+      title: m.title + (subject ? ' — ' + subject : '') + (chapter ? ' · ' + chapter : '') + (difficulty ? ' (' + difficulty + ')' : ''),
       paper: paper, answers: paper.map(function () { return null; }),
       current: 0, marksPerQ: marksPerQ,
       negative: $('negToggle').checked ? 0.25 : 0,
