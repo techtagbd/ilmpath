@@ -1,0 +1,47 @@
+<!DOCTYPE html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>কোর্স প্লেয়ার | IlmPath ইলমপাথ</title><link rel="stylesheet" href="style.css"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><meta name="theme-color" content="#1663ff"><style>
+.player{aspect-ratio:16/9;width:100%;border:0;border-radius:16px;background:#000}
+.lesson{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:12px;margin:8px 0;font-family:inherit;cursor:pointer;font-size:14px;line-height:1.6}
+.lesson.on{border-color:var(--blue);outline:2px solid #1663ff33} .lesson.done{opacity:.75}
+.bar{height:10px;background:#dbe7ff;border-radius:99px;overflow:hidden} .bar i{display:block;height:100%;background:var(--blue);width:0}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0} .ccard{background:#fff;border-radius:16px;padding:18px 14px;box-shadow:0 4px 14px #1663ff14}
+</style></head><body><header><a class="logo" href="index.html">IlmPath <small>ইলমপাথ</small></a><nav class="top"><a href="courses.html">কোর্স</a><a href="lessons.html">ভিডিও ক্লাস</a><a href="practice.html">প্র্যাকটিস</a><a href="exam.html">পরীক্ষা</a><a href="resources.html">রিসোর্স</a><a href="dashboard.html">ড্যাশবোর্ড</a><a class="keep btn" href="login.html">লগইন</a></nav></header><main class="wrap" id="app"><p>লোড হচ্ছে…</p></main>
+<script src="courses-data.js"></script><script src="config.js"></script><script src="auth.js"></script>
+<script>
+var q=new URLSearchParams(location.search), slug=q.get('course');
+var course=(window.ILMPATH_COURSES||[]).find(function(c){return c.slug===slug})||window.ILMPATH_COURSES[0];
+var subj=(window.ILMPATH_SUBJECTS||[]).find(function(s){return s.slug===course.subject})||{};
+var key='ilmpath-progress-'+course.slug, state={done:{},last:0};
+try{state=Object.assign(state,JSON.parse(localStorage.getItem(key)||'{}'))}catch(e){}
+var cur=Math.min(state.last||0,course.lessons.length-1), yt=null;
+function save(){state.last=cur;try{localStorage.setItem(key,JSON.stringify(state))}catch(e){}
+ if(window.IlmAuth&&IlmAuth.getSupabaseClient){IlmAuth.getSupabaseClient().then(function(sb){if(!sb)return;Promise.resolve(IlmAuth.getUser()).then(function(u){if(!u)return;sb.from('progress').upsert({user_id:u.id,lesson_id:course.slug+':'+cur,status:state.done[cur]?'completed':'in_progress',percent:Math.round(Object.keys(state.done).length/course.lessons.length*100)}).then(function(){},function(){})})}).catch(function(){})}}
+function pct(){return Math.round(Object.keys(state.done).filter(function(k){return state.done[k]}).length/course.lessons.length*100)}
+function render(){
+ var l=course.lessons[cur];
+ document.getElementById('app').innerHTML=
+ '<p><a href="courses.html#'+course.subject+'">← সব কোর্স</a></p>'+
+ '<h2 class="sec">'+subj.icon+' '+course.title+'</h2>'+
+ '<p style="color:var(--mut);line-height:1.7">👨‍🏫 <b>'+course.teacher+'</b> · '+course.channel+' · '+course.lessons.length+'টি ক্লাস · <a href="'+course.source+'" target="_blank" rel="noopener" style="color:var(--blue)">মূল উৎস (YouTube)</a></p>'+
+ '<div class="bar" style="margin:12px 0"><i style="width:'+pct()+'%"></i></div><p><b>প্রগ্রেস: '+pct()+'%</b> ('+Object.keys(state.done).length+'/'+course.lessons.length+' সম্পন্ন)</p>'+
+ '<h3 style="margin:16px 0 10px">▶️ ক্লাস '+(cur+1)+': '+l.title+'</h3>'+
+ '<div id="ytwrap"><iframe class="player" id="ytframe" src="https://www.youtube-nocookie.com/embed/'+l.id+'?rel=0&enablejsapi=1" title="'+l.title.replace(/"/g,'')+'" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>'+
+ '<div class="row"><button class="btn ghost" id="prev">← আগের ক্লাস</button><button class="btn" id="done">'+(state.done[cur]?'✅ সম্পন্ন (আবার চাপলে বাতিল)':'✔️ এই ক্লাস সম্পন্ন')+'</button><button class="btn ghost" id="next">পরের ক্লাস →</button>'+
+ '<a class="btn ghost" href="notes/'+course.subject+'.pdf" download>📄 '+subj.name+' নোট PDF ডাউনলোড</a></div>'+
+ '<h3 class="sec">📋 ক্লাস তালিকা</h3>'+course.lessons.map(function(x,i){
+   return '<button class="lesson'+(i===cur?' on':'')+(state.done[i]?' done':'')+'" data-i="'+i+'"><span>'+(state.done[i]?'✅':(i===cur?'▶️':'▫️'))+'</span><span><b>ক্লাস '+(i+1)+'</b><br>'+x.title+'</span></button>'}).join('')+
+ '<p style="color:var(--mut);font-size:13px;line-height:1.7;margin-top:14px">ভিডিওগুলো সংশ্লিষ্ট শিক্ষক/চ্যানেলের নিজস্ব কনটেন্ট; IlmPath-এ শুধু embed করে দেখানো হচ্ছে, ডাউনলোড/পুনঃআপলোড করা হয়নি। ক্লাস শেষ হলে পরের ক্লাস নিজে থেকে আসবে।</p>';
+ document.querySelectorAll('.lesson').forEach(function(b){b.onclick=function(){cur=+b.dataset.i;save();render();window.scrollTo(0,0)}});
+ document.getElementById('prev').onclick=function(){if(cur>0){cur--;save();render()}};
+ document.getElementById('next').onclick=function(){next()};
+ document.getElementById('done').onclick=function(){state.done[cur]=!state.done[cur];if(!state.done[cur])delete state.done[cur];save();render()};
+ loadYT();
+}
+function next(){state.done[cur]=true;if(cur<course.lessons.length-1)cur++;save();render();window.scrollTo(0,0)}
+function loadYT(){
+ if(window.YT&&YT.Player){makePlayer();return}
+ if(!document.getElementById('ytapi')){var s=document.createElement('script');s.id='ytapi';s.src='https://www.youtube.com/iframe_api';document.head.appendChild(s)}
+ window.onYouTubeIframeAPIReady=makePlayer;
+}
+function makePlayer(){try{yt=new YT.Player('ytframe',{events:{onStateChange:function(e){if(e.data===YT.PlayerState.ENDED)next()}}})}catch(e){}}
+render();
+</script><footer><b style="color:var(--blue)">IlmPath ইলমপাথ</b> — জ্ঞানের পথে, সাফল্যের সাথে।<br><a href="courses.html">কোর্স</a> · <a href="practice.html">প্র্যাকটিস</a> · <a href="privacy.html">গোপনীয়তা নীতি</a> · <a href="terms.html">শর্তাবলি</a><br>© ২০২৬ IlmPath</footer><nav class="bottomnav"><a href="index.html"><b>🏠</b>হোম</a><a href="courses.html"><b>🎓</b>কোর্স</a><a href="practice.html"><b>✍️</b>প্র্যাকটিস</a><a href="dashboard.html"><b>📊</b>ড্যাশবোর্ড</a><a href="login.html"><b>👤</b>প্রোফাইল</a></nav><script src="app.js"></script></body></html>
