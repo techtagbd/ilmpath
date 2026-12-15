@@ -1,0 +1,45 @@
+<!DOCTYPE html><html lang="bn"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MCQ প্র্যাকটিস | IlmPath ইলমপাথ</title><meta name="description" content="আলিম স্তরের MCQ প্র্যাকটিস — তাৎক্ষণিক উত্তর ও ব্যাখ্যা">
+<link rel="stylesheet" href="style.css"></head><body>
+<header><a class="logo" href="index.html">IlmPath <small>ইলমপাথ</small></a>
+<nav class="top"><a href="courses.html">কোর্স</a><a href="practice.html">প্র্যাকটিস</a><a href="routine.html">রুটিন</a><a href="dashboard.html">ড্যাশবোর্ড</a>
+<a class="keep btn" href="#" data-beta="লগইন / অ্যাকাউন্ট">লগইন</a></nav></header>
+<main class="wrap">
+<h2 class="sec" style="margin-top:6px">✍️ MCQ প্র্যাকটিস</h2>
+<p style="color:var(--mut);margin-bottom:14px;line-height:1.7">সিলেবাস অনুযায়ী তৈরি অনুশীলনী প্রশ্ন (বোর্ড প্রশ্ন নয়)। উত্তরে ক্লিক করলেই সঠিক উত্তর ও ব্যাখ্যা দেখাবে।</p>
+<div class="score" id="score">স্কোর: ০ / 12 · উত্তর দিয়েছো ০টি</div>
+<div id="quiz"></div>
+<button class="btn" id="reset">🔄 আবার শুরু করো</button>
+<script>
+var QS=[["আল-কুরআন", "সূরা আল-ফাতিহায় মোট কয়টি আয়াত আছে?", ["৫টি", "৬টি", "৭টি", "৮টি"], 2, "সূরা আল-ফাতিহায় ৭টি আয়াত; একে 'সাবআন মিনাল মাসানী' বলা হয় (সূরা হিজর ৮৭)।"], ["আল-হাদিস", "'ইন্নামাল আ'মালু বিননিয়্যাত' — আমল নিয়তের উপর নির্ভরশীল, হাদিসটি কোন গ্রন্থের প্রথম হাদিস?", ["সহিহ মুসলিম", "সহিহ বুখারি", "সুনান আবু দাউদ", "জামে তিরমিজি"], 1, "এটি সহিহ বুখারির ১ নম্বর হাদিস, হযরত উমর (রা.) থেকে বর্ণিত।"], ["আরবি ২য়", "تَعَاوَنُوا শব্দটির সিগাহ কোনটি? (সূরা মায়িদা ২: وَتَعَاوَنُوا عَلَى الْبِرِّ)", ["মাদি", "আমর", "মুদারি", "মাসদার"], 1, "বাবে তাফাউলে মাদি ও আমরের রূপ একই দেখায়; এখানে নির্দেশ অর্থে আমর — 'তোমরা সহযোগিতা করো'।"], ["আরবি ২য়", "كَتَبَ শব্দের মাসদার কোনটি?", ["كِتَاب", "كِتَابَة", "كَاتِب", "مَكْتُوب"], 1, "কাতাবা-এর মাসদার কিতাবাতুন (كِتَابَة); কাতিব ইসমে ফায়িল, মাকতুব ইসমে মাফউল।"], ["ফিকহ", "নামাজে সিজদায়ে সাহু কখন ওয়াজিব হয়?", ["সুন্নত ছুটলে", "ওয়াজিব ছুটলে বা ভুল হলে", "নফল ছুটলে", "প্রতি নামাজে"], 1, "নামাজের কোনো ওয়াজিব ভুলবশত ছুটে গেলে বা দেরি হলে সিজদায়ে সাহু ওয়াজিব হয় (হানাফি মত)।"], ["ইংরেজি", "He ___ to madrasa every day. (right form of verb)", ["go", "goes", "going", "gone"], 1, "Subject third person singular (He) হলে present indefinite-এ verb-এর সঙ্গে s/es যোগ হয়: goes।"], ["ইংরেজি", "He said, “I am busy.” — indirect speech কোনটি?", ["He said that he is busy.", "He said that he was busy.", "He said that I was busy.", "He told busy."], 1, "Reporting verb past (said) হলে reported speech-এর tense এক ধাপ পেছায়: am → was, I → he।"], ["বাংলা", "'অপরিচিতা' গল্পের লেখক কে?", ["কাজী নজরুল ইসলাম", "রবীন্দ্রনাথ ঠাকুর", "শরৎচন্দ্র চট্টোপাধ্যায়", "মানিক বন্দ্যোপাধ্যায়"], 1, "'অপরিচিতা' রবীন্দ্রনাথ ঠাকুরের বিখ্যাত ছোটগল্প; নায়িকা কল্যাণী, বর্ণনাকারী অনুপম।"], ["ICT", "দশমিক সংখ্যা (58)₁₀-এর বাইনারি মান কোনটি?", ["111010", "110110", "101110", "111100"], 0, "58 = 32+16+8+2 → বাইনারিতে 111010।"], ["ICT", "কোনটি ওয়েব পেজ তৈরির markup language?", ["Python", "HTML", "SQL", "Java"], 1, "HTML (HyperText Markup Language) দিয়ে ওয়েব পেজের কাঠামো তৈরি হয়।"], ["আল-কুরআন", "কুরআন মাজিদে মোট কয়টি সূরা আছে?", ["১১০টি", "১১৪টি", "১২০টি", "৯৯টি"], 1, "কুরআন মাজিদে মোট ১১৪টি সূরা আছে।"], ["ফিকহ", "যাকাত ফরজ হওয়ার জন্য সম্পদ কতদিন থাকতে হয়?", ["৬ মাস", "এক চন্দ্র বছর (হাওল)", "২ বছর", "কোনো শর্ত নেই"], 1, "নিসাব পরিমাণ সম্পদ এক চন্দ্র বছর (হাওল) অতিবাহিত হলে যাকাত ফরজ হয়।"]];
+var done=0,score=0;
+function bn(n){return String(n).replace(/\d/g,function(d){return '০১২৩৪৫৬৭৮৯'[d]})}
+function render(){
+ done=0;score=0;upd();
+ document.getElementById('quiz').innerHTML=QS.map(function(q,qi){
+  return '<div class="q"><div class="meta">'+q[0]+' · প্রশ্ন '+bn(qi+1)+'</div><h3>'+q[1]+'</h3>'+
+   q[2].map(function(o,oi){return '<button class="opt" data-q="'+qi+'" data-o="'+oi+'">'+'কখগঘ'[oi]+'. '+o+'</button>'}).join('')+
+   '<div class="expl" id="ex'+qi+'">💡 '+q[4]+'</div></div>'}).join('');
+ document.querySelectorAll('.opt').forEach(function(b){b.addEventListener('click',function(){
+   var qi=+b.getAttribute('data-q'),oi=+b.getAttribute('data-o'),q=QS[qi];
+   var opts=b.parentNode.querySelectorAll('.opt');
+   if(opts[0].disabled)return;
+   opts.forEach(function(o){o.disabled=true});
+   opts[q[3]].classList.add('right');
+   if(oi===q[3])score++;else b.classList.add('wrong');
+   document.getElementById('ex'+qi).style.display='block';
+   done++;upd();
+ })});
+}
+function upd(){document.getElementById('score').textContent='স্কোর: '+bn(score)+' / '+bn(QS.length)+' · উত্তর দিয়েছো '+bn(done)+'টি'+(done===QS.length?' · শেষ! 🎉':'')}
+document.getElementById('reset').addEventListener('click',render);
+render();
+</script>
+</main>
+<footer><b style="color:var(--blue)">IlmPath ইলমপাথ</b> — জ্ঞানের পথে, সাফল্যের সাথে।<br>
+<a href="courses.html">কোর্স</a> · <a href="practice.html">প্র্যাকটিস</a> · <a href="routine.html">রুটিন</a> · <a href="privacy.html">গোপনীয়তা নীতি</a> · <a href="terms.html">শর্তাবলি</a><br>
+© ২০২৬ IlmPath · beta সংস্করণ</footer>
+<nav class="bottomnav"><a href="index.html"><b>🏠</b>হোম</a><a href="courses.html"><b>🎓</b>কোর্স</a><a href="practice.html" class=active><b>✍️</b>প্র্যাকটিস</a><a href="dashboard.html"><b>📊</b>ড্যাশবোর্ড</a><a href="#" data-beta="প্রোফাইল / অ্যাকাউন্ট"><b>👤</b>প্রোফাইল</a></nav>
+<div class="modal" id="betaModal"><div class="box"><h3>🚧 শীঘ্রই আসছে</h3><p id="betaText"></p><button class="btn" id="betaClose">ঠিক আছে</button></div></div>
+<script src="app.js"></script></body></html>

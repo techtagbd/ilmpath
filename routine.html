@@ -1,0 +1,48 @@
+<!DOCTYPE html><html lang="bn"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>স্টাডি রুটিন | IlmPath ইলমপাথ</title><meta name="description" content="নিজের পড়ার রুটিন বানাও">
+<link rel="stylesheet" href="style.css"></head><body>
+<header><a class="logo" href="index.html">IlmPath <small>ইলমপাথ</small></a>
+<nav class="top"><a href="courses.html">কোর্স</a><a href="practice.html">প্র্যাকটিস</a><a href="routine.html">রুটিন</a><a href="dashboard.html">ড্যাশবোর্ড</a>
+<a class="keep btn" href="#" data-beta="লগইন / অ্যাকাউন্ট">লগইন</a></nav></header>
+<main class="wrap">
+<h2 class="sec" style="margin-top:6px">📅 স্টাডি রুটিন প্ল্যানার</h2>
+<p style="color:var(--mut);margin-bottom:16px;line-height:1.7">বিষয় ও সময় যোগ করো — রুটিন এই ডিভাইসেই সেভ থাকবে (localStorage)। অ্যাকাউন্ট এলে সব ডিভাইসে sync হবে।</p>
+<form class="routine" id="routineForm">
+<select id="rSubject" required>
+<option value="">বিষয় বেছে নাও</option><option>আল-কুরআন</option><option>আল-হাদিস</option>
+<option>আরবি ১ম</option><option>আরবি ২য়</option><option>ফিকহ</option><option>ইংরেজি</option>
+<option>বাংলা</option><option>ICT</option><option>মডেল টেস্ট</option><option>রিভিশন</option></select>
+<input id="rTime" type="time" required>
+<input id="rNote" type="text" placeholder="নোট (ঐচ্ছিক) — যেমন: অধ্যায় ৩, MCQ ২০টি">
+<button class="btn" type="submit">➕ রুটিনে যোগ করো</button></form>
+<div id="routineList"></div>
+<script>
+var KEY='ilmpath-routine';
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||[]}catch(e){return[]}}
+function save(a){localStorage.setItem(KEY,JSON.stringify(a))}
+function render(){
+ var a=load().sort(function(x,y){return x.time<y.time?-1:1});
+ var box=document.getElementById('routineList');
+ if(!a.length){box.innerHTML='<p class="empty">এখনো রুটিন খালি — উপরে প্রথম পড়ার সময় যোগ করো।</p>';return}
+ box.innerHTML=a.map(function(it,i){
+  return '<div class="item"><b>'+it.time+'</b><span>'+it.subject+(it.note?' · <span style="color:var(--mut)">'+it.note+'</span>':'')+
+  '</span><button class="del" data-i="'+i+'">মুছো</button></div>'}).join('');
+ box.querySelectorAll('.del').forEach(function(b){b.addEventListener('click',function(){
+   var a=load().sort(function(x,y){return x.time<y.time?-1:1});a.splice(+b.getAttribute('data-i'),1);save(a);render();});});
+}
+document.getElementById('routineForm').addEventListener('submit',function(e){
+ e.preventDefault();
+ var a=load();a.push({subject:document.getElementById('rSubject').value,
+  time:document.getElementById('rTime').value,note:document.getElementById('rNote').value.trim()});
+ save(a);e.target.reset();render();
+});
+render();
+</script>
+</main>
+<footer><b style="color:var(--blue)">IlmPath ইলমপাথ</b> — জ্ঞানের পথে, সাফল্যের সাথে।<br>
+<a href="courses.html">কোর্স</a> · <a href="practice.html">প্র্যাকটিস</a> · <a href="routine.html">রুটিন</a> · <a href="privacy.html">গোপনীয়তা নীতি</a> · <a href="terms.html">শর্তাবলি</a><br>
+© ২০২৬ IlmPath · beta সংস্করণ</footer>
+<nav class="bottomnav"><a href="index.html"><b>🏠</b>হোম</a><a href="courses.html"><b>🎓</b>কোর্স</a><a href="practice.html"><b>✍️</b>প্র্যাকটিস</a><a href="dashboard.html"><b>📊</b>ড্যাশবোর্ড</a><a href="#" data-beta="প্রোফাইল / অ্যাকাউন্ট"><b>👤</b>প্রোফাইল</a></nav>
+<div class="modal" id="betaModal"><div class="box"><h3>🚧 শীঘ্রই আসছে</h3><p id="betaText"></p><button class="btn" id="betaClose">ঠিক আছে</button></div></div>
+<script src="app.js"></script></body></html>
