@@ -28,7 +28,7 @@
 //     "sub": "{{user.id}}", "email": "{{user.primary_email_address}}" }
 // ---------------------------------------------------------------------------
 window.ILMPATH_CONFIG = {
-  clerkPublishableKey: "pk_test_cmVuZXdpbmctbWFrby0xMjMxLmNsZXJrLmFjY291bnRzLmRldiQ",
+  clerkPublishableKey: "pk_live_Y2xlcmsuaWxtcGF0aC5zbWRpZ2l0YWwuZHBkbnMub3JnJA",
   supabaseUrl: "https://yopzyutrnygvckswrdug.supabase.co",
   supabaseAnonKey: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InlvcHp5dXRybnlndmNrc3dyZHVnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTczMjQ2MzQsImV4cCI6MjExMjkwMDYzNH0.dt1WKmHz0K-japibP4A2Hml8YJvAi-gI1lGPfePXaWM"
 };
