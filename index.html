@@ -52,6 +52,12 @@
 <div class="bar"><b>৮ বিষয় · ৪৫টি একাডেমিক কোর্স · ৪১১টি ভিডিও ক্লাস · ৮টি নোট PDF</b>
 <p style="font-size:13px;color:var(--mut);margin-top:8px">তোমার নিজের আসল প্রগ্রেস (এই ডিভাইসে সেভ হওয়া) ড্যাশবোর্ডে দেখো। <a href="dashboard.html" style="color:var(--blue);font-weight:700">ড্যাশবোর্ড দেখো →</a></p></div>
 
+<h2 class="sec">👤 স্বত্বাধিকারী ও প্রতিষ্ঠাতা</h2>
+<section class="owner-sec" aria-label="স্বত্বাধিকারী ও প্রতিষ্ঠাতা">
+<img src="owner.jpg" alt="সাইদী আহমেদ — IlmPath-এর স্বত্বাধিকারী ও প্রতিষ্ঠাতা" width="128" height="160" loading="lazy">
+<div><div class="role">স্বত্বাধিকারী ও প্রতিষ্ঠাতা</div><h3>সাইদী আহমেদ</h3>
+<p>আসসালামু আলাইকুম! IlmPath (ইলমপাথ)-এ স্বাগতম। জ্ঞানের পথে, সাফল্যের সাথে — আলিম ২০২৭সহ সব শিক্ষার্থীর জন্য সহজ বাংলায় মানসম্মত পড়াশোনা পৌঁছে দেওয়াই আমাদের লক্ষ্য।</p></div></section>
+
 <h2 class="sec">❓ সাধারণ প্রশ্ন</h2>
 <details><summary>IlmPath কাদের জন্য?</summary><p>প্রথমে আলিম ২০২৭ শিক্ষার্থীদের জন্য। পরে স্কুল, কলেজ ও ভর্তি প্রস্তুতির কোর্স যোগ হবে।</p></details>
 <details><summary>এখন কী কী ব্যবহার করা যাবে?</summary><p>৪৫টি একাডেমিক ভিডিও কোর্স (৪১১ ক্লাস, ওয়েবসাইটের ভিতরেই প্লেয়ার ও প্রগ্রেসসহ), MCQ প্র্যাকটিস, মডেল টেস্ট, নোট PDF ডাউনলোড এবং স্টাডি রুটিন চলছে। লাইভ ক্লাস ও AI টিউটর পরের ধাপে আসবে।</p></details>
@@ -60,7 +66,49 @@
 </main>
 <footer><b style="color:var(--blue)">IlmPath ইলমপাথ</b> — জ্ঞানের পথে, সাফল্যের সাথে।<br>
 <a href="courses.html">কোর্স</a> · <a href="practice.html">প্র্যাকটিস</a> · <a href="routine.html">রুটিন</a> · <a href="privacy.html">গোপনীয়তা নীতি</a> · <a href="terms.html">শর্তাবলি</a><br>
-© ২০২৬ IlmPath · beta সংস্করণ</footer>
+স্বত্বাধিকারী ও প্রতিষ্ঠাতা: <b>সাইদী আহমেদ</b><br>© ২০২৬ IlmPath · beta সংস্করণ</footer>
 <nav class="bottomnav"><a href="index.html" class="active"><b>🏠</b>হোম</a><a href="courses.html"><b>🎓</b>কোর্স</a><a href="practice.html"><b>✍️</b>প্র্যাকটিস</a><a href="dashboard.html"><b>📊</b>ড্যাশবোর্ড</a><a href="login.html"><b>👤</b>প্রোফাইল</a></nav>
 <div class="modal" id="betaModal"><div class="box"><h3>🚧 শীঘ্রই আসছে</h3><p id="betaText"></p><button class="btn" id="betaClose">ঠিক আছে</button></div></div>
-<script src="app.js"></script></body></html>
+<script src="app.js"></script>
+<div class="modal owner-modal" id="ownerModal" role="dialog" aria-modal="true" aria-labelledby="ownerTitle" aria-describedby="ownerDesc">
+<div class="box owner-box">
+<button class="owner-close" id="ownerClose" type="button" aria-label="পপআপ বন্ধ করো">✕</button>
+<img src="owner.jpg" alt="সাইদী আহমেদ — IlmPath-এর স্বত্বাধিকারী ও প্রতিষ্ঠাতা" width="360" height="300">
+<div class="in"><div class="role">স্বত্বাধিকারী ও প্রতিষ্ঠাতা</div>
+<h3 id="ownerTitle">সাইদী আহমেদ</h3>
+<p id="ownerDesc">আসসালামু আলাইকুম! IlmPath (ইলমপাথ)-এ স্বাগতম 🎓<br>জ্ঞানের পথে, সাফল্যের সাথে।</p>
+<button class="btn" id="ownerStart" type="button">পড়াশোনা শুরু করো →</button></div></div></div>
+<script>
+(function(){
+  var KEY='ilmpath-owner-popup-date';
+  var today=new Date().toISOString().slice(0,10);
+  var modal=document.getElementById('ownerModal');
+  var closeBtn=document.getElementById('ownerClose');
+  var startBtn=document.getElementById('ownerStart');
+  var lastFocus=null;
+  function close(){
+    modal.classList.remove('open');
+    try{localStorage.setItem(KEY,today);}catch(e){}
+    document.removeEventListener('keydown',onKey);
+    if(lastFocus&&lastFocus.focus)lastFocus.focus();
+  }
+  function onKey(e){
+    if(e.key==='Escape')close();
+    if(e.key==='Tab'){
+      var f=[closeBtn,startBtn],i=f.indexOf(document.activeElement);
+      e.preventDefault();
+      f[(i+(e.shiftKey?-1:1)+f.length)%f.length].focus();
+    }
+  }
+  closeBtn.addEventListener('click',close);
+  startBtn.addEventListener('click',close);
+  modal.addEventListener('click',function(e){if(e.target===modal)close();});
+  var seen=null;
+  try{seen=localStorage.getItem(KEY);}catch(e){}
+  if(seen!==today){
+    lastFocus=document.activeElement;
+    setTimeout(function(){modal.classList.add('open');closeBtn.focus();document.addEventListener('keydown',onKey);},600);
+  }
+})();
+</script>
+</body></html>
