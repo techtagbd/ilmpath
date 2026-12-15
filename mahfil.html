@@ -105,7 +105,7 @@ function draw(){
   var label=document.querySelector('input[name="label"]:checked').value;
   var eventName="খানেকা ও ওয়াজ মাহফিল";
   var dateTxt="১৬ ডিসেম্বর ২০২৬, বুধবার",timeTxt="বাদ যোহর থেকে মধ্যরাত পর্যন্ত";
-  var placeTxt="বড় ভাকৈর উত্তরপাড়া, মোঃ হুমায়ুন মিয়ার বাড়ি সংলগ্ন",chief="মাওলানা মারজান আহমদ চৌধুরী ফুলতলী",organizer="বাংলাদেশ আনজুমানে তালামীযে ইসলামিয়া, বড় ভাকৈর";
+  var placeTxt="বড় ভাকৈর উত্তরপাড়া, মোঃ হুমায়ুন মিয়ার বাড়ি সংলগ্ন",organizer="বাংলাদেশ আনজুমানে তালামীযে ইসলামিয়া, বড় ভাকৈর";
 
   /* background */
   var g=ctx.createLinearGradient(0,0,0,H);
@@ -148,14 +148,10 @@ function draw(){
   if(timeTxt)text(timeTxt,W/2,530,36,"#0b3d91",SANS,600,720);
   var place=placeTxt?wrap("📍 "+placeTxt,880,38,SANS,700):[];
   place.forEach(function(l,i){text(l,W/2,624+i*44,38,"#ffffff",SANS,700,900);});
-  var sy=624+place.length*44+24;
 
-  /* speakers line */
-  text("খানেকা পরিচালনায়: মাওলানা মোঃ আব্দুন নূর",W/2,sy,36,"#dbeafe",SANS,600,900);
-  text("প্রধান বক্তা: মাওলানা নোমানুর রশিদ তরফদার নোমানী",W/2,sy+46,36,"#dbeafe",SANS,600,900);
 
   /* user photo (round) */
-  var cx=W/2,cy=925,r=104;
+  var cx=W/2,cy=880,r=185;
   ctx.save();
   ctx.beginPath();ctx.arc(cx,cy,r+9,0,Math.PI*2);ctx.fillStyle="#f5c542";ctx.fill();
   ctx.beginPath();ctx.arc(cx,cy,r+3,0,Math.PI*2);ctx.fillStyle="#ffffff";ctx.fill();
@@ -169,22 +165,20 @@ function draw(){
     var pg=ctx.createLinearGradient(cx-r,cy-r,cx+r,cy+r);
     pg.addColorStop(0,"#0ea5e9");pg.addColorStop(1,"#059669");
     ctx.fillStyle=pg;ctx.fillRect(cx-r,cy-r,r*2,r*2);
-    text("👤",cx,cy-18,92,"#ffffff",SANS,400);
-    text("আপনার ছবি",cx,cy+58,34,"#ffffff",SANS,700);
+    text("👤",cx,cy-30,160,"#ffffff",SANS,400);
+    text("আপনার ছবি",cx,cy+95,44,"#ffffff",SANS,700);
   }
   ctx.restore();
 
   /* label + name */
-  text(label,W/2,1072,40,"#f5c542",SANS,700,860);
-  text(name,W/2,1126,62,"#ffffff",SERIF,900,900);
-  if(role)text(role,W/2,1174,34,"#dbeafe",SANS,600,880);
+  text(label,W/2,1102,42,"#f5c542",SANS,700,860);
+  text(name,W/2,1158,66,"#ffffff",SERIF,900,900);
+  if(role)text(role,W/2,1208,34,"#dbeafe",SANS,600,880);
 
-  /* chief guest at bottom */
-  var gy=role?1222:1206;
+  var gy=role?1252:1236;
   ctx.strokeStyle="rgba(245,197,66,0.7)";ctx.lineWidth=2;
-  ctx.beginPath();ctx.moveTo(240,gy-34);ctx.lineTo(840,gy-34);ctx.stroke();
-  if(chief)text("প্রধান অতিথি: "+chief,W/2,gy,38,"#ffe9a8",SANS,700,920);
-  if(organizer)text("আয়োজনে: "+organizer,W/2,gy+(chief?48:0),32,"#ffffff",SANS,600,920);
+  ctx.beginPath();ctx.moveTo(240,gy-32);ctx.lineTo(840,gy-32);ctx.stroke();
+  if(organizer)text("আয়োজনে: "+organizer,W/2,gy,34,"#ffe9a8",SANS,700,920);
   text("IlmPath ইলমপাথ • ফ্রি ফটোকার্ড",W/2,H-34,26,"rgba(255,255,255,0.75)",SANS,600,700);
 }
 
