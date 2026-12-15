@@ -1,0 +1,133 @@
+<!DOCTYPE html><html lang="bn"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ফ্রি রিসোর্স লাইব্রেরি — IlmPath ইলমপাথ</title>
+<meta name="description" content="IlmPath ফ্রি রিসোর্স: আলিম ২০২৭-এর নোট, সিলেবাস, প্রশ্ন ও রিভিশন — বিষয় ও ধরন অনুযায়ী খুঁজো, বুকমার্ক করে রাখো।">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1663ff">
+<link rel="stylesheet" href="style.css">
+<style>
+.rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.rcard{background:#fff;border-radius:16px;padding:18px 16px;box-shadow:0 4px 14px #1663ff14;position:relative}
+.rcard .ic{font-size:26px}
+.rcard h3{font-size:16px;margin:8px 0 4px;line-height:1.5}
+.rcard p{font-size:13px;color:var(--mut);line-height:1.6}
+.rcard .meta{font-size:12px;color:var(--blue);font-weight:700;margin-top:8px}
+.rcard a.more{color:var(--blue);font-weight:700;font-size:13px;display:inline-block;margin-top:10px}
+.rcard .soon{display:inline-block;margin-top:10px;background:#fff3cd;color:#7a5b00;font-size:12px;font-weight:700;padding:5px 12px;border-radius:99px}
+.bm{position:absolute;top:12px;right:12px;background:var(--bg);border:1.5px solid var(--line);border-radius:10px;width:38px;height:38px;font-size:17px;cursor:pointer}
+.bm.on{background:#fff3cd;border-color:#f2c94c}
+.frow{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;align-items:center}
+.frow b{font-size:13px;color:var(--mut)}
+.count{font-size:13px;color:var(--mut);margin:6px 0 14px}
+</style></head><body>
+<header><a class="logo" href="index.html">IlmPath <small>ইলমপাথ</small></a>
+<nav class="top"><a href="courses.html">কোর্স</a><a href="practice.html">প্র্যাকটিস</a><a href="resources.html">রিসোর্স</a><a href="routine.html">রুটিন</a><a href="dashboard.html">ড্যাশবোর্ড</a>
+<a class="keep btn" href="login.html">লগইন</a></nav></header>
+<main class="wrap">
+<section class="hero"><div class="motto">জ্ঞানের পথে, সাফল্যের সাথে।</div>
+<h1>📚 ফ্রি রিসোর্স <span>লাইব্রেরি</span></h1>
+<p>আলিম ২০২৭-এর নোট, সিলেবাস, প্রশ্ন আর রিভিশন — সব ফ্রি। বিষয় ও ধরন দিয়ে ছেঁকে নাও, পছন্দেরটা 🔖 বুকমার্ক করে রাখো (এই ডিভাইসেই সেভ থাকবে)।</p>
+<input class="search" id="resSearch" type="search" placeholder="🔍 রিসোর্স খুঁজো… যেমন: তাহকীক, grammar, ICT">
+</section>
+
+<h2 class="sec">ছেঁকে নাও</h2>
+<div class="frow" id="subjectFilters"><b>বিষয়:</b>
+<button class="chip on" data-subject-filter="all">সব</button>
+<button class="chip" data-subject-filter="quran">আল-কুরআন</button>
+<button class="chip" data-subject-filter="hadith">আল-হাদিস</button>
+<button class="chip" data-subject-filter="arabic">আরবি</button>
+<button class="chip" data-subject-filter="fiqh">ফিকহ</button>
+<button class="chip" data-subject-filter="english">ইংরেজি</button>
+<button class="chip" data-subject-filter="bangla">বাংলা</button>
+<button class="chip" data-subject-filter="ict">ICT</button>
+<button class="chip" data-subject-filter="general">সাধারণ</button>
+</div>
+<div class="frow" id="typeFilters"><b>ধরন:</b>
+<button class="chip on" data-type-filter="all">সব</button>
+<button class="chip" data-type-filter="note">📄 নোট</button>
+<button class="chip" data-type-filter="syllabus">🗂️ সিলেবাস</button>
+<button class="chip" data-type-filter="question">❓ প্রশ্ন</button>
+<button class="chip" data-type-filter="revision">🔁 রিভিশন</button>
+<button class="chip" id="bmOnly">🔖 শুধু বুকমার্ক</button>
+</div>
+<p class="count" id="resCount"></p>
+
+<div class="rgrid" id="resGrid">
+<div class="rcard" data-id="quran-practice" data-subject="quran" data-type="question" data-search="কুরআন quran তাহকীক তাফসির mcq প্রশ্ন প্র্যাকটিস"><div class="ic">📖</div><h3>আল-কুরআন MCQ প্র্যাকটিস</h3><p>তাফসির ও তাহকীকভিত্তিক অনুশীলনী প্রশ্ন, তাৎক্ষণিক উত্তর ও ব্যাখ্যাসহ।</p><div class="meta">আল-কুরআন · ❓ প্রশ্ন · ফ্রি</div><a class="more" href="practice.html">প্র্যাকটিস শুরু করো →</a></div>
+<div class="rcard" data-id="hadith-course" data-subject="hadith" data-type="note" data-search="হাদিস hadith নোট ব্যাখ্যা শিক্ষা"><div class="ic">🕌</div><h3>আল-হাদিস অধ্যায় নোট</h3><p>নির্বাচিত হাদিসের ব্যাখ্যা ও শিক্ষা — কোর্স পেজে অধ্যায় অনুযায়ী সাজানো।</p><div class="meta">আল-হাদিস · 📄 নোট · ফ্রি</div><a class="more" href="courses.html">কোর্সে দেখো →</a></div>
+<div class="rcard" data-id="arabic-revision" data-subject="arabic" data-type="revision" data-search="আরবি arabic সরফ নাহু ব্যাকরণ রিভিশন"><div class="ic">✒️</div><h3>আরবি সরফ-নাহু রিভিশন</h3><p>আরবি ২য় পত্রের ব্যাকরণ রিভিশন — কোর্সের অধ্যায় ধরে ধরে পড়ো।</p><div class="meta">আরবি · 🔁 রিভিশন · ফ্রি</div><a class="more" href="courses.html">কোর্সে দেখো →</a></div>
+<div class="rcard" data-id="fiqh-practice" data-subject="fiqh" data-type="question" data-search="ফিকহ fiqh মাসআলা mcq প্রশ্ন"><div class="ic">⚖️</div><h3>ফিকহ MCQ প্রশ্ন ব্যাংক</h3><p>ইবাদত ও মুআমালাতের মাসআলাভিত্তিক অনুশীলনী প্রশ্ন।</p><div class="meta">ফিকহ · ❓ প্রশ্ন · ফ্রি</div><a class="more" href="practice.html">প্র্যাকটিস শুরু করো →</a></div>
+<div class="rcard" data-id="english-grammar" data-subject="english" data-type="revision" data-search="ইংরেজি english grammar tense রিভিশন"><div class="ic">🇬🇧</div><h3>ইংরেজি Grammar রিভিশন</h3><p>Board-ধাঁচের grammar ও writing কৌশল — কোর্স পেজে অধ্যায়ভিত্তিক।</p><div class="meta">ইংরেজি · 🔁 রিভিশন · ফ্রি</div><a class="more" href="courses.html">কোর্সে দেখো →</a></div>
+<div class="rcard" data-id="bangla-course" data-subject="bangla" data-type="note" data-search="বাংলা bangla সাহিত্য ব্যাকরণ নির্মিতি নোট"><div class="ic">🇧🇩</div><h3>বাংলা সাহিত্য ও ব্যাকরণ নোট</h3><p>সাহিত্য, ব্যাকরণ ও নির্মিতির অধ্যায়ভিত্তিক নোট কোর্সে।</p><div class="meta">বাংলা · 📄 নোট · ফ্রি</div><a class="more" href="courses.html">কোর্সে দেখো →</a></div>
+<div class="rcard" data-id="ict-practice" data-subject="ict" data-type="question" data-search="ict তথ্য যোগাযোগ প্রযুক্তি কম্পিউটার mcq প্রশ্ন"><div class="ic">💻</div><h3>ICT MCQ প্র্যাকটিস</h3><p>অধ্যায়ভিত্তিক ICT অনুশীলনী প্রশ্ন, উত্তর ও ব্যাখ্যাসহ।</p><div class="meta">ICT · ❓ প্রশ্ন · ফ্রি</div><a class="more" href="practice.html">প্র্যাকটিস শুরু করো →</a></div>
+<div class="rcard" data-id="model-test" data-subject="general" data-type="question" data-search="মডেল টেস্ট model test পরীক্ষা exam সব বিষয়"><div class="ic">📝</div><h3>মডেল টেস্ট (সব বিষয়)</h3><p>সময় বেঁধে পরীক্ষা দাও, ফলাফল ও ভুলগুলো দেখে নাও।</p><div class="meta">সাধারণ · ❓ প্রশ্ন · ফ্রি</div><a class="more" href="exam.html">পরীক্ষা দাও →</a></div>
+<div class="rcard" data-id="syllabus-map" data-subject="general" data-type="syllabus" data-search="সিলেবাস syllabus আলিম ২০২৭ বিষয় তালিকা অধ্যায়"><div class="ic">🗂️</div><h3>আলিম ২০২৭ বিষয় ও অধ্যায় মানচিত্র</h3><p>কোন বিষয়ে কী কী অধ্যায় — কোর্স তালিকা থেকে পুরো ছবিটা দেখো।</p><div class="meta">সাধারণ · 🗂️ সিলেবাস · ফ্রি</div><a class="more" href="courses.html">কোর্স তালিকা দেখো →</a></div>
+<div class="rcard" data-id="routine-plan" data-subject="general" data-type="revision" data-search="রুটিন routine পড়ার পরিকল্পনা রিভিশন সময়"><div class="ic">📅</div><h3>স্টাডি রুটিন প্ল্যানার</h3><p>নিজের পড়া ও রিভিশনের সময় নিজেই সাজাও — প্রতিদিনের রুটিন বানাও।</p><div class="meta">সাধারণ · 🔁 রিভিশন · ফ্রি</div><a class="more" href="routine.html">রুটিন বানাও →</a></div>
+<div class="rcard" data-id="progress" data-subject="general" data-type="revision" data-search="প্রোগ্রেস progress ড্যাশবোর্ড ফলাফল দুর্বল টপিক"><div class="ic">📊</div><h3>আমার প্রোগ্রেস ও ফলাফল</h3><p>কতটা এগোলে, কোথায় দুর্বল — ড্যাশবোর্ডে এক নজরে।</p><div class="meta">সাধারণ · 🔁 রিভিশন · ফ্রি</div><a class="more" href="dashboard.html">ড্যাশবোর্ড দেখো →</a></div>
+<div class="rcard" data-id="pdf-quran" data-subject="quran" data-type="note" data-search="কুরআন quran pdf নোট ডাউনলোড"><div class="ic">📄</div><h3>আল-কুরআন PDF নোট</h3><p>অধ্যায়ভিত্তিক PDF নোট তৈরি হচ্ছে — আপলোড হলেই এখানে পাবে।</p><div class="meta">আল-কুরআন · 📄 নোট</div><span class="soon">🚧 শীঘ্রই আসছে</span></div>
+<div class="rcard" data-id="pdf-arabic" data-subject="arabic" data-type="note" data-search="আরবি arabic pdf নোট তাহকীক ডাউনলোড"><div class="ic">📄</div><h3>আরবি তাহকীক PDF নোট</h3><p>সীগা, বহস, বাব, মাসদার, মাদ্দা, জিনস — সাজানো PDF নোট আসছে।</p><div class="meta">আরবি · 📄 নোট</div><span class="soon">🚧 শীঘ্রই আসছে</span></div>
+<div class="rcard" data-id="pdf-syllabus" data-subject="general" data-type="syllabus" data-search="সিলেবাস syllabus pdf আলিম বোর্ড ডাউনলোড"><div class="ic">🗂️</div><h3>আলিম সিলেবাস PDF</h3><p>বোর্ড সিলেবাসের সাজানো কপি যাচাই করে আপলোড করা হবে।</p><div class="meta">সাধারণ · 🗂️ সিলেবাস</div><span class="soon">🚧 শীঘ্রই আসছে</span></div>
+<div class="rcard" data-id="board-questions" data-subject="general" data-type="question" data-search="বোর্ড প্রশ্ন board question বিগত সাল প্রশ্নপত্র"><div class="ic">❓</div><h3>বিগত সালের বোর্ড প্রশ্ন</h3><p>আইনি উৎস থেকে সংগ্রহ ও যাচাই শেষে এখানে যোগ হবে — ভুয়া প্রশ্ন নয়।</p><div class="meta">সাধারণ · ❓ প্রশ্ন</div><span class="soon">🚧 শীঘ্রই আসছে</span></div>
+</div>
+<p class="empty" id="resEmpty" style="display:none">কিছু মিললো না — ফিল্টার বদলে বা অন্য নামে খুঁজে দেখো।</p>
+
+<details style="margin-top:26px"><summary>PDF নোট কবে আসবে?</summary><p>নোটগুলো তৈরি ও যাচাই চলছে। তৈরি হলেই এই পেজে আসল ডাউনলোড লিংকসহ যোগ হবে — তার আগে কোনো ভুয়া ডাউনলোড বাটন দেওয়া হয়নি। ততদিন কোর্স, প্র্যাকটিস আর মডেল টেস্ট ব্যবহার করো।</p></details>
+<details><summary>বুকমার্ক কোথায় সেভ হয়?</summary><p>তোমার নিজের ব্রাউজারেই (localStorage) — অ্যাকাউন্ট ছাড়াই থাকে, অন্য ডিভাইসে যাবে না। অ্যাকাউন্ট চালু হলে বুকমার্ক অ্যাকাউন্টের সাথে মেলানোর পরিকল্পনা আছে।</p></details>
+</main>
+<footer><b style="color:var(--blue)">IlmPath ইলমপাথ</b> — জ্ঞানের পথে, সাফল্যের সাথে।<br>
+<a href="courses.html">কোর্স</a> · <a href="practice.html">প্র্যাকটিস</a> · <a href="resources.html">রিসোর্স</a> · <a href="routine.html">রুটিন</a> · <a href="privacy.html">গোপনীয়তা নীতি</a> · <a href="terms.html">শর্তাবলি</a><br>
+© ২০২৬ IlmPath · beta সংস্করণ</footer>
+<nav class="bottomnav">
+<a href="index.html"><b>🏠</b>হোম</a><a href="courses.html"><b>🎓</b>কোর্স</a><a href="practice.html"><b>✍️</b>প্র্যাকটিস</a><a href="resources.html" class="active"><b>📚</b>রিসোর্স</a><a href="dashboard.html"><b>📊</b>ড্যাশবোর্ড</a>
+</nav>
+<script>
+(function(){
+  var KEY='ilmpath-bookmarks';
+  var saved=[];try{saved=JSON.parse(localStorage.getItem(KEY)||'[]');}catch(e){saved=[];}
+  var state={subject:'all',type:'all',q:'',bmOnly:false};
+  var cards=[].slice.call(document.querySelectorAll('.rcard'));
+  cards.forEach(function(card){
+    var id=card.getAttribute('data-id');
+    var btn=document.createElement('button');
+    btn.className='bm'+(saved.indexOf(id)>-1?' on':'');
+    btn.type='button';btn.textContent=saved.indexOf(id)>-1?'🔖':'🤍';
+    btn.title='বুকমার্ক';btn.setAttribute('aria-label','বুকমার্ক টগল');
+    btn.addEventListener('click',function(){
+      var i=saved.indexOf(id);
+      if(i>-1){saved.splice(i,1);}else{saved.push(id);}
+      try{localStorage.setItem(KEY,JSON.stringify(saved));}catch(e){}
+      btn.classList.toggle('on',saved.indexOf(id)>-1);
+      btn.textContent=saved.indexOf(id)>-1?'🔖':'🤍';
+      apply();
+    });
+    card.appendChild(btn);
+  });
+  function apply(){
+    var shown=0;
+    cards.forEach(function(card){
+      var ok=(state.subject==='all'||card.getAttribute('data-subject')===state.subject)
+        &&(state.type==='all'||card.getAttribute('data-type')===state.type)
+        &&(!state.bmOnly||saved.indexOf(card.getAttribute('data-id'))>-1)
+        &&(!state.q||(card.getAttribute('data-search')+' '+card.textContent).toLowerCase().indexOf(state.q)>-1);
+      card.style.display=ok?'':'none';if(ok)shown++;
+    });
+    document.getElementById('resEmpty').style.display=shown?'none':'block';
+    document.getElementById('resCount').textContent='মোট '+shown+'টি রিসোর্স দেখাচ্ছে · বুকমার্ক করা '+saved.length+'টি';
+  }
+  function wire(attr,key){
+    document.querySelectorAll('['+attr+']').forEach(function(chip){
+      chip.addEventListener('click',function(){
+        document.querySelectorAll('['+attr+']').forEach(function(c){c.classList.remove('on');});
+        chip.classList.add('on');state[key]=chip.getAttribute(attr);apply();
+      });
+    });
+  }
+  wire('data-subject-filter','subject');
+  wire('data-type-filter','type');
+  var bm=document.getElementById('bmOnly');
+  bm.addEventListener('click',function(){state.bmOnly=!state.bmOnly;bm.classList.toggle('on',state.bmOnly);apply();});
+  document.getElementById('resSearch').addEventListener('input',function(e){state.q=e.target.value.trim().toLowerCase();apply();});
+  apply();
+  if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){});}
+})();
+</script></body></html>

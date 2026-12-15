@@ -1,0 +1,238 @@
+<!DOCTYPE html><html lang="bn"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>আমার ফলাফল | IlmPath ইলমপাথ</title><meta name="description" content="পরীক্ষার ফলাফল ইতিহাস ও বিষয়ভিত্তিক পারফরম্যান্স">
+<link rel="stylesheet" href="style.css">
+<style>
+.notice{background:#fff8e1;border:1.5px solid #f2c94c;border-radius:14px;padding:14px 16px;line-height:1.8;font-size:14px;margin-bottom:16px}
+.statnum{font-size:28px;font-weight:800;color:var(--blue)}
+.chart{display:flex;align-items:flex-end;gap:6px;height:110px;padding-top:8px}
+.chart .col{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0}
+.chart .col i{display:block;width:100%;max-width:34px;background:var(--blue);border-radius:6px 6px 0 0}
+.chart .col i.fail{background:var(--bad)}
+.chart .col span{font-size:10px;color:var(--mut);font-weight:700}
+.weak{background:#fff8e1;border:1.5px solid #f2c94c;border-radius:14px;padding:14px 16px;line-height:1.9;font-size:14px;margin-bottom:14px}
+.item small{color:var(--mut);display:block;font-size:12px;line-height:1.7}
+</style></head><body>
+<header><a class="logo" href="index.html">IlmPath <small>ইলমপাথ</small></a>
+<nav class="top"><a href="courses.html">কোর্স</a><a href="practice.html">প্র্যাকটিস</a><a href="exam.html">পরীক্ষা</a><a href="dashboard.html">ড্যাশবোর্ড</a>
+<a class="keep btn" href="#" data-beta="লগইন / অ্যাকাউন্ট">লগইন</a></nav></header>
+<main class="wrap">
+<h2 class="sec" style="margin-top:6px">📊 আমার ফলাফল</h2>
+<div id="sourceNote"></div>
+<div id="content"><div class="empty">লোড হচ্ছে…</div></div>
+</main>
+<footer><b style="color:var(--blue)">IlmPath ইলমপাথ</b> — জ্ঞানের পথে, সাফল্যের সাথে।<br>
+<a href="courses.html">কোর্স</a> · <a href="practice.html">প্র্যাকটিস</a> · <a href="exam.html">পরীক্ষা</a> · <a href="results.html">ফলাফল</a> · <a href="privacy.html">গোপনীয়তা নীতি</a> · <a href="terms.html">শর্তাবলি</a><br>
+© ২০২৬ IlmPath · beta সংস্করণ</footer>
+<nav class="bottomnav"><a href="index.html"><b>🏠</b>হোম</a><a href="courses.html"><b>🎓</b>কোর্স</a><a href="practice.html"><b>✍️</b>প্র্যাকটিস</a><a href="dashboard.html" class=active><b>📊</b>ড্যাশবোর্ড</a><a href="#" data-beta="প্রোফাইল / অ্যাকাউন্ট"><b>👤</b>প্রোফাইল</a></nav>
+<div class="modal" id="betaModal"><div class="box"><h3>🚧 শীঘ্রই আসছে</h3><p id="betaText"></p><button class="btn" id="betaClose">ঠিক আছে</button></div></div>
+<script src="config.js"></script>
+<script src="auth.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+var ATTEMPTS_KEY='ilmpath_exam_attempts';
+var attempts=[];        // merged list, newest first
+var serverLoaded=false;
+
+function bn(n){return String(n).replace(/\d/g,function(d){return '০১২৩৪৫৬৭৮৯'[d]})}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function $(id){return document.getElementById(id)}
+function fmtDate(iso){
+  try{
+    var d=new Date(iso);
+    return bn(d.getDate())+'/'+bn(d.getMonth()+1)+'/'+bn(d.getFullYear())+' · '+
+      bn(((d.getHours()+11)%12)+1)+':'+bn(('0'+d.getMinutes()).slice(-2))+' '+(d.getHours()<12?'সকাল':'বিকাল/রাত');
+  }catch(e){return ''}
+}
+
+/* ---------- config / auth (defensive) ---------- */
+function cfg(){return window.ILMPATH_CONFIG||{}}
+function configured(){var c=cfg();return !!(c.supabaseUrl&&c.supabaseAnonKey&&String(c.supabaseUrl).indexOf('YOUR')<0&&String(c.supabaseAnonKey).indexOf('YOUR')<0)}
+async function getAuthUser(){
+  try{
+    if(window.IlmAuth){
+      if(typeof IlmAuth.init==='function'){var r=await IlmAuth.init();if(r&&r.user)return r.user}
+      if(typeof IlmAuth.getUser==='function'){var u=await IlmAuth.getUser();if(u)return u}
+      if(typeof IlmAuth.currentUser==='function'){var u2=await IlmAuth.currentUser();if(u2)return u2}
+      if(IlmAuth.user)return IlmAuth.user;
+    }
+  }catch(e){}
+  return null;
+}
+async function resolveClient(){
+  // Prefer auth.js RLS client (Clerk JWT); fall back to anon-key client.
+  try{if(window.IlmAuth&&typeof IlmAuth.getSupabase==='function'){var c=await IlmAuth.getSupabase();if(c)return c}}catch(e){}
+  if(configured()&&window.supabase&&window.supabase.createClient){
+    try{return window.supabase.createClient(cfg().supabaseUrl,cfg().supabaseAnonKey)}catch(e){}
+  }
+  return null;
+}
+
+function localAttempts(){
+  try{return JSON.parse(localStorage.getItem(ATTEMPTS_KEY)||'[]')}catch(e){return[]}
+}
+function normalizeServer(row){
+  // Real attempts columns: score,total_marks,correct_count,wrong_count,
+  // unanswered_count,status,submitted_at (+ exams title/pass_marks embed).
+  // There are no title/total/percent/by_subject/weak_topics columns, so
+  // subject & weak-topic breakdowns exist only for local attempts.
+  var score=row.score!=null?+row.score:0;
+  var totalMarks=row.total_marks!=null?+row.total_marks:0;
+  var percent=totalMarks?Math.round(score/totalMarks*100):0;
+  var passMarks=row.exams&&row.exams.pass_marks!=null?+row.exams.pass_marks:null;
+  return{
+    id:'srv-'+row.id,examId:row.exam_id,
+    title:(row.exams&&row.exams.title)||'সার্ভার পরীক্ষা',
+    date:row.submitted_at||row.created_at,
+    total:totalMarks,correct:score,percent:percent,
+    score:score,totalMarks:totalMarks,
+    correctCount:row.correct_count,wrongCount:row.wrong_count,
+    unansweredCount:row.unanswered_count,status:row.status,
+    passPercent:(passMarks!=null&&totalMarks)?Math.round(passMarks/totalMarks*100):40,
+    passed:passMarks!=null?score>=passMarks:percent>=40,
+    bySubject:{},weakTopics:[],fromServer:true
+  };
+}
+
+async function load(){
+  attempts=localAttempts().slice();
+  var note='💾 ফলাফল এই ব্রাউজার থেকে দেখানো হচ্ছে। অন্য ডিভাইসে দেখতে অ্যাকাউন্ট সিস্টেম চালু হলে লগইন করতে হবে।';
+  if(configured()){
+    var user=await getAuthUser();
+    if(user&&user.id){
+      try{
+        var client=await resolveClient();
+        if(!client)throw new Error('Supabase ক্লায়েন্ট পাওয়া যায়নি');
+        var r=await client.from('attempts')
+          .select('id,exam_id,status,started_at,submitted_at,created_at,score,total_marks,correct_count,wrong_count,unanswered_count,exams(title,pass_marks)')
+          .eq('user_id',user.id).in('status',['submitted','expired'])
+          .order('submitted_at',{ascending:false}).limit(100);
+        if(r.error)throw new Error(r.error.message);
+        var server=(r.data||[]).map(normalizeServer);
+        // merge: drop local copies that match a server attempt (same title+score within 2 min)
+        var locals=attempts.filter(function(a){
+          return !server.some(function(s){
+            return s.title===a.title&&s.total===a.total&&
+              (s.correct===a.correct||s.correctCount===a.correct)&&
+              Math.abs(new Date(s.date)-new Date(a.date))<120000;
+          });
+        });
+        attempts=server.concat(locals);
+        serverLoaded=true;
+        note='☁️ ফলাফল তোমার অ্যাকাউন্ট (সার্ভার) ও এই ব্রাউজার — দুই জায়গা থেকে মিলিয়ে দেখানো হচ্ছে।';
+      }catch(e){
+        note='⚠️ সার্ভার থেকে ফলাফল আনা যায়নি ('+esc(e.message)+') — এই ব্রাউজারের ফলাফল দেখানো হচ্ছে।';
+      }
+    }else{
+      note='💾 ফলাফল এই ব্রাউজার থেকে দেখানো হচ্ছে। লগইন করলে অ্যাকাউন্টে সেভ করা ফলাফলও এখানে দেখাবে।';
+    }
+  }
+  attempts.sort(function(a,b){return new Date(b.date)-new Date(a.date)});
+  $('sourceNote').innerHTML='<div class="notice">'+note+'</div>';
+  render();
+}
+
+function render(){
+  if(!attempts.length){
+    $('content').innerHTML='<div class="hero"><div style="font-size:40px">📝</div>'+
+      '<h1 style="font-size:22px">এখনো কোনো পরীক্ষা দাওনি</h1>'+
+      '<p>প্রথম মডেল টেস্টটি দিয়ে ফেলো — ফলাফল, বিষয়ভিত্তিক পারফরম্যান্স আর দুর্বল টপিক এখানে জমা হবে।</p>'+
+      '<a class="btn" style="margin-top:14px" href="exam.html">▶️ পরীক্ষা দাও</a></div>';
+    return;
+  }
+  var totalQ=0,totalC=0,best=0;
+  var bySubject={},weakMap={};
+  attempts.forEach(function(a){
+    totalQ+=a.total||0;totalC+=a.correct||0;
+    if((a.percent||0)>best)best=a.percent;
+    Object.keys(a.bySubject||{}).forEach(function(s){
+      if(!bySubject[s])bySubject[s]={total:0,correct:0};
+      bySubject[s].total+=a.bySubject[s].total||0;
+      bySubject[s].correct+=a.bySubject[s].correct||0;
+    });
+    (a.weakTopics||[]).forEach(function(w){
+      var key=w.subject+'|'+w.topic;
+      if(!weakMap[key])weakMap[key]={subject:w.subject,topic:w.topic,missed:0};
+      weakMap[key].missed+=w.missed||0;
+    });
+  });
+  var avg=attempts.length?Math.round(attempts.reduce(function(s,a){return s+(a.percent||0)},0)/attempts.length):0;
+  var last=attempts[0];
+  var stats=
+    '<div class="grid">'+
+    '<div class="card"><div class="ic">📝</div><div class="statnum">'+bn(attempts.length)+'</div><p>মোট পরীক্ষা</p></div>'+
+    '<div class="card"><div class="ic">📈</div><div class="statnum">'+bn(avg)+'%</div><p>গড় স্কোর</p></div>'+
+    '<div class="card"><div class="ic">🏆</div><div class="statnum">'+bn(best)+'%</div><p>সর্বোচ্চ স্কোর</p></div>'+
+    '<div class="card"><div class="ic">🕐</div><div class="statnum">'+bn(last.percent||0)+'%</div><p>শেষ পরীক্ষা<br>'+esc(fmtDate(last.date))+'</p></div>'+
+    '</div>';
+
+  // score trend (oldest -> newest, last 12)
+  var trend=attempts.slice(0,12).slice().reverse();
+  var chart='<h2 class="sec">স্কোরের ধারা (শেষ '+bn(trend.length)+'টি পরীক্ষা)</h2>'+
+    '<div class="bar"><div class="chart">'+trend.map(function(a){
+      var p=a.percent||0;
+      return '<div class="col"><span>'+bn(p)+'%</span><i class="'+(a.passed?'':'fail')+'" style="height:'+Math.max(6,p*0.8)+'px"></i></div>';
+    }).join('')+'</div><p style="color:var(--mut);font-size:12px;text-align:center">বাম থেকে ডানে: পুরনো → নতুন · লাল = পাস হয়নি</p></div>';
+
+  // subject-wise performance (weakest first)
+  var subjects=Object.keys(bySubject).map(function(s){
+    var v=bySubject[s];return{subject:s,total:v.total,correct:v.correct,
+      pct:v.total?Math.round(v.correct/v.total*100):0};
+  }).sort(function(a,b){return a.pct-b.pct});
+  var subjectHtml='<h2 class="sec">বিষয়ভিত্তিক পারফরম্যান্স</h2>'+(subjects.length?subjects.map(function(s){
+    return '<div class="bar" style="margin-bottom:8px"><b>'+esc(s.subject)+'</b> · '+bn(s.correct)+'/'+bn(s.total)+' ('+bn(s.pct)+'%)'+
+      '<div class="prog"><i style="width:'+s.pct+'%;'+(s.pct<40?'background:var(--bad)':s.pct<70?'background:#f2a900':'')+'"></i></div></div>';
+  }).join(''):'<div class="notice">ℹ️ সার্ভারে সেভ করা ফলাফলে বিষয়ভিত্তিক ভাগ থাকে না — এই বিশ্লেষণ শুধু এই ব্রাউজারের অনুশীলনী পরীক্ষা থেকে আসে।</div>');
+
+  // weak topics
+  var weak=Object.keys(weakMap).map(function(k){return weakMap[k]})
+    .sort(function(a,b){return b.missed-a.missed}).slice(0,10);
+  var weakHtml='<h2 class="sec">🎯 দুর্বল টপিক</h2>'+(weak.length
+    ?'<div class="weak">এই টপিকগুলোতে সবচেয়ে বেশি ভুল হয়েছে — এগুলো আগে ঝালাই করো:<br>'+
+      weak.map(function(w){return '• <b>'+esc(w.subject)+'</b> — '+esc(w.topic)+' (মোট '+bn(w.missed)+'টি ভুল)'}).join('<br>')+
+      '<div style="margin-top:10px"><a class="btn ghost" href="practice.html">✍️ প্র্যাকটিসে যাও</a></div></div>'
+    :(attempts.some(function(a){return a.fromServer})&&!attempts.some(function(a){return !a.fromServer})
+      ?'<div class="notice">ℹ️ সার্ভারের ফলাফলে টপিকভিত্তিক ভুলের হিসাব থাকে না — দুর্বল টপিক দেখতে এই ব্রাউজারে অনুশীলনী পরীক্ষা দাও।</div>'
+      :'<div class="weak" style="background:#e6f7ee;border-color:var(--ok)">🎉 এখন পর্যন্ত কোনো ভুল রেকর্ড হয়নি!</div>'));
+
+  // history
+  var history='<h2 class="sec">পরীক্ষার ইতিহাস</h2>'+attempts.map(function(a,i){
+    var subs=Object.keys(a.bySubject||{}).map(function(s){
+      var v=a.bySubject[s];return esc(s)+' '+bn(v.correct)+'/'+bn(v.total);
+    }).join(' · ');
+    return '<div class="item"><div><b>'+esc(a.title)+'</b> '+(a.passed?'✅':'❌')+(a.fromServer?' <span class="tag">সার্ভার</span>':'')+
+      '<small>'+esc(fmtDate(a.date))+' · '+(a.fromServer
+        ?'নম্বর '+bn(a.score)+'/'+bn(a.totalMarks)+' ('+bn(a.percent||0)+'%)'+(a.correctCount!=null?' · সঠিক '+bn(a.correctCount)+'টি':'')+(a.status==='expired'?' · ⏰ সময় শেষ':'')
+        :'স্কোর '+bn(a.correct)+'/'+bn(a.total)+' ('+bn(a.percent||0)+'%)'+(a.autoSubmitted?' · ⏰ সময় শেষে অটো-জমা':''))+'</small>'+
+      (subs?'<small>'+subs+'</small>':'')+'</div>'+
+      (a.fromServer?'':'<button class="del" data-del="'+i+'">মুছো</button>')+'</div>';
+  }).join('')+
+  '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">'+
+  '<a class="btn" href="exam.html">▶️ নতুন পরীক্ষা দাও</a>'+
+  (localAttempts().length?'<button class="btn ghost" id="clearBtn">🗑️ এই ব্রাউজারের ইতিহাস মুছো</button>':'')+
+  '</div>';
+
+  $('content').innerHTML=stats+chart+subjectHtml+weakHtml+history;
+
+  document.querySelectorAll('[data-del]').forEach(function(b){
+    b.addEventListener('click',function(){
+      var a=attempts[+b.getAttribute('data-del')];
+      if(!confirm('এই ফলাফলটি মুছে ফেলবে?'))return;
+      var hist=localAttempts().filter(function(x){return x.id!==a.id});
+      try{localStorage.setItem(ATTEMPTS_KEY,JSON.stringify(hist))}catch(e){}
+      attempts=attempts.filter(function(x){return x.id!==a.id});
+      render();
+    });
+  });
+  var clearBtn=$('clearBtn');
+  if(clearBtn)clearBtn.addEventListener('click',function(){
+    if(!confirm('এই ব্রাউজারে সেভ করা সব ফলাফল মুছে যাবে। নিশ্চিত?'))return;
+    try{localStorage.removeItem(ATTEMPTS_KEY)}catch(e){}
+    attempts=attempts.filter(function(a){return a.fromServer});
+    render();
+  });
+}
+
+load();
+</script>
+<script src="app.js"></script></body></html>

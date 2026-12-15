@@ -1,0 +1,126 @@
+<!DOCTYPE html><html lang="bn"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>লগইন — IlmPath ইলমপাথ | জ্ঞানের পথে, সাফল্যের সাথে</title>
+<meta name="description" content="IlmPath অ্যাকাউন্টে লগইন বা নতুন অ্যাকাউন্ট খোলো — আলিম ২০২৭ প্রস্তুতির প্রোগ্রেস, রুটিন ও রেজাল্ট এক জায়গায়।">
+<link rel="stylesheet" href="style.css">
+<style>
+.authcard{background:#fff;border-radius:20px;padding:28px 22px;box-shadow:0 6px 24px #1663ff14;max-width:440px;margin:10px auto 0;text-align:center}
+.authcard .ic{font-size:40px}
+.authcard h1{font-size:24px;margin:8px 0 6px}
+.authcard p{color:var(--mut);font-size:14px;line-height:1.7}
+.authbtns{display:grid;gap:10px;margin-top:20px}
+.authbtns .btn{width:100%;padding:13px 20px;font-size:15px}
+.setupnote{background:#fff8e6;border:1.5px solid #f2d98c;color:#7a5b00;border-radius:14px;padding:13px 16px;font-size:13.5px;line-height:1.7;margin-top:18px;text-align:left}
+.userbox{background:var(--bg);border:1.5px solid var(--line);border-radius:14px;padding:16px;margin-top:18px;font-size:14px;line-height:1.8}
+.userbox b{color:var(--blue)}
+.free-note{margin-top:16px;font-size:13px;color:var(--mut);line-height:1.7}
+.free-note a{color:var(--blue);font-weight:700}
+</style></head><body>
+<header><a class="logo" href="index.html">IlmPath <small>ইলমপাথ</small></a>
+<nav class="top"><a href="courses.html">কোর্স</a><a href="practice.html">প্র্যাকটিস</a><a href="routine.html">রুটিন</a><a href="dashboard.html">ড্যাশবোর্ড</a>
+<a class="keep btn" href="login.html">লগইন</a></nav></header>
+<main class="wrap">
+<section class="authcard">
+<div class="ic">🎓</div>
+<h1>IlmPath অ্যাকাউন্ট</h1>
+<p>লগইন করলে তোমার প্রোগ্রেস, স্টাডি রুটিন, বুকমার্ক ও পরীক্ষার রেজাল্ট সব ডিভাইসে একই থাকবে।</p>
+
+<div id="authState">
+  <div class="authbtns">
+    <button class="btn" id="btnSignIn">লগইন করো</button>
+    <button class="btn ghost" id="btnSignUp">নতুন অ্যাকাউন্ট খোলো</button>
+  </div>
+  <div class="setupnote" id="setupNote" style="display:none">
+    🚧 <b>অ্যাকাউন্ট সিস্টেম সেটআপ চলছে।</b> এখনো লগইন চালু হয়নি — উপরের বাটনে চাপ দিলে আসল অ্যাকাউন্ট খুলবে না, শুধু এই নোটিসটাই দেখাবে। সেটআপ শেষ হলেই এখানে সত্যিকারের লগইন চালু হবে।
+  </div>
+</div>
+
+<p class="free-note">অ্যাকাউন্ট ছাড়াই এখন ফ্রিতে ব্যবহার করা যাচ্ছে:<br>
+<a href="courses.html">কোর্স</a> · <a href="practice.html">MCQ প্র্যাকটিস</a> · <a href="routine.html">স্টাডি রুটিন</a></p>
+</section>
+</main>
+<footer><b style="color:var(--blue)">IlmPath ইলমপাথ</b> — জ্ঞানের পথে, সাফল্যের সাথে।<br>
+<a href="courses.html">কোর্স</a> · <a href="practice.html">প্র্যাকটিস</a> · <a href="routine.html">রুটিন</a> · <a href="privacy.html">গোপনীয়তা নীতি</a> · <a href="terms.html">শর্তাবলি</a><br>
+© ২০২৬ IlmPath · beta সংস্করণ</footer>
+<nav class="bottomnav">
+<a href="index.html"><b>🏠</b>হোম</a><a href="courses.html"><b>🎓</b>কোর্স</a><a href="practice.html"><b>✍️</b>প্র্যাকটিস</a><a href="dashboard.html"><b>📊</b>ড্যাশবোর্ড</a><a href="login.html" class="active"><b>👤</b>প্রোফাইল</a>
+</nav>
+<div class="modal" id="betaModal"><div class="box"><h3>🚧 শীঘ্রই আসছে</h3><p id="betaText"></p><button class="btn" id="betaClose">ঠিক আছে</button></div></div>
+<script src="config.js"></script>
+<script src="auth.js"></script>
+<script src="app.js"></script>
+<script>
+(function () {
+  var stateBox = document.getElementById('authState');
+
+  function esc(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  function bindButtons() {
+    var inBtn = document.getElementById('btnSignIn');
+    var upBtn = document.getElementById('btnSignUp');
+    if (inBtn) inBtn.addEventListener('click', function () {
+      IlmAuth.signIn().catch(function () { showError(); });
+    });
+    if (upBtn) upBtn.addEventListener('click', function () {
+      IlmAuth.signUp().catch(function () { showError(); });
+    });
+  }
+
+  function showError() {
+    var note = document.getElementById('setupNote');
+    if (note) {
+      note.style.display = 'block';
+      note.innerHTML = '⚠️ লগইন সিস্টেমে এখন সমস্যা হচ্ছে — একটু পরে আবার চেষ্টা করো। ততদিন কোর্স, প্র্যাকটিস ও রুটিন ফ্রিতে চলবে।';
+    }
+  }
+
+  function renderSignedOut(configured) {
+    stateBox.innerHTML =
+      '<div class="authbtns">' +
+      '<button class="btn" id="btnSignIn">লগইন করো</button>' +
+      '<button class="btn ghost" id="btnSignUp">নতুন অ্যাকাউন্ট খোলো</button></div>' +
+      (configured ? '' :
+        '<div class="setupnote">🚧 <b>অ্যাকাউন্ট সিস্টেম সেটআপ চলছে।</b> ' +
+        'এখনো লগইন চালু হয়নি — বাটনে চাপ দিলে আসল অ্যাকাউন্ট খুলবে না, শুধু নোটিস দেখাবে। ' +
+        'সেটআপ শেষ হলেই এখানে সত্যিকারের লগইন চালু হবে।</div>');
+    bindButtons();
+  }
+
+  function renderSignedIn(user) {
+    var email = user.primaryEmailAddress &&
+      user.primaryEmailAddress.emailAddress;
+    stateBox.innerHTML =
+      '<div class="userbox">✅ লগইন করা আছে<br><b>' +
+      esc(user.fullName || user.firstName || 'শিক্ষার্থী') + '</b>' +
+      (email ? '<br>' + esc(email) : '') + '</div>' +
+      '<div class="authbtns">' +
+      '<a class="btn" href="dashboard.html">ড্যাশবোর্ডে যাও →</a>' +
+      '<button class="btn ghost" id="btnSignOut">লগআউট করো</button></div>';
+    document.getElementById('btnSignOut').addEventListener('click', function () {
+      IlmAuth.signOut().then(function () { renderSignedOut(true); });
+    });
+  }
+
+  if (!IlmAuth.isConfigured()) {
+    // সৎ অবস্থা: key বসানো হয়নি, লগইন এখনো চালু নয়।
+    renderSignedOut(false);
+    return;
+  }
+
+  IlmAuth.init().then(function (res) {
+    if (res.user) renderSignedIn(res.user);
+    else renderSignedOut(true);
+    IlmAuth.onAuthChange(function (user) {
+      if (user) renderSignedIn(user);
+      else renderSignedOut(true);
+    });
+  }).catch(function () {
+    renderSignedOut(true);
+    showError();
+  });
+})();
+</script></body></html>
