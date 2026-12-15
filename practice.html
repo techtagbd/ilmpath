@@ -18,16 +18,18 @@ function bn(n){return String(n).replace(/\d/g,function(d){return '০১২৩�
 function render(){
  done=0;score=0;upd();
  document.getElementById('quiz').innerHTML=QS.map(function(q,qi){
+  var order=q[2].map(function(o,oi){return oi});for(var i=order.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=order[i];order[i]=order[j];order[j]=t}
+  q._order=order;
   return '<div class="q"><div class="meta">'+q[0]+' · প্রশ্ন '+bn(qi+1)+'</div><h3>'+q[1]+'</h3>'+
-   q[2].map(function(o,oi){return '<button class="opt" data-q="'+qi+'" data-o="'+oi+'">'+'কখগঘ'[oi]+'. '+o+'</button>'}).join('')+
+   order.map(function(oi,pos){return '<button class="opt" data-q="'+qi+'" data-o="'+oi+'">'+'কখগঘ'[pos]+'. '+q[2][oi]+'</button>'}).join('')+
    '<div class="expl" id="ex'+qi+'">💡 '+q[4]+'</div></div>'}).join('');
  document.querySelectorAll('.opt').forEach(function(b){b.addEventListener('click',function(){
    var qi=+b.getAttribute('data-q'),oi=+b.getAttribute('data-o'),q=QS[qi];
    var opts=b.parentNode.querySelectorAll('.opt');
    if(opts[0].disabled)return;
    opts.forEach(function(o){o.disabled=true});
-   opts[q[3]].classList.add('right');
-   if(oi===q[3])score++;else b.classList.add('wrong');
+   opts.forEach(function(o){if(+o.getAttribute('data-o')===q[3]){o.classList.add('right');o.textContent='✅ '+o.textContent}});
+   if(oi===q[3])score++;else{b.classList.add('wrong');b.textContent='❌ '+b.textContent}
    document.getElementById('ex'+qi).style.display='block';
    done++;upd();
  })});

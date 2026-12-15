@@ -78,3 +78,10 @@ form.routine input,form.routine select{padding:11px 14px;border:1.5px solid var(
 .chbody h3{font-size:16px;margin-bottom:4px;line-height:1.5}
 .chbody p{font-size:13px;color:var(--mut);line-height:1.6;margin-bottom:8px}
 .chbody a.more{color:var(--blue);font-weight:700;font-size:13px;margin-right:10px;display:inline-block;margin-top:4px}
+
+h2.sec{scroll-margin-top:76px}
+.btn{min-height:44px}
+:focus-visible{outline:3px solid #1663ff88;outline-offset:2px}
+.tool{font-size:13px;min-height:64px}
+.chip{min-height:40px}
+.opt.right{color:#066b3c}.opt.wrong{color:#b42318}

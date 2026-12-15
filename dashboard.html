@@ -8,13 +8,11 @@
 <main class="wrap">
 <h2 class="sec" style="margin-top:6px">📊 আমার ড্যাশবোর্ড</h2>
 <p style="color:var(--mut);margin-bottom:16px;line-height:1.7">এই ব্রাউজারে করা কোর্সের আসল প্রগ্রেস এখানে দেখাবে। লগইন করলে অ্যাকাউন্টেও সেভ হবে (server sync পরের ধাপে)।</p>
-<div class="bar"><b>▶️ যেখানে ছেড়েছিলে</b><br><span style="color:var(--mut);font-size:14px">আরবি ২য় · বাব তাফাউল — সিগাহ চেনার কৌশল</span>
-<div class="prog"><i style="width:45%"></i></div>
-<a class="btn" style="margin-top:12px" href="practice.html">প্র্যাকটিস চালিয়ে যাও</a></div>
+<div class="bar" id="continueCard"><b>▶️ যেখানে ছেড়েছিলে</b><br><span style="color:var(--mut);font-size:14px">লোড হচ্ছে…</span></div>
 <h2 class="sec">বিষয়ভিত্তিক প্রোগ্রেস (এই ব্রাউজার)</h2><div id="subjProg"><p style="color:var(--mut)">লোড হচ্ছে…</p></div>
-<h2 class="sec">📝 আসন্ন পরীক্ষা <span class="tag">নমুনা</span></h2>
-<div class="item">📝 সাপ্তাহিক মডেল টেস্ট — সব বিষয়<span style="margin-left:auto;color:var(--mut);font-size:13px">শুক্রবার</span></div>
-<div class="item">✍️ MCQ চ্যালেঞ্জ — আরবি ব্যাকরণ<span style="margin-left:auto;color:var(--mut);font-size:13px">রবিবার</span></div>
+<h2 class="sec">📝 এখনই পরীক্ষা দাও</h2>
+<div class="item">📝 মডেল টেস্ট — সব বিষয়<a class="btn" style="margin-left:auto" href="exam.html">শুরু করো</a></div>
+<div class="item">✍️ MCQ প্র্যাকটিস<a class="btn ghost" style="margin-left:auto" href="practice.html">শুরু করো</a></div>
 <div style="margin-top:18px"><a class="btn ghost" href="routine.html">📅 আমার রুটিন বানাও</a></div>
 </main>
 <footer><b style="color:var(--blue)">IlmPath ইলমপাথ</b> — জ্ঞানের পথে, সাফল্যের সাথে।<br>
@@ -29,6 +27,11 @@ window.ILMPATH_COURSES.filter(function(c){return c.subject===s.slug}).forEach(fu
 try{var st=JSON.parse(localStorage.getItem('ilmpath-progress-'+c.slug)||'{}');done+=Object.keys(st.done||{}).filter(function(k){return st.done[k]}).length}catch(e){}});
 var pct=tot?Math.round(done/tot*100):0;
 return '<div class="bar">'+s.icon+' '+s.name+' · '+pct+'% ('+done+'/'+tot+' ক্লাস)<div class="prog"><i style="width:'+pct+'%"></i></div></div>'}).join('');
-el.innerHTML=html;})();
+el.innerHTML=html;
+var best=null;window.ILMPATH_COURSES.forEach(function(c){try{var st=JSON.parse(localStorage.getItem('ilmpath-progress-'+c.slug)||'{}');var d=Object.keys(st.done||{}).length;if((d||st.last)&&(!best||d>best.d))best={c:c,d:d,last:st.last||0}}catch(e){}});
+var cc=document.getElementById('continueCard');
+if(best){var pc=Math.round(best.d/best.c.lessons.length*100);cc.innerHTML='<b>▶️ যেখানে ছেড়েছিলে</b><br><span style="color:var(--mut);font-size:14px">'+best.c.title+' · ক্লাস '+(best.last+1)+' · '+pc+'% সম্পন্ন</span><div class="prog"><i style="width:'+pc+'%"></i></div><a class="btn" style="margin-top:12px" href="course-player.html?course='+best.c.slug+'">চালিয়ে যাও</a>';}
+else{cc.innerHTML='<b>▶️ এখনো কোনো কোর্স শুরু করোনি</b><br><span style="color:var(--mut);font-size:14px">প্রথম কোর্স শুরু করলেই এখানে চালিয়ে যাওয়ার লিংক আসবে।</span><br><a class="btn" style="margin-top:12px" href="courses.html">কোর্স বেছে নাও</a>';}
+})();
 </script>
 <script src="app.js"></script></body></html>

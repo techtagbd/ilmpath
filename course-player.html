@@ -5,10 +5,11 @@
 .bar{height:10px;background:#dbe7ff;border-radius:99px;overflow:hidden} .bar i{display:block;height:100%;background:var(--blue);width:0}
 .row{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0} .ccard{background:#fff;border-radius:16px;padding:18px 14px;box-shadow:0 4px 14px #1663ff14}
 </style></head><body><header><a class="logo" href="index.html">IlmPath <small>ইলমপাথ</small></a><nav class="top"><a href="courses.html">কোর্স</a><a href="lessons.html">ভিডিও ক্লাস</a><a href="practice.html">প্র্যাকটিস</a><a href="exam.html">পরীক্ষা</a><a href="resources.html">রিসোর্স</a><a href="dashboard.html">ড্যাশবোর্ড</a><a class="keep btn" href="login.html">লগইন</a></nav></header><main class="wrap" id="app"><p>লোড হচ্ছে…</p></main>
-<script src="courses-data.js"></script><script src="config.js"></script><script src="auth.js"></script>
+<script src="courses-data.js"></script>
 <script>
 var q=new URLSearchParams(location.search), slug=q.get('course');
-var course=(window.ILMPATH_COURSES||[]).find(function(c){return c.slug===slug})||window.ILMPATH_COURSES[0];
+var course=(window.ILMPATH_COURSES||[]).find(function(c){return c.slug===slug});
+if(!course){document.getElementById('app').innerHTML='<h2 class="sec">😕 এই কোর্সটি পাওয়া যায়নি</h2><p style="color:var(--mut);line-height:1.7">লিংকটি পুরনো বা ভুল হতে পারে।</p><p style="margin-top:14px"><a class="btn" href="courses.html">সব কোর্স দেখো →</a></p>';throw new Error('course not found')}
 var subj=(window.ILMPATH_SUBJECTS||[]).find(function(s){return s.slug===course.subject})||{};
 var key='ilmpath-progress-'+course.slug, state={done:{},last:0};
 try{state=Object.assign(state,JSON.parse(localStorage.getItem(key)||'{}'))}catch(e){}
@@ -25,7 +26,7 @@ function render(){
  '<div class="bar" style="margin:12px 0"><i style="width:'+pct()+'%"></i></div><p><b>প্রগ্রেস: '+pct()+'%</b> ('+Object.keys(state.done).length+'/'+course.lessons.length+' সম্পন্ন)</p>'+
  '<h3 style="margin:16px 0 10px">▶️ ক্লাস '+(cur+1)+': '+l.title+'</h3>'+
  '<div id="ytwrap"><iframe class="player" id="ytframe" src="https://www.youtube-nocookie.com/embed/'+l.id+'?rel=0&enablejsapi=1" title="'+l.title.replace(/"/g,'')+'" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>'+
- '<div class="row"><button class="btn ghost" id="prev">← আগের ক্লাস</button><button class="btn" id="done">'+(state.done[cur]?'✅ সম্পন্ন (আবার চাপলে বাতিল)':'✔️ এই ক্লাস সম্পন্ন')+'</button><button class="btn ghost" id="next">পরের ক্লাস →</button>'+
+ '<div class="row"><button class="btn ghost" id="prev"'+(cur===0?' disabled style="opacity:.45"':'')+'>← আগের ক্লাস</button><button class="btn" id="done">'+(state.done[cur]?'✅ সম্পন্ন (আবার চাপলে বাতিল)':'✔️ এই ক্লাস সম্পন্ন')+'</button><button class="btn ghost" id="next">পরের ক্লাস →</button>'+
  '<a class="btn ghost" href="notes/'+course.subject+'.pdf" download>📄 '+subj.name+' নোট PDF ডাউনলোড</a></div>'+
  '<h3 class="sec">📋 ক্লাস তালিকা</h3>'+course.lessons.map(function(x,i){
    return '<button class="lesson'+(i===cur?' on':'')+(state.done[i]?' done':'')+'" data-i="'+i+'"><span>'+(state.done[i]?'✅':(i===cur?'▶️':'▫️'))+'</span><span><b>ক্লাস '+(i+1)+'</b><br>'+x.title+'</span></button>'}).join('')+
@@ -33,7 +34,7 @@ function render(){
  document.querySelectorAll('.lesson').forEach(function(b){b.onclick=function(){cur=+b.dataset.i;save();render();window.scrollTo(0,0)}});
  document.getElementById('prev').onclick=function(){if(cur>0){cur--;save();render()}};
  document.getElementById('next').onclick=function(){next()};
- document.getElementById('done').onclick=function(){state.done[cur]=!state.done[cur];if(!state.done[cur])delete state.done[cur];save();render()};
+ document.getElementById('done').onclick=function(){state.done[cur]=!state.done[cur];if(!state.done[cur])delete state.done[cur];save();var b=document.getElementById('done');b.textContent=state.done[cur]?'✅ সম্পন্ন (আবার চাপলে বাতিল)':'✔️ এই ক্লাস সম্পন্ন';document.querySelectorAll('.lesson')[cur].classList.toggle('done',!!state.done[cur]);var bar=document.querySelector('.bar i');if(bar)bar.style.width=pct()+'%'};
  loadYT();
 }
 function next(){state.done[cur]=true;if(cur<course.lessons.length-1)cur++;save();render();window.scrollTo(0,0)}

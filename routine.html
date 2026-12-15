@@ -9,12 +9,12 @@
 <h2 class="sec" style="margin-top:6px">📅 স্টাডি রুটিন প্ল্যানার</h2>
 <p style="color:var(--mut);margin-bottom:16px;line-height:1.7">বিষয় ও সময় যোগ করো — রুটিন এই ডিভাইসেই সেভ থাকবে (localStorage)। অ্যাকাউন্ট এলে সব ডিভাইসে sync হবে।</p>
 <form class="routine" id="routineForm">
-<select id="rSubject" required>
+<select id="rSubject" required aria-label="বিষয়">
 <option value="">বিষয় বেছে নাও</option><option>আল-কুরআন</option><option>আল-হাদিস</option>
 <option>আরবি ১ম</option><option>আরবি ২য়</option><option>ফিকহ</option><option>ইংরেজি</option>
 <option>বাংলা</option><option>ICT</option><option>মডেল টেস্ট</option><option>রিভিশন</option></select>
-<input id="rTime" type="time" required>
-<input id="rNote" type="text" placeholder="নোট (ঐচ্ছিক) — যেমন: অধ্যায় ৩, MCQ ২০টি">
+<input id="rTime" type="time" required aria-label="সময়">
+<input id="rNote" type="text" aria-label="নোট" placeholder="নোট (ঐচ্ছিক) — যেমন: অধ্যায় ৩, MCQ ২০টি">
 <button class="btn" type="submit">➕ রুটিনে যোগ করো</button></form>
 <div id="routineList"></div>
 <script>
@@ -26,7 +26,8 @@ function render(){
  var box=document.getElementById('routineList');
  if(!a.length){box.innerHTML='<p class="empty">এখনো রুটিন খালি — উপরে প্রথম পড়ার সময় যোগ করো।</p>';return}
  box.innerHTML=a.map(function(it,i){
-  return '<div class="item"><b>'+it.time+'</b><span>'+it.subject+(it.note?' · <span style="color:var(--mut)">'+it.note+'</span>':'')+
+  var esc=function(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')};
+  return '<div class="item"><b>'+esc(it.time)+'</b><span>'+esc(it.subject)+(it.note?' · <span style="color:var(--mut)">'+esc(it.note)+'</span>':'')+
   '</span><button class="del" data-i="'+i+'">মুছো</button></div>'}).join('');
  box.querySelectorAll('.del').forEach(function(b){b.addEventListener('click',function(){
    var a=load().sort(function(x,y){return x.time<y.time?-1:1});a.splice(+b.getAttribute('data-i'),1);save(a);render();});});
