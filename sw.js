@@ -1,6 +1,6 @@
 // IlmPath service worker — cache-first static assets, offline fallback to index.
 // Bump CACHE_VERSION on every deploy that changes cached files.
-const CACHE_VERSION = 'ilmpath-v4';
+const CACHE_VERSION = 'ilmpath-v5';
 const CORE = [
   './',
   './index.html',
@@ -25,7 +25,16 @@ const CORE = [
   './login.html',
   './results.html',
   './config.js',
-  './auth.js'
+  './auth.js',
+  './features.js',
+  './drive-notes.js',
+  './certificate.html',
+  './hand-note.html',
+  './study-tools.html',
+  './mahfil.html',
+  './course.html',
+  './owner-popup.js',
+  './owner.jpg'
 ];
 
 self.addEventListener('install', (event) => {

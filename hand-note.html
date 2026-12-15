@@ -45,7 +45,7 @@
  +'<p style="color:var(--mut);font-size:13px;margin-top:14px">এই নোট ভিডিওর transcript নয় — ক্লাসের শিরোনাম ও বিষয় অনুযায়ী মৌলিক সারাংশ কাঠামো ও অনুশীলনী। ভিডিও সংশ্লিষ্ট শিক্ষক/চ্যানেলের নিজস্ব কনটেন্ট; IlmPath-এ শুধু embed করা হয়েছে।</p></div>'
  +'<p class="noprint" style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap"><button class="btn" id="printBtn">🖨️ PDF হিসেবে প্রিন্ট/সেভ করো</button>'
  +(course.notePdf?'<a class="btn ghost" href="'+Ilm.esc(course.notePdf)+'" download>📄 পুরো কোর্সের নোট PDF</a>':'')
- +'<a class="btn ghost" href="notes/'+Ilm.esc(course.subject)+'.pdf" download>📄 '+Ilm.esc(subj.name)+' বিষয় নোট PDF</a>'
+ +(['quran','hadith','arabic1','arabic2','fiqh','english','bangla','ict'].indexOf(course.subject)>-1?'<a class="btn ghost" href="notes/'+Ilm.esc(course.subject)+'.pdf" download>📄 '+Ilm.esc(subj.name)+' বিষয় নোট PDF</a>':'')
  +(drive?'<a class="btn ghost" href="'+Ilm.esc(drive)+'" target="_blank" rel="noopener">☁️ Drive-এ দেখো</a>':'')
  +(idx>0?'<a class="btn ghost" href="hand-note.html?course='+Ilm.esc(course.slug)+'&lesson='+(idx-1)+'">← আগের ক্লাসের নোট</a>':'')
  +(idx<course.lessons.length-1?'<a class="btn ghost" href="hand-note.html?course='+Ilm.esc(course.slug)+'&lesson='+(idx+1)+'">পরের ক্লাসের নোট →</a>':'')

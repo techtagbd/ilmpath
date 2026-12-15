@@ -3,4 +3,4 @@ Allow: /
 Disallow: /admin.html
 Disallow: /admin/
 
-Sitemap: https://ilmpath-gamma.vercel.app/sitemap.xml
+Sitemap: https://ilmpath.smdigital.dpdns.org/sitemap.xml

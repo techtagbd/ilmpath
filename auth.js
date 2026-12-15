@@ -31,7 +31,7 @@
       : false;
   }
 
-  // ---- honest beta notice (reuses style.css .modal/.box) ------------------
+  // ---- honest notice when auth is not configured (style.css .modal/.box) --
   function showSetupNotice() {
     var m = document.getElementById("ilmAuthModal");
     if (!m) {
@@ -39,9 +39,9 @@
       m.id = "ilmAuthModal";
       m.className = "modal";
       m.innerHTML =
-        '<div class="box"><h3>🚧 অ্যাকাউন্ট সিস্টেম সেটআপ চলছে</h3>' +
-        "<p>লগইন ও রেজিস্ট্রেশন এখনো চালু হয়নি — সেটআপ শেষ হলেই এখানে " +
-        "আসল অ্যাকাউন্ট খোলা যাবে। ততদিন কোর্স, MCQ প্র্যাকটিস ও স্টাডি " +
+        '<div class="box"><h3>⚠️ লগইন এখন পাওয়া যাচ্ছে না</h3>' +
+        "<p>লগইন এই মুহূর্তে পাওয়া যাচ্ছে না — একটু পরে আবার চেষ্টা করো। " +
+        "ততদিন ফ্রি কোর্স, MCQ প্র্যাকটিস ও স্টাডি " +
         "রুটিন ফ্রিতে ব্যবহার করা যাচ্ছে।</p>" +
         '<button class="btn" id="ilmAuthClose">ঠিক আছে</button></div>';
       document.body.appendChild(m);
