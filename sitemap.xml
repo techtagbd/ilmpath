@@ -11,4 +11,5 @@
   <url><loc>https://ilmpath-gamma.vercel.app/login.html</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
   <url><loc>https://ilmpath-gamma.vercel.app/privacy.html</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
   <url><loc>https://ilmpath-gamma.vercel.app/terms.html</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://ilmpath-gamma.vercel.app/lessons.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
 </urlset>

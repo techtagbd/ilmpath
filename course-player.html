@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>কোর্স প্লেয়ার | IlmPath ইলমপাথ</title><link rel="stylesheet" href="style.css"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><meta name="theme-color" content="#1663ff"><style>
+<!DOCTYPE html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>কোর্স প্লেয়ার | IlmPath ইলমপাথ</title><meta name="description" content="IlmPath কোর্স প্লেয়ার — ওয়েবসাইটের ভিতরেই ভিডিও ক্লাস, auto-next, প্রগ্রেস ও নোট PDF।"><link rel="stylesheet" href="style.css"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><meta name="theme-color" content="#1663ff"><style>
 .player{aspect-ratio:16/9;width:100%;border:0;border-radius:16px;background:#000}
 .lesson{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:12px;margin:8px 0;font-family:inherit;cursor:pointer;font-size:14px;line-height:1.6}
 .lesson.on{border-color:var(--blue);outline:2px solid #1663ff33} .lesson.done{opacity:.75}
@@ -14,7 +14,7 @@ var key='ilmpath-progress-'+course.slug, state={done:{},last:0};
 try{state=Object.assign(state,JSON.parse(localStorage.getItem(key)||'{}'))}catch(e){}
 var cur=Math.min(state.last||0,course.lessons.length-1), yt=null;
 function save(){state.last=cur;try{localStorage.setItem(key,JSON.stringify(state))}catch(e){}
- if(window.IlmAuth&&IlmAuth.getSupabaseClient){IlmAuth.getSupabaseClient().then(function(sb){if(!sb)return;Promise.resolve(IlmAuth.getUser()).then(function(u){if(!u)return;sb.from('progress').upsert({user_id:u.id,lesson_id:course.slug+':'+cur,status:state.done[cur]?'completed':'in_progress',percent:Math.round(Object.keys(state.done).length/course.lessons.length*100)}).then(function(){},function(){})})}).catch(function(){})}}
+ /* progress localStorage-এ সেভ হয়; server sync-এর জন্য lessons টেবিলে কোর্স seed লাগবে (পরের ধাপ) */}
 function pct(){return Math.round(Object.keys(state.done).filter(function(k){return state.done[k]}).length/course.lessons.length*100)}
 function render(){
  var l=course.lessons[cur];

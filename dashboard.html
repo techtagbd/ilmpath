@@ -1,18 +1,17 @@
 <!DOCTYPE html><html lang="bn"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ড্যাশবোর্ড | IlmPath ইলমপাথ</title><meta name="description" content="শিক্ষার্থী ড্যাশবোর্ড">
-<link rel="stylesheet" href="style.css"></head><body>
+<link rel="stylesheet" href="style.css"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><meta name="theme-color" content="#1663ff"></head><body>
 <header><a class="logo" href="index.html">IlmPath <small>ইলমপাথ</small></a>
-<nav class="top"><a href="courses.html">কোর্স</a><a href="practice.html">প্র্যাকটিস</a><a href="routine.html">রুটিন</a><a href="dashboard.html">ড্যাশবোর্ড</a>
-<a class="keep btn" href="#" data-beta="লগইন / অ্যাকাউন্ট">লগইন</a></nav></header>
+<nav class="top"><a href="courses.html">কোর্স</a><a href="practice.html">প্র্যাকটিস</a><a href="exam.html">পরীক্ষা</a><a href="resources.html">রিসোর্স</a><a href="routine.html">রুটিন</a><a href="dashboard.html">ড্যাশবোর্ড</a>
+<a class="keep btn" href="login.html">লগইন</a></nav></header>
 <main class="wrap">
-<h2 class="sec" style="margin-top:6px">📊 আমার ড্যাশবোর্ড <span class="tag">নমুনা ডেটা</span></h2>
-<p style="color:var(--mut);margin-bottom:16px;line-height:1.7">এটি beta নমুনা ড্যাশবোর্ড। অ্যাকাউন্ট সিস্টেম চালু হলে এখানে তোমার আসল প্রোগ্রেস, রেজাল্ট ও রুটিন দেখাবে।</p>
+<h2 class="sec" style="margin-top:6px">📊 আমার ড্যাশবোর্ড</h2>
+<p style="color:var(--mut);margin-bottom:16px;line-height:1.7">এই ব্রাউজারে করা কোর্সের আসল প্রগ্রেস এখানে দেখাবে। লগইন করলে অ্যাকাউন্টেও সেভ হবে (server sync পরের ধাপে)।</p>
 <div class="bar"><b>▶️ যেখানে ছেড়েছিলে</b><br><span style="color:var(--mut);font-size:14px">আরবি ২য় · বাব তাফাউল — সিগাহ চেনার কৌশল</span>
 <div class="prog"><i style="width:45%"></i></div>
 <a class="btn" style="margin-top:12px" href="practice.html">প্র্যাকটিস চালিয়ে যাও</a></div>
-<h2 class="sec">বিষয়ভিত্তিক প্রোগ্রেস</h2>
-<div class="bar">📖 আল-কুরআন · 72%<div class="prog"><i style="width:72%"></i></div></div><div class="bar">🕌 আল-হাদিস · 58%<div class="prog"><i style="width:58%"></i></div></div><div class="bar">✒️ আরবি ২য় · 45%<div class="prog"><i style="width:45%"></i></div></div><div class="bar">🇬🇧 ইংরেজি · 80%<div class="prog"><i style="width:80%"></i></div></div><div class="bar">💻 ICT · 35%<div class="prog"><i style="width:35%"></i></div></div>
+<h2 class="sec">বিষয়ভিত্তিক প্রোগ্রেস (এই ব্রাউজার)</h2><div id="subjProg"><p style="color:var(--mut)">লোড হচ্ছে…</p></div>
 <h2 class="sec">📝 আসন্ন পরীক্ষা <span class="tag">নমুনা</span></h2>
 <div class="item">📝 সাপ্তাহিক মডেল টেস্ট — সব বিষয়<span style="margin-left:auto;color:var(--mut);font-size:13px">শুক্রবার</span></div>
 <div class="item">✍️ MCQ চ্যালেঞ্জ — আরবি ব্যাকরণ<span style="margin-left:auto;color:var(--mut);font-size:13px">রবিবার</span></div>
@@ -21,6 +20,15 @@
 <footer><b style="color:var(--blue)">IlmPath ইলমপাথ</b> — জ্ঞানের পথে, সাফল্যের সাথে।<br>
 <a href="courses.html">কোর্স</a> · <a href="practice.html">প্র্যাকটিস</a> · <a href="routine.html">রুটিন</a> · <a href="privacy.html">গোপনীয়তা নীতি</a> · <a href="terms.html">শর্তাবলি</a><br>
 © ২০২৬ IlmPath · beta সংস্করণ</footer>
-<nav class="bottomnav"><a href="index.html"><b>🏠</b>হোম</a><a href="courses.html"><b>🎓</b>কোর্স</a><a href="practice.html"><b>✍️</b>প্র্যাকটিস</a><a href="dashboard.html" class=active><b>📊</b>ড্যাশবোর্ড</a><a href="#" data-beta="প্রোফাইল / অ্যাকাউন্ট"><b>👤</b>প্রোফাইল</a></nav>
+<nav class="bottomnav"><a href="index.html"><b>🏠</b>হোম</a><a href="courses.html"><b>🎓</b>কোর্স</a><a href="practice.html"><b>✍️</b>প্র্যাকটিস</a><a href="dashboard.html" class=active><b>📊</b>ড্যাশবোর্ড</a><a href="login.html"><b>👤</b>প্রোফাইল</a></nav>
 <div class="modal" id="betaModal"><div class="box"><h3>🚧 শীঘ্রই আসছে</h3><p id="betaText"></p><button class="btn" id="betaClose">ঠিক আছে</button></div></div>
+<script src="courses-data.js"></script><script>
+(function(){var el=document.getElementById('subjProg');if(!el||!window.ILMPATH_COURSES)return;
+var html=window.ILMPATH_SUBJECTS.map(function(s){var tot=0,done=0;
+window.ILMPATH_COURSES.filter(function(c){return c.subject===s.slug}).forEach(function(c){tot+=c.lessons.length;
+try{var st=JSON.parse(localStorage.getItem('ilmpath-progress-'+c.slug)||'{}');done+=Object.keys(st.done||{}).filter(function(k){return st.done[k]}).length}catch(e){}});
+var pct=tot?Math.round(done/tot*100):0;
+return '<div class="bar">'+s.icon+' '+s.name+' · '+pct+'% ('+done+'/'+tot+' ক্লাস)<div class="prog"><i style="width:'+pct+'%"></i></div></div>'}).join('');
+el.innerHTML=html;})();
+</script>
 <script src="app.js"></script></body></html>

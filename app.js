@@ -3,6 +3,7 @@ function betaNotice(feature){
   var m=document.getElementById('betaModal');
   if(m){document.getElementById('betaText').textContent=feature+' — এই ফিচারটি পরের ধাপে (অ্যাকাউন্ট সিস্টেমসহ) আসছে। এখন beta সংস্করণে কোর্স, MCQ প্র্যাকটিস ও রুটিন ব্যবহার করা যাবে।';m.classList.add('open');}
 }
+if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}
 document.addEventListener('DOMContentLoaded',function(){
   var m=document.getElementById('betaModal');
   if(m){m.addEventListener('click',function(e){if(e.target===m)m.classList.remove('open');});
