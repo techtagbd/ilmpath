@@ -1,0 +1,87 @@
+<!DOCTYPE html><html lang="bn"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>কোর্স | IlmPath ইলমপাথ</title>
+<meta name="description" content="আলিম ২০২৭ বিষয়ভিত্তিক কোর্সের অধ্যায় তালিকা">
+<link rel="stylesheet" href="style.css"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><meta name="theme-color" content="#1663ff"></head><body>
+<header><a class="logo" href="index.html">IlmPath <small>ইলমপাথ</small></a>
+<nav class="top"><a href="courses.html">কোর্স</a><a href="lessons.html">ভিডিও ক্লাস</a><a href="practice.html">প্র্যাকটিস</a><a href="exam.html">পরীক্ষা</a><a href="resources.html">রিসোর্স</a><a href="routine.html">রুটিন</a><a href="dashboard.html">ড্যাশবোর্ড</a>
+<a class="keep btn" href="login.html">লগইন</a></nav></header>
+<main class="wrap" id="courseMain"></main>
+<footer><b style="color:var(--blue)">IlmPath ইলমপাথ</b> — জ্ঞানের পথে, সাফল্যের সাথে।<br>
+<a href="courses.html">কোর্স</a> · <a href="lessons.html">ভিডিও ক্লাস</a> · <a href="practice.html">প্র্যাকটিস</a> · <a href="privacy.html">গোপনীয়তা নীতি</a> · <a href="terms.html">শর্তাবলি</a><br>
+© ২০২৬ IlmPath · beta সংস্করণ</footer>
+<nav class="bottomnav"><a href="index.html"><b>🏠</b>হোম</a><a href="courses.html" class="active"><b>🎓</b>কোর্স</a><a href="lessons.html"><b>🎥</b>ভিডিও</a><a href="practice.html"><b>✍️</b>প্র্যাকটিস</a><a href="dashboard.html"><b>📊</b>ড্যাশবোর্ড</a></nav>
+<script>
+// অধ্যায় তালিকা — সিলেবাস যাচাই সাপেক্ষে; ভিডিও থাকলে লিংক, না থাকলে “শীঘ্রই”
+var COURSES={
+quran:{icon:'📖',name:'আল-কুরআন',desc:'তাফসির, শানে নুযূল ও তাহকীক প্র্যাকটিস।',chapters:[
+ ['সূরা আল-ফাতিহা ও তাফসিরের ভূমিকা','তাফসিরের অর্থ, প্রকার ও সূরা ফাতিহার শিক্ষা।'],
+ ['নির্বাচিত সূরার তাফসির (১)','শানে নুযূলসহ আয়াতভিত্তিক ব্যাখ্যা।'],
+ ['নির্বাচিত সূরার তাফসির (২)','আহকাম ও জীবনের শিক্ষা।'],
+ ['তাহকীক অনুশীলন','সিগাহ, বহস, বাব, মাসদার, মাদ্দাহ ও জিনস নির্ণয়।'],
+ ['বোর্ড প্রশ্নের কৌশল','MCQ ও সৃজনশীল প্রশ্নের উত্তর লেখার নিয়ম।']]},
+hadith:{icon:'🕌',name:'আল-হাদিস',desc:'নির্বাচিত হাদিস, ব্যাখ্যা ও শিক্ষা।',chapters:[
+ ['হাদিস পরিচিতি ও পরিভাষা','হাদিস, সুন্নাহ, সনদ ও মতন।'],
+ ['মিসওয়াকের সুন্নাহ','সহিহ আল-বুখারি ৮৮৭।','lessons.html#miswak'],
+ ['সালাম ছড়িয়ে দাও','সহিহ মুসলিম ৫৪।','lessons.html#salam'],
+ ['নির্বাচিত হাদিস ব্যাখ্যা','অনুবাদ, রাবী পরিচিতি ও শিক্ষা।'],
+ ['হাদিসের তাহকীক ও প্রশ্ন কৌশল','শব্দ বিশ্লেষণ ও বোর্ড প্রশ্নের ধরন।']]},
+arabic1:{icon:'🔤',name:'আরবি ১ম পত্র',desc:'গদ্য, পদ্য ও অনুবাদ অনুশীলন।',chapters:[
+ ['গদ্য পাঠ ও অনুবাদ (১)','শব্দার্থসহ অনুবাদ অনুশীলন।'],
+ ['গদ্য পাঠ ও অনুবাদ (২)','প্রশ্নোত্তর ও সারাংশ।'],
+ ['পদ্য পাঠ ও ব্যাখ্যা','কবিতার ভাবার্থ ও সাহিত্যিক বিশ্লেষণ।'],
+ ['অনুবাদ দক্ষতা','আরবি থেকে বাংলা ও বাংলা থেকে আরবি।'],
+ ['বোর্ড প্রশ্নের কৌশল','MCQ ও সৃজনশীল অংশের প্রস্তুতি।']]},
+arabic2:{icon:'✒️',name:'আরবি ২য় পত্র',desc:'সরফ, নাহু ও আরবি ব্যাকরণ।',chapters:[
+ ['সরফ: সিগাহ ও বাব','মাদি, মুদারি, আমর ও মাসদারের গঠন।'],
+ ['সরফ: মাদ্দাহ ও জিনস','শব্দের মূল অক্ষর ও প্রকার নির্ণয়।'],
+ ['নাহু: ইরাব ও বাক্য গঠন','মারফু, মানসুব ও মাজরুর অবস্থা।'],
+ ['নাহু: জুমলা ও তার প্রকার','জুমলা ইসমিয়া ও ফিলিয়া।'],
+ ['তাহকীক ও বোর্ড প্রশ্ন','সম্মিলিত অনুশীলন ও কৌশল।']]},
+fiqh:{icon:'⚖️',name:'ফিকহ',desc:'ইবাদত ও মুআমালাতের মাসআলা।',chapters:[
+ ['তাহারাত','ওযু, গোসল ও তায়াম্মুমের মাসআলা।'],
+ ['সালাত','নামাজের ফরজ, ওয়াজিব ও সুন্নাত।'],
+ ['সাওম','রোজার মাসআলা ও কাযা-কাফফারা।'],
+ ['যাকাত ও হজ','নিসাব, যাকাতের খাত ও হজের বিধান।'],
+ ['মুআমালাত পরিচিতি','ক্রয়-বিক্রয় ও লেনদেনের মূলনীতি।']]},
+english:{icon:'🇬🇧',name:'ইংরেজি',desc:'Grammar, writing ও board প্রশ্নের কৌশল।',chapters:[
+ ['Right Form of Verb','Tense ও subject-verb agreement-এর ট্রিক।'],
+ ['Article ও Connector','a/an/the এবং linking word-এর নিয়ম।'],
+ ['Voice Change','Active-passive রূপান্তরের সহজ কৌশল।'],
+ ['Narration','Direct-indirect speech-এর নিয়ম।'],
+ ['Paragraph ও Writing','Board-standard paragraph লেখার কাঠামো।']]},
+bangla:{icon:'🇧🇩',name:'বাংলা',desc:'সাহিত্য, ব্যাকরণ ও নির্মিতি।',chapters:[
+ ['গদ্য সাহিত্য','নির্বাচিত গদ্যের বিশ্লেষণ ও প্রশ্নোত্তর।'],
+ ['পদ্য সাহিত্য','কবিতার ভাব, ছন্দ ও ব্যাখ্যা।'],
+ ['বাংলাদেশের ইতিহাস ও বিজয় দিবস','ভাষা আন্দোলন থেকে মুক্তিযুদ্ধ।','lessons.html#bijoy'],
+ ['ব্যাকরণ','ধ্বনি, শব্দ, বাক্য ও সমাস।'],
+ ['নির্মিতি','ভাব-সম্প্রসারণ, সারাংশ ও রচনা।']]},
+ict:{icon:'💻',name:'ICT',desc:'তথ্য ও যোগাযোগ প্রযুক্তি, অধ্যায়ভিত্তিক।',chapters:[
+ ['বিশ্ব ও বাংলাদেশ প্রেক্ষিত','তথ্য প্রযুক্তির ধারণা ও প্রয়োগ।'],
+ ['কমিউনিকেশন ও নেটওয়ার্কিং','নেটওয়ার্কের প্রকার ও টপোলজি।'],
+ ['সংখ্যা পদ্ধতি ও ডিজিটাল ডিভাইস','বাইনারি, লজিক গেট ও বুলিয়ান অ্যালজেবরা।'],
+ ['ওয়েব ডিজাইন ও HTML','HTML ট্যাগ ও ওয়েবপেজ তৈরি।'],
+ ['ডেটাবেস ও প্রোগ্রামিং','SQL-এর ভিত্তি ও C প্রোগ্রামিং পরিচিতি।']]}
+};
+(function(){
+  var key=new URLSearchParams(location.search).get('subject')||'quran';
+  var c=COURSES[key],main=document.getElementById('courseMain');
+  if(!c){main.innerHTML='<h2 class="sec">কোর্স পাওয়া যায়নি</h2><p class="empty">এই বিষয়ের কোর্স এখনো নেই। <a href="courses.html" style="color:var(--blue);font-weight:700">সব কোর্স দেখো →</a></p>';return;}
+  document.title=c.name+' কোর্স | IlmPath ইলমপাথ';
+  var html='<h2 class="sec" style="margin-top:6px">'+c.icon+' '+c.name+' — আলিম ২০২৭</h2>'
+    +'<p style="color:var(--mut);line-height:1.7;margin-bottom:6px">'+c.desc+'</p>'
+    +'<p style="margin-bottom:16px"><span class="tag">ফ্রি · beta</span> <span class="tag">অধ্যায় তালিকা সিলেবাস যাচাই সাপেক্ষে</span></p>';
+  c.chapters.forEach(function(ch,i){
+    html+='<div class="chapter"><div class="chnum">'+(i+1)+'</div><div class="chbody"><h3>'+ch[0]+'</h3><p>'+ch[1]+'</p>'
+      +(ch[2]?'<a class="more" href="'+ch[2]+'">🎥 ভিডিও ক্লাস দেখো →</a>'
+             :'<span class="tag">🎥 ভিডিও শীঘ্রই</span>')
+      +' <a class="more" href="practice.html">✍️ MCQ প্র্যাকটিস</a>'
+      +' <a class="more" href="resources.html">📄 নোট/রিসোর্স</a>'
+      +'</div></div>';
+  });
+  html+='<div class="bar" style="margin-top:16px">📝 অধ্যায় শেষে <a href="exam.html" style="color:var(--blue);font-weight:700">মডেল টেস্ট</a> দাও, আর <a href="routine.html" style="color:var(--blue);font-weight:700">রুটিনে</a> এই বিষয়ের পড়ার সময় বসাও।</div>'
+    +'<p style="margin-top:14px"><a class="btn ghost" href="courses.html">← সব কোর্স</a> <a class="btn" href="lessons.html">🎥 ভিডিও ক্লাস</a></p>';
+  main.innerHTML=html;
+})();
+</script>
+<script src="app.js"></script></body></html>
