@@ -1,6 +1,6 @@
 // IlmPath service worker — cache-first static assets, offline fallback to index.
 // Bump CACHE_VERSION on every deploy that changes cached files.
-const CACHE_VERSION = 'ilmpath-v3';
+const CACHE_VERSION = 'ilmpath-v4';
 const CORE = [
   './',
   './index.html',
@@ -14,6 +14,9 @@ const CORE = [
   './style.css',
   './app.js',
   './icon.svg',
+  './icon-192.png',
+  './icon-512.png',
+  './og.png',
   './manifest.webmanifest',
   './lessons.html',
   './course-player.html',
