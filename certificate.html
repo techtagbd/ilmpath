@@ -1,0 +1,90 @@
+<!DOCTYPE html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>সার্টিফিকেট | IlmPath ইলমপাথ</title><meta name="description" content="IlmPath কোর্স ১০০% শেষ করে নিজের নামে সার্টিফিকেট তৈরি ও PDF ডাউনলোড করো, যাচাই কোডসহ।">
+<link rel="canonical" href="https://ilmpath.smdigital.dpdns.org/certificate.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="IlmPath ইলমপাথ"><meta property="og:locale" content="bn_BD"><meta property="og:title" content="সার্টিফিকেট | IlmPath ইলমপাথ"><meta property="og:description" content="কোর্স শেষ করে সার্টিফিকেট তৈরি করো।"><meta property="og:url" content="https://ilmpath.smdigital.dpdns.org/certificate.html"><meta property="og:image" content="https://ilmpath.smdigital.dpdns.org/og.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><meta name="theme-color" content="#1663ff"><style>
+.panel{background:#fff;border-radius:16px;padding:18px;box-shadow:0 4px 14px #1663ff14;margin-bottom:16px}
+.panel label{display:block;font-weight:700;font-size:14px;margin:12px 0 6px}
+.panel select,.panel input{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;font-size:15px;font-family:inherit;background:#fff}
+.cert{background:#fff;border:6px double #1663ff;border-radius:18px;padding:40px 28px;text-align:center;line-height:1.9;box-shadow:0 8px 30px #1663ff22;margin:18px 0}
+.cert h1{color:#1663ff;margin:6px 0}.cert .name{font-size:28px;font-weight:800;border-bottom:2px solid #dbe7ff;display:inline-block;padding:0 24px 4px}
+@media print{header,footer,.bottomnav,.noprint{display:none!important}body{background:#fff;padding:0}.wrap{max-width:none}.cert{box-shadow:none;margin:0}@page{size:A4 landscape;margin:12mm}}
+</style></head><body>
+<header><a class="logo" href="index.html">IlmPath <small>ইলমপাথ</small></a><nav class="top"><a href="courses.html">কোর্স</a><a href="practice.html">প্র্যাকটিস</a><a href="exam.html">পরীক্ষা</a><a href="resources.html">রিসোর্স</a><a href="dashboard.html">ড্যাশবোর্ড</a><a class="keep btn" href="login.html">লগইন</a></nav></header>
+<main class="wrap">
+<h2 class="sec" style="margin-top:6px">🏅 কোর্স সার্টিফিকেট</h2>
+<p style="color:var(--mut);line-height:1.7;margin-bottom:14px">যে কোর্সের সব ক্লাস এই ডিভাইসে ১০০% সম্পন্ন, তার সার্টিফিকেট নিজের নামে তৈরি করে প্রিন্ট/PDF সেভ করা যাবে। সার্টিফিকেটে একটি যাচাই কোড থাকবে — নাম ও কোর্স মিলিয়ে নিচে যাচাই করা যায়।</p>
+<div class="panel noprint">
+<label for="courseSel">কোর্স বেছে নাও</label><select id="courseSel"></select>
+<div id="progInfo" style="margin-top:12px;line-height:1.7"></div>
+<label for="nameIn">সার্টিফিকেটে তোমার নাম</label><input id="nameIn" type="text" maxlength="60" placeholder="যেমন: মোঃ আব্দুল্লাহ" autocomplete="name">
+<div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap"><button class="btn" id="makeBtn">🏅 সার্টিফিকেট তৈরি করো</button><button class="btn ghost" id="printBtn" style="display:none">🖨️ প্রিন্ট / PDF সেভ</button></div>
+<p id="msg" style="margin-top:12px;line-height:1.7"></p>
+</div>
+<div id="certBox"></div>
+<div class="panel noprint">
+<h3>🔎 সার্টিফিকেট যাচাই</h3>
+<label for="vName">নাম</label><input id="vName" type="text" maxlength="60" placeholder="সার্টিফিকেটে লেখা নাম">
+<label for="vCourse">কোর্স</label><select id="vCourse"></select>
+<label for="vCode">যাচাই কোড</label><input id="vCode" type="text" maxlength="30" placeholder="ILM-XXXXXXXX">
+<div style="margin-top:14px"><button class="btn ghost" id="verifyBtn">যাচাই করো</button></div>
+<p id="vMsg" style="margin-top:12px;line-height:1.7"></p>
+</div>
+<p class="noprint" style="color:var(--mut);font-size:13px;line-height:1.7">সৎ নোট: প্রগ্রেস এই ডিভাইসের ব্রাউজারেই সেভ থাকে, তাই সার্টিফিকেটও এই ডিভাইসের প্রগ্রেসের ভিত্তিতে তৈরি হয়। এটি কোনো বোর্ড/সরকারি সনদ নয় — IlmPath কোর্স সম্পন্নের স্বীকৃতি।</p>
+</main>
+<footer><b style="color:var(--blue)">IlmPath ইলমপাথ</b> — জ্ঞানের পথে, সাফল্যের সাথে।<br><a href="courses.html">কোর্স</a> · <a href="practice.html">প্র্যাকটিস</a> · <a href="privacy.html">গোপনীয়তা নীতি</a> · <a href="terms.html">শর্তাবলি</a><br>© ২০২৬ IlmPath<br>স্বত্বাধিকারী ও প্রতিষ্ঠাতা: <b>সাইদী আহমেদ</b></footer>
+<nav class="bottomnav"><a href="index.html"><b>🏠</b>হোম</a><a href="courses.html"><b>🎓</b>কোর্স</a><a href="practice.html"><b>✍️</b>প্র্যাকটিস</a><a href="dashboard.html"><b>📊</b>ড্যাশবোর্ড</a><a href="login.html"><b>👤</b>প্রোফাইল</a></nav>
+<script src="courses-data.js"></script><script src="features.js"></script><script>
+(function(){
+ var courses=window.ILMPATH_COURSES||[];
+ var sel=document.getElementById('courseSel'),vsel=document.getElementById('vCourse');
+ function opts(el){el.innerHTML=courses.map(function(c){var p=Ilm.progress(c);return '<option value="'+Ilm.esc(c.slug)+'">'+Ilm.esc(Ilm.subjectOf(c).icon+' '+c.title)+' ('+Ilm.bn(p.pct)+'%)</option>'}).join('')}
+ opts(sel);opts(vsel);
+ var q=new URLSearchParams(location.search).get('course');
+ if(q&&courses.some(function(c){return c.slug===q})){sel.value=q;vsel.value=q}
+ var savedName=Ilm.lsGet('ilmpath-cert-name','');if(savedName)document.getElementById('nameIn').value=savedName;
+ function course(){return courses.find(function(c){return c.slug===sel.value})}
+ function refresh(){
+  var c=course();if(!c)return;var p=Ilm.progress(c);var left=p.total-p.done;
+  document.getElementById('progInfo').innerHTML='<b>প্রগ্রেস: '+Ilm.bn(p.pct)+'%</b> ('+Ilm.bn(p.done)+'/'+Ilm.bn(p.total)+' ক্লাস সম্পন্ন)'+
+   (left>0?' — সার্টিফিকেটের জন্য আর <b>'+Ilm.bn(left)+'টি ক্লাস</b> বাকি। <a href="course-player.html?course='+Ilm.esc(c.slug)+'" style="color:var(--blue);font-weight:700">কোর্স চালিয়ে যাও →</a>'
+          :' — 🎉 কোর্স সম্পন্ন! এখন সার্টিফিকেট তৈরি করা যাবে।');
+ }
+ sel.addEventListener('change',refresh);refresh();
+ function codeFor(name,c){
+  return Ilm.sha256Hex(name.trim().toLowerCase()+'|'+c.slug+'|'+c.lessons.length).then(function(h){
+   if(!h){var s=0,str=name+c.slug;for(var i=0;i<str.length;i++)s=(s*31+str.charCodeAt(i))>>>0;h=s.toString(16).padStart(8,'0')}
+   return 'ILM-'+h.slice(0,8).toUpperCase();
+  });
+ }
+ document.getElementById('makeBtn').addEventListener('click',function(){
+  var c=course(),name=document.getElementById('nameIn').value.trim(),msg=document.getElementById('msg');
+  if(!c){msg.textContent='আগে কোর্স বেছে নাও।';return}
+  var p=Ilm.progress(c);
+  if(p.done<p.total){msg.innerHTML='⚠️ এই কোর্স এখনো ১০০% শেষ হয়নি — আর <b>'+Ilm.bn(p.total-p.done)+'টি ক্লাস</b> বাকি ('+Ilm.bn(p.pct)+'% সম্পন্ন)। সব ক্লাস শেষ করে আবার এসো।';return}
+  if(!name){msg.textContent='⚠️ সার্টিফিকেটে দেওয়ার জন্য তোমার নাম লেখো।';return}
+  Ilm.lsSet('ilmpath-cert-name',name);
+  codeFor(name,c).then(function(code){
+   var date=new Date().toLocaleDateString('bn-BD',{day:'numeric',month:'long',year:'numeric'});
+   document.getElementById('certBox').innerHTML='<div class="cert"><p style="letter-spacing:2px;color:var(--mut)">IlmPath ইলমপাথ · জ্ঞানের পথে, সাফল্যের সাথে।</p><h1>🏆 সার্টিফিকেট অব কমপ্লিশন</h1><p>এই মর্মে প্রত্যয়ন করা যাচ্ছে যে</p><p class="name">'+Ilm.esc(name)+'</p><p>সফলভাবে সম্পন্ন করেছেন<br><b style="font-size:19px">'+Ilm.esc(c.title)+'</b><br>('+Ilm.bn(c.lessons.length)+'টি ক্লাস · শিক্ষক/চ্যানেল: '+Ilm.esc(c.teacher)+' · '+Ilm.esc(c.channel)+')</p><p style="color:var(--mut)">তারিখ: '+Ilm.esc(date)+'<br>যাচাই কোড: <b>'+code+'</b> · ilmpath.smdigital.dpdns.org/certificate.html<br>স্বত্বাধিকারী ও প্রতিষ্ঠাতা: <b>সাইদী আহমেদ</b></p></div>';
+   document.getElementById('printBtn').style.display='';
+   msg.textContent='✅ সার্টিফিকেট তৈরি হয়েছে। "প্রিন্ট / PDF সেভ" চাপ দিয়ে PDF হিসেবে সেভ করে রাখো।';
+   var issued=Ilm.lsGet('ilmpath-certificates',[]);
+   if(!issued.some(function(x){return x.code===code}))issued.push({name:name,slug:c.slug,code:code,date:new Date().toISOString()});
+   Ilm.lsSet('ilmpath-certificates',issued);
+   document.getElementById('certBox').scrollIntoView({behavior:'smooth'});
+  });
+ });
+ document.getElementById('printBtn').addEventListener('click',function(){window.print()});
+ document.getElementById('verifyBtn').addEventListener('click',function(){
+  var name=document.getElementById('vName').value.trim(),code=document.getElementById('vCode').value.trim().toUpperCase();
+  var c=courses.find(function(x){return x.slug===vsel.value}),m=document.getElementById('vMsg');
+  if(!name||!code||!c){m.textContent='নাম, কোর্স ও যাচাই কোড — তিনটাই দাও।';return}
+  codeFor(name,c).then(function(expected){
+   m.innerHTML=expected===code?'✅ <b>যাচাই সফল:</b> এই কোডটি "'+Ilm.esc(name)+'"-এর "'+Ilm.esc(c.title)+'" কোর্সের সার্টিফিকেটের সঙ্গে মিলেছে।'
+     :'❌ কোড মিললো না — নামের বানান, কোর্স বা কোড আবার যাচাই করো।';
+  });
+ });
+})();
+</script><script src="app.js"></script><script src="owner-popup.js"></script>
+</body></html>
