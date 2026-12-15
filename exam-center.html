@@ -1,0 +1,61 @@
+<!DOCTYPE html><html lang="bn"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Exam Center — পরীক্ষা কেন্দ্র | IlmPath ইলমপাথ</title><meta name="description" content="Daily Quiz, বিষয়ভিত্তিক টেস্ট, Full Model Test ও ১০০ নম্বরের পরীক্ষা — টাইমার, নেগেটিভ মার্কিং, তাৎক্ষণিক ফলাফল ও ভুল বিশ্লেষণ">
+<link rel="canonical" href="https://ilmpath.smdigital.dpdns.org/exam-center.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="IlmPath ইলমপাথ"><meta property="og:locale" content="bn_BD"><meta property="og:title" content="Exam Center — পরীক্ষা কেন্দ্র | IlmPath ইলমপাথ"><meta property="og:description" content="Daily Quiz, মডেল টেস্ট, ১০০ নম্বরের পরীক্ষা — টাইমারসহ, তাৎক্ষণিক ফলাফল ও পর্যালোচনা"><meta property="og:url" content="https://ilmpath.smdigital.dpdns.org/exam-center.html"><meta property="og:image" content="https://ilmpath.smdigital.dpdns.org/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="IlmPath ইলমপাথ — আলিম ২০২৭ প্রস্তুতি">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Exam Center | IlmPath ইলমপাথ"><meta name="twitter:description" content="Daily Quiz, মডেল টেস্ট, ১০০ নম্বরের পরীক্ষা — টাইমারসহ"><meta name="twitter:image" content="https://ilmpath.smdigital.dpdns.org/og.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+<style>
+.timerbar{position:sticky;top:58px;z-index:10;background:var(--dark);color:#fff;border-radius:14px;padding:12px 16px;display:flex;align-items:center;gap:12px;font-weight:700;margin-bottom:14px;flex-wrap:wrap}
+.timerbar .clock{font-size:20px;font-variant-numeric:tabular-nums}
+.timerbar.low .clock{color:#ff8a80}
+.timerbar .prog{flex:1;min-width:90px;margin:0;background:#ffffff33}
+.timerbar .prog i{background:#fff}
+.palette{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:14px}
+.palette button{width:38px;height:38px;border-radius:11px;border:1.5px solid var(--line);background:#fff;font-weight:700;font-size:13px;cursor:pointer;font-family:inherit;color:var(--mut)}
+.palette button.answered{background:var(--blue);border-color:var(--blue);color:#fff}
+.palette button.current{box-shadow:0 0 0 2.5px var(--dark)}
+.opt.sel{background:#e3ecff;border-color:var(--blue);color:var(--blue);font-weight:700}
+.navrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+.bigscore{font-size:44px;font-weight:800;color:var(--blue);line-height:1.2}
+.weak{background:#fff8e1;border:1.5px solid #f2c94c;border-radius:14px;padding:14px 16px;line-height:1.9;font-size:14px;margin-bottom:14px}
+</style><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><meta name="theme-color" content="#1663ff"></head><body>
+<header><a class="logo" href="index.html">IlmPath <small>ইলমপাথ</small></a>
+<nav class="top"><a href="courses.html">কোর্স</a><a href="practice.html">প্র্যাকটিস</a><a href="exam-center.html">Exam Center</a><a href="exam.html">সার্ভার পরীক্ষা</a><a href="dashboard.html">ড্যাশবোর্ড</a>
+<a class="keep btn" href="login.html">লগইন</a></nav></header>
+<main class="wrap">
+<section id="pickerView">
+<h2 class="sec" style="margin-top:6px">🏫 Exam Center — পরীক্ষা কেন্দ্র</h2>
+<div id="picker"><p style="color:var(--mut)">লোড হচ্ছে…</p></div>
+<p style="color:var(--mut);font-size:13px;line-height:1.7;margin-top:14px">শিক্ষক-প্রকাশিত সার্ভার পরীক্ষা দিতে <a href="exam.html" style="color:var(--blue);font-weight:700">সার্ভার পরীক্ষা পেজে</a> যাও। এখানকার প্রশ্ন সিলেবাস অনুযায়ী তৈরি অনুশীলনী প্রশ্ন (বোর্ড প্রশ্ন নয়)।</p>
+</section>
+<section id="examView" style="display:none">
+<div class="timerbar" id="timerBar">
+<span>⏱️ <span class="clock" id="clock">১০:০০</span></span>
+<div class="prog"><i id="ansProg" style="width:0%"></i></div>
+<span id="ansCount" style="font-size:13px"></span>
+<button class="btn" id="submitBtn" style="padding:8px 16px">জমা দাও</button>
+</div>
+<div class="palette" id="palette"></div>
+<div id="qBox"></div>
+<div class="navrow">
+<button class="btn ghost" id="prevBtn">⬅️ আগের</button>
+<button class="btn" id="nextBtn">পরের ➡️</button>
+</div>
+</section>
+<section id="resultView" style="display:none"></section>
+</main>
+<footer><b style="color:var(--blue)">IlmPath ইলমপাথ</b> — জ্ঞানের পথে, সাফল্যের সাথে।<br>
+<a href="courses.html">কোর্স</a> · <a href="practice.html">প্র্যাকটিস</a> · <a href="exam-center.html">Exam Center</a> · <a href="results.html">ফলাফল</a> · <a href="privacy.html">গোপনীয়তা নীতি</a> · <a href="terms.html">শর্তাবলি</a><br>
+© ২০২৬ IlmPath<br>স্বত্বাধিকারী ও প্রতিষ্ঠাতা: <b>সাইদী আহমেদ</b></footer>
+<nav class="bottomnav"><a href="index.html"><b>🏠</b>হোম</a><a href="courses.html"><b>🎓</b>কোর্স</a><a href="exam-center.html" class="active"><b>🏫</b>পরীক্ষা</a><a href="dashboard.html"><b>📊</b>ড্যাশবোর্ড</a><a href="login.html"><b>👤</b>প্রোফাইল</a></nav>
+<div class="modal" id="confirmModal"><div class="box"><h3>📤 পরীক্ষা জমা দেবে?</h3><p id="confirmText"></p>
+<div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
+<button class="btn ghost" id="confirmNo">আরো উত্তর দিই</button>
+<button class="btn" id="confirmYes">হ্যাঁ, জমা দাও</button></div></div></div>
+<script src="features.js"></script>
+<script src="question-bank.js"></script>
+<script src="exam-center.js"></script>
+<script src="app.js"></script><script src="owner-popup.js"></script>
+</body></html>
