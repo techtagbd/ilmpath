@@ -26,7 +26,7 @@ function pct(){return course.lessons.length?Math.round(doneCount()/course.lesson
 function isLocked(i){return Ilm.isPaid(course)&&!Ilm.unlocked(course)&&i>=2}
 function render(){
  var l=course.lessons[cur],locked=isLocked(cur),paid=Ilm.isPaid(course);
- var drive=(window.ILMPATH_DRIVE_NOTES||{})[course.subject];
+ var drive=course.driveNote||(window.ILMPATH_DRIVE_NOTES||{})[course.subject];
  document.getElementById('app').innerHTML=
  '<p><a href="courses.html#'+Ilm.esc(course.subject)+'">← সব কোর্স</a></p>'+
  '<h2 class="sec">'+Ilm.esc(subj.icon+' '+course.title)+'</h2>'+

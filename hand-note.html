@@ -32,7 +32,7 @@
   income:['আজকের ক্লাসের কাজের ধাপগুলো ক্রম অনুযায়ী লেখো।','কোন টুল/সেটিং ব্যবহার হলো তা নোট করো।','নিজে ছোট একটি প্র্যাকটিস কাজ করে ফলাফল লেখো — আয়ের কোনো গ্যারান্টি নেই, দক্ষতাই আসল।']
  };
  var pts=(l.note&&l.note.length)?l.note:(guides[course.subject]||guides[Ilm.categoryOf(course)]||['এই ক্লাসের মূল বিষয়গুলো ভিডিও দেখে নিজের ভাষায় খাতায় লেখো।','গুরুত্বপূর্ণ সংজ্ঞা ও উদাহরণ আলাদা করে চিহ্নিত করো।','ক্লাস শেষে নিজেকে প্রশ্ন করে যাচাই করো।']);
- var drive=(window.ILMPATH_DRIVE_NOTES||{})[course.subject];
+ var drive=course.driveNote||(window.ILMPATH_DRIVE_NOTES||{})[course.subject];
  var noteKey='ilmpath-handnote-'+course.slug+'-'+idx;
  app.innerHTML='<p class="noprint"><a href="course-player.html?course='+Ilm.esc(course.slug)+'">← কোর্সে ফিরে যাও</a></p>'
  +'<div class="note"><p style="color:var(--mut);font-size:13px">IlmPath হ্যান্ড-নোট · AI-সহায়তায় তৈরি খসড়া, যাচাই সাপেক্ষে</p>'
