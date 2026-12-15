@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="bn"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>অ্যাডমিন প্যানেল | IlmPath ইলমপাথ</title><meta name="description" content="IlmPath অ্যাডমিন প্যানেল — কোর্স, প্রশ্ন ব্যাংক ও পরীক্ষা ব্যবস্থাপনা">
+<title>অ্যাডমিন প্যানেল | IlmPath ইলমপাথ</title><meta name="description" content="IlmPath অ্যাডমিন প্যানেল — কোর্স, প্রশ্ন ব্যাংক ও পরীক্ষা ব্যবস্থাপনা"><meta name="robots" content="noindex,nofollow">
 <link rel="canonical" href="https://ilmpath.smdigital.dpdns.org/admin.html">
 <meta property="og:type" content="website"><meta property="og:site_name" content="IlmPath ইলমপাথ"><meta property="og:locale" content="bn_BD"><meta property="og:title" content="অ্যাডমিন প্যানেল | IlmPath ইলমপাথ"><meta property="og:description" content="IlmPath অ্যাডমিন প্যানেল — কোর্স, প্রশ্ন ব্যাংক ও পরীক্ষা ব্যবস্থাপনা"><meta property="og:url" content="https://ilmpath.smdigital.dpdns.org/admin.html"><meta property="og:image" content="https://ilmpath.smdigital.dpdns.org/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="IlmPath ইলমপাথ — আলিম ২০২৭ প্রস্তুতি">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="অ্যাডমিন প্যানেল | IlmPath ইলমপাথ"><meta name="twitter:description" content="IlmPath অ্যাডমিন প্যানেল — কোর্স, প্রশ্ন ব্যাংক ও পরীক্ষা ব্যবস্থাপনা"><meta name="twitter:image" content="https://ilmpath.smdigital.dpdns.org/og.png">
@@ -27,13 +27,23 @@ form.adm input:focus,form.adm select:focus,form.adm textarea:focus{border-color:
 .chk input{width:auto;margin-top:3px}
 .msg{font-size:13px;font-weight:700;min-height:18px}
 .msg.ok{color:var(--ok)}.msg.bad{color:var(--bad)}
+/* Unauthorized gate: tabs/panels stay hidden until admin check passes
+   (server mode) or the visitor deliberately opens local-draft mode. */
+#adminMain.locked .tabs,#adminMain.locked .panel{display:none!important}
+#gateActions{display:none;gap:10px;flex-wrap:wrap;margin:-6px 0 16px}
+#gateActions.on{display:flex}
 </style><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><meta name="theme-color" content="#1663ff"></head><body>
 <header><a class="logo" href="index.html">IlmPath <small>ইলমপাথ</small></a>
 <nav class="top"><a href="courses.html">কোর্স</a><a href="practice.html">প্র্যাকটিস</a><a href="exam.html">পরীক্ষা</a><a href="dashboard.html">ড্যাশবোর্ড</a>
 <a class="keep btn" href="login.html">লগইন</a></nav></header>
-<main class="wrap">
+<main class="wrap locked" id="adminMain">
 <h2 class="sec" style="margin-top:6px">🛠️ অ্যাডমিন প্যানেল</h2>
 <div class="notice" id="modeNotice">⏳ অবস্থা যাচাই করা হচ্ছে…</div>
+<div id="gateActions">
+<a class="btn" href="login.html">🔐 লগইন করো</a>
+<button class="btn ghost" type="button" id="draftUnlockBtn">লোকাল ড্রাফট মোডে ঢোকো (শুধু এই ব্রাউজার — সার্ভারে সেভ হবে না)</button>
+</div>
+<noscript><div class="notice">⚠️ অ্যাডমিন প্যানেল ব্যবহার করতে JavaScript চালু করে <a href="login.html">লগইন</a> করো।</div></noscript>
 
 <div class="tabs" id="tabs">
 <button class="chip on" data-panel="pDash">📊 ড্যাশবোর্ড</button>
@@ -203,9 +213,11 @@ async function checkAdmin(user){
   try{if(window.IlmAuth&&typeof IlmAuth.isAdmin==='function')return !!(await IlmAuth.isAdmin())}catch(e){}
   try{
     if(user){
-      if(user.role==='admin'||user.role==='owner')return true;
+      // Only server-set Clerk publicMetadata counts here. Plain
+      // user.role / user.metadata are NOT trusted (client-editable
+      // shapes); the canonical check is profiles.role below, and the
+      // real enforcement is Supabase RLS is_admin().
       if(user.publicMetadata&&(user.publicMetadata.role==='admin'||user.publicMetadata.role==='owner'))return true;
-      if(user.metadata&&(user.metadata.role==='admin'||user.metadata.role==='owner'))return true;
     }
   }catch(e){}
   var client=supa();
@@ -399,6 +411,15 @@ function renderStudents(){
 }
 function renderAll(){renderStats();renderCourses();renderLessons();renderQuestions();renderExams();renderStudents()}
 
+/* ---------- unauthorized gate ---------- */
+function unlockPanel(){$('adminMain').classList.remove('locked');$('gateActions').classList.remove('on')}
+function showGate(){$('adminMain').classList.add('locked');$('gateActions').classList.add('on')}
+$('draftUnlockBtn').addEventListener('click',function(){
+  // Deliberate local-only access: no server data is shown or written in
+  // draft mode (student list stays hidden, saves go to localStorage).
+  unlockPanel();
+});
+
 /* ---------- init / mode detection ---------- */
 async function init(){
   fillSubjectSelects();   // draft names first; server subjects replace them in loadAll()
@@ -421,15 +442,20 @@ async function init(){
   if(mode==='server'){
     notice.className='notice ok';
     notice.innerHTML='✅ <b>লাইভ অ্যাডমিন মোড</b> — তুমি অ্যাডমিন হিসেবে লগইন করা আছো; এখানকার সব পরিবর্তন সরাসরি সার্ভারে (Supabase) সেভ হবে।';
+    unlockPanel();
   }else{
-    notice.innerHTML='⚠️ <b>লোকাল ড্রাফট মোড</b> — '+esc(reason)+'<br>ততক্ষণে এই প্যানেলের সব ফর্ম <b>লোকাল ড্রাফট (সার্ভারে সেভ হয়নি)</b> হিসেবে শুধু এই ব্রাউজারে (localStorage) সেভ হবে, যাতে UI পরীক্ষা করা যায়। ব্রাউজার ডেটা মুছলে ড্রাফট হারিয়ে যাবে — ড্যাশবোর্ড ট্যাব থেকে এক্সপোর্ট করে ব্যাকআপ রাখো।';
+    // Unauthorized (not logged in / no admin role / not configured):
+    // panel stays locked behind the gate; login is the primary action.
+    notice.innerHTML='🔒 <b>অ্যাডমিন অ্যাক্সেস নেই</b> — '+esc(reason)+'<br>সার্ভারের ডেটা দেখতে বা বদলাতে অ্যাডমিন (owner/admin) অ্যাকাউন্টে লগইন করো। চাইলে নিচের বোতামে <b>লোকাল ড্রাফট মোডে</b> ঢোকা যাবে — সেখানে সবকিছু শুধু এই ব্রাউজারে (localStorage) থাকে, <b>সার্ভারে সেভ হয় না</b>, শিক্ষার্থী তালিকাও দেখা যায় না।';
+    showGate();
   }
   try{
     await loadAll();
   }catch(e){
     mode='draft';data=loadDrafts();fillSubjectSelects();
     notice.className='notice';
-    notice.innerHTML='⚠️ <b>সার্ভার থেকে ডেটা আনা যায়নি</b> ('+esc(e.message)+')। ডাটাবেস টেবিল (courses, lessons, questions, exams) তৈরি আছে কিনা যাচাই করো। আপাতত <b>লোকাল ড্রাফট (সার্ভারে সেভ হয়নি)</b> মোডে চলছে।';
+    notice.innerHTML='⚠️ <b>সার্ভার থেকে ডেটা আনা যায়নি</b> ('+esc(e.message)+')। ডাটাবেস টেবিল (courses, lessons, questions, exams) তৈরি আছে কিনা যাচাই করো। আপাতত <b>লোকাল ড্রাফট (সার্ভারে সেভ হয়নি)</b> মোডে চলছে — নিচের বোতামে ঢোকো।';
+    showGate();
   }
   renderAll();
   if(mode==='server'){

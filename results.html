@@ -214,6 +214,7 @@ function render(){
   }).join('')+
   '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">'+
   '<a class="btn" href="exam.html">▶️ নতুন পরীক্ষা দাও</a>'+
+  '<button class="btn ghost" id="csvBtn">⬇️ CSV ডাউনলোড (Excel-এ খুলবে)</button>'+
   (localAttempts().length?'<button class="btn ghost" id="clearBtn">🗑️ এই ব্রাউজারের ইতিহাস মুছো</button>':'')+
   '</div>';
 
@@ -229,6 +230,8 @@ function render(){
       render();
     });
   });
+  var csvBtn=$('csvBtn');
+  if(csvBtn)csvBtn.addEventListener('click',downloadResultsCsv);
   var clearBtn=$('clearBtn');
   if(clearBtn)clearBtn.addEventListener('click',function(){
     if(!confirm('এই ব্রাউজারে সেভ করা সব ফলাফল মুছে যাবে। নিশ্চিত?'))return;
@@ -236,6 +239,52 @@ function render(){
     attempts=attempts.filter(function(a){return a.fromServer});
     render();
   });
+}
+
+/* ---------- CSV export (client-side, UTF-8 BOM so Bangla opens correctly in Excel) ---------- */
+function csvCell(v){v=v==null?'':String(v);return /[",\n\r]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}
+function pad2(n){return ('0'+n).slice(-2)}
+function buildResultsCsv(list){
+  var head=['তারিখ','পরীক্ষার নাম','উৎস/মোড','মোট প্রশ্ন','সঠিক','ভুল','উত্তর দাওনি','প্রাপ্ত নম্বর','মোট নম্বর','শতাংশ (%)','ফলাফল','নেগেটিভ মার্কিং','অটো-জমা'];
+  var lines=[head.map(csvCell).join(',')];
+  (list||[]).forEach(function(a){
+    var d=a.date?new Date(a.date):null;
+    var dateStr=(d&&!isNaN(d.getTime()))
+      ?d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate())+' '+pad2(d.getHours())+':'+pad2(d.getMinutes())
+      :(a.date||'');
+    var correct=a.correctCount!=null?a.correctCount:(a.fromServer?'':a.correct);
+    var wrong=a.wrongCount!=null?a.wrongCount:(a.fromServer?'':a.wrong);
+    var unanswered=a.unansweredCount!=null?a.unansweredCount:(a.fromServer?'':a.unanswered);
+    var score=a.score!=null?a.score:a.correct;
+    var totalMarks=a.totalMarks!=null?a.totalMarks:a.total;
+    lines.push([
+      dateStr,
+      a.title||'',
+      a.fromServer?'সার্ভার':(a.mode||'অনুশীলনী'),
+      a.fromServer?'':(a.total!=null?a.total:''),
+      correct!=null?correct:'',
+      wrong!=null?wrong:'',
+      unanswered!=null?unanswered:'',
+      score!=null?score:'',
+      totalMarks!=null?totalMarks:'',
+      a.percent!=null?a.percent:'',
+      a.passed?'পাস':'ফেল',
+      a.negative?'হ্যাঁ':'না',
+      (a.autoSubmitted||a.status==='expired')?'হ্যাঁ':'না'
+    ].map(csvCell).join(','));
+  });
+  return '\uFEFF'+lines.join('\r\n')+'\r\n';
+}
+function downloadResultsCsv(){
+  if(!attempts.length)return;
+  var blob=new Blob([buildResultsCsv(attempts)],{type:'text/csv;charset=utf-8'});
+  var url=URL.createObjectURL(blob);
+  var t=new Date();
+  var a=document.createElement('a');
+  a.href=url;
+  a.download='ilmpath-results-'+t.getFullYear()+'-'+pad2(t.getMonth()+1)+'-'+pad2(t.getDate())+'.csv';
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(url)},1000);
 }
 
 load();

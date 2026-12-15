@@ -27,7 +27,7 @@ function renderFilters(){
  var names=['সব'].concat(SUBS);
  document.getElementById('filters').innerHTML=names.map(function(n){
   var c=n==='সব'?QS.length:QS.filter(function(q){return q[0]===n}).length;
-  return '<button class="btn'+(n===cur?'':' ghost')+'" data-f="'+n+'" style="padding:6px 14px;min-height:36px;font-size:13px">'+n+' ('+bn(c)+')</button>'}).join('');
+  return '<button class="btn'+(n===cur?'':' ghost')+'" data-f="'+Ilm.esc(n)+'" style="padding:6px 14px;min-height:36px;font-size:13px">'+Ilm.esc(n)+' ('+bn(c)+')</button>'}).join('');
  document.querySelectorAll('#filters [data-f]').forEach(function(b){b.addEventListener('click',function(){cur=b.getAttribute('data-f');renderFilters();render()})});
 }
 function render(){
@@ -36,9 +36,9 @@ function render(){
  document.getElementById('quiz').innerHTML=view.map(function(q,qi){
   var order=q[2].map(function(o,oi){return oi});for(var i=order.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=order[i];order[i]=order[j];order[j]=t}
   q._order=order;
-  return '<div class="q"><div class="meta">'+q[0]+' · প্রশ্ন '+bn(qi+1)+'</div><h3>'+q[1]+'</h3>'+
-   order.map(function(oi,pos){return '<button class="opt" data-q="'+qi+'" data-o="'+oi+'">'+'কখগঘ'[pos]+'. '+q[2][oi]+'</button>'}).join('')+
-   '<div class="expl" id="ex'+qi+'">💡 '+q[4]+'</div></div>'}).join('');
+  return '<div class="q"><div class="meta">'+Ilm.esc(q[0])+' · প্রশ্ন '+bn(qi+1)+'</div><h3>'+Ilm.esc(q[1])+'</h3>'+
+   order.map(function(oi,pos){return '<button class="opt" data-q="'+qi+'" data-o="'+oi+'">'+'কখগঘ'[pos]+'. '+Ilm.esc(q[2][oi])+'</button>'}).join('')+
+   '<div class="expl" id="ex'+qi+'">💡 '+Ilm.esc(q[4])+'</div></div>'}).join('');
  document.querySelectorAll('.opt').forEach(function(b){b.addEventListener('click',function(){
    var qi=+b.getAttribute('data-q'),oi=+b.getAttribute('data-o'),q=view[qi];
    var opts=b.parentNode.querySelectorAll('.opt');

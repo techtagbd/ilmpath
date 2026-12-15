@@ -33,7 +33,7 @@
   return '<h2 class="sec" id="'+Ilm.esc(s.slug)+'">'+Ilm.esc(s.icon+' '+s.name)+' <small style="color:var(--mut);font-size:14px">('+Ilm.bn(cs.length)+'টি কোর্স)</small></h2>'+
   '<div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(240px,1fr))">'+cs.map(function(c){
    var p=Ilm.progress(c),paid=Ilm.isPaid(c),drive=(window.ILMPATH_DRIVE_NOTES||{})[s.slug];
-   var note=c.notePdf||('notes/'+s.slug+'.pdf');
+   var note=c.notePdf||(['quran','hadith','arabic1','arabic2','fiqh','english','bangla','ict'].indexOf(s.slug)>-1?('notes/'+s.slug+'.pdf'):'');
    return '<div class="ccard" data-paid="'+(paid?'1':'0')+'" data-category="'+Ilm.esc(Ilm.categoryOf(c))+'" data-search="'+Ilm.esc((c.title+' '+c.teacher+' '+c.channel+' '+s.name+' '+Ilm.categoryLabel(c)).toLowerCase())+'"><h3 style="font-size:16px;line-height:1.6">'+Ilm.esc(c.title)+'</h3>'+
    '<p style="color:var(--mut);font-size:13px;line-height:1.7;margin:8px 0">👨‍🏫 '+Ilm.esc(c.teacher)+'<br>'+Ilm.esc(c.channel)+' · '+Ilm.bn(c.lessons.length)+'টি ক্লাস'+
    (c.lessons.length<=2?' <span class="tag">সংক্ষিপ্ত ক্লাস</span>':'')+
@@ -41,7 +41,7 @@
    (paid?' <span class="tag" style="background:#ffe4e0;color:#8a1c00">Premium '+Ilm.bn(c.price||0)+'৳</span>':' <span class="tag" style="background:#e6f7ee;color:#066b3c">ফ্রি</span>')+
    (p.pct?' · প্রগ্রেস '+Ilm.bn(p.pct)+'%':'')+'</p>'+
    '<div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn" href="course-player.html?course='+Ilm.esc(c.slug)+'">'+(p.pct?'▶️ চালিয়ে যাও':'▶️ কোর্স শুরু করো')+'</a>'+
-   '<a class="btn ghost" href="'+Ilm.esc(note)+'" download>📄 নোট PDF</a>'+
+   (note?'<a class="btn ghost" href="'+Ilm.esc(note)+'" download>📄 নোট PDF</a>':'')+
    (drive?'<a class="btn ghost" href="'+Ilm.esc(drive)+'" target="_blank" rel="noopener">☁️ Drive</a>':'')+
    '<a class="btn ghost" href="certificate.html?course='+Ilm.esc(c.slug)+'">🏅 সার্টিফিকেট</a></div></div>';
   }).join('')+'</div>';

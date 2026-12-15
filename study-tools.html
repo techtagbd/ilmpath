@@ -44,7 +44,7 @@
  var rows=subjects.map(function(s){
   var tot=0,done=0;
   courses.filter(function(c){return c.subject===s.slug}).forEach(function(c){var p=Ilm.progress(c);tot+=p.total;done+=p.done});
-  var st=stats[s.name]||{answered:0,correct:0};
+  var alias={quran:'আল-কুরআন',hadith:'আল-হাদিস'};var st={answered:0,correct:0};[s.name,alias[s.slug]].forEach(function(k){if(k&&stats[k]){st.answered+=stats[k].answered||0;st.correct+=stats[k].correct||0}});
   return {s:s,tot:tot,done:done,pct:tot?Math.round(done/tot*100):0,
     answered:st.answered||0,correct:st.correct||0,
     acc:st.answered?Math.round(st.correct/st.answered*100):null};

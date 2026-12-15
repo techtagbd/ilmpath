@@ -31,7 +31,7 @@ function render(){
  var box=document.getElementById('routineList');
  if(!a.length){box.innerHTML='<p class="empty">এখনো রুটিন খালি — উপরে প্রথম পড়ার সময় যোগ করো।</p>';return}
  box.innerHTML=a.map(function(it,i){
-  var esc=function(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')};
+  var esc=function(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;')};
   return '<div class="item"><b>'+esc(it.time)+'</b><span>'+esc(it.subject)+(it.note?' · <span style="color:var(--mut)">'+esc(it.note)+'</span>':'')+
   '</span><button class="del" data-i="'+i+'">মুছো</button></div>'}).join('');
  box.querySelectorAll('.del').forEach(function(b){b.addEventListener('click',function(){

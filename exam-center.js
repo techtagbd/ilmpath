@@ -67,22 +67,22 @@
   // Score a paper. answers[i] = chosen option index or null.
   // marksPerQ: marks for a correct answer. negative: fraction of marksPerQ deducted per wrong (0 = off).
   function scorePaper(paper, answers, marksPerQ, negative) {
-    var correct = 0, wrong = 0, unanswered = 0, bySubject = {}, weakMap = {};
+    var correct = 0, wrong = 0, unanswered = 0, bySubject = {}, weakMap = {}, chapterTotals = {};
     paper.forEach(function (q, i) {
       if (!bySubject[q.subject]) bySubject[q.subject] = { total: 0, correct: 0, wrong: 0 };
       bySubject[q.subject].total++;
+      var key = q.subject + '|' + (q.chapter || q.topic);
+      chapterTotals[key] = (chapterTotals[key] || 0) + 1;
       var a = answers[i];
       if (a === null || a === undefined) { unanswered++; }
       else if (a === q.answer) { correct++; bySubject[q.subject].correct++; }
       else {
         wrong++; bySubject[q.subject].wrong++;
-        var key = q.subject + '|' + (q.chapter || q.topic);
         if (!weakMap[key]) weakMap[key] = { subject: q.subject, topic: q.chapter || q.topic, missed: 0, total: 0 };
         weakMap[key].missed++;
       }
-      var k2 = q.subject + '|' + (q.chapter || q.topic);
-      if (weakMap[k2]) weakMap[k2].total++;
     });
+    Object.keys(weakMap).forEach(function (k) { weakMap[k].total = chapterTotals[k] || weakMap[k].missed; });
     var totalMarks = Math.round(paper.length * marksPerQ * 100) / 100;
     var raw = correct * marksPerQ - wrong * marksPerQ * (negative || 0);
     var score = Math.max(0, Math.round(raw * 100) / 100);

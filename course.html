@@ -79,7 +79,7 @@ ict:{icon:'💻',name:'ICT',desc:'তথ্য ও যোগাযোগ প্�
   c.chapters.forEach(function(ch,i){
     html+='<div class="chapter"><div class="chnum">'+(i+1)+'</div><div class="chbody"><h3>'+ch[0]+'</h3><p>'+ch[1]+'</p>'
       +(ch[2]?'<a class="more" href="'+ch[2]+'">🎥 ভিডিও ক্লাস দেখো →</a>'
-             :'<a class="more" href="courses.html#'+key+'">🎥 এই বিষয়ের ভিডিও কোর্স দেখো →</a>')
+             :'<a class="more" href="courses.html#'+encodeURIComponent(key)+'">🎥 এই বিষয়ের ভিডিও কোর্স দেখো →</a>')
       +' <a class="more" href="practice.html">✍️ MCQ প্র্যাকটিস</a>'
       +' <a class="more" href="resources.html">📄 নোট/রিসোর্স</a>'
       +'</div></div>';

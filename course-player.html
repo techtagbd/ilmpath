@@ -43,7 +43,7 @@ function render(){
  '<div class="row"><button class="btn ghost" id="prev"'+(cur===0?' disabled style="opacity:.45"':'')+'>← আগের ক্লাস</button>'+
  '<button class="btn" id="done"'+(locked?' disabled style="opacity:.45"':'')+'>'+(state.done[cur]?'✅ সম্পন্ন (আবার চাপলে বাতিল)':'✔️ এই ক্লাস সম্পন্ন')+'</button>'+
  '<button class="btn ghost" id="next"'+(cur>=course.lessons.length-1?' disabled style="opacity:.45"':'')+'>পরের ক্লাস →</button>'+
- '<a class="btn ghost" href="'+Ilm.esc(course.notePdf||('notes/'+course.subject+'.pdf'))+'" download>📄 কোর্স নোট PDF</a>'+
+ ((course.notePdf||['quran','hadith','arabic1','arabic2','fiqh','english','bangla','ict'].indexOf(course.subject)>-1)?'<a class="btn ghost" href="'+Ilm.esc(course.notePdf||('notes/'+course.subject+'.pdf'))+'" download>📄 কোর্স নোট PDF</a>':'')+
  (drive?'<a class="btn ghost" href="'+Ilm.esc(drive)+'" target="_blank" rel="noopener">☁️ Drive-এ নোট দেখো</a>':'')+
  '<a class="btn ghost" href="hand-note.html?course='+Ilm.esc(course.slug)+'&lesson='+cur+'">✍️ এই ক্লাসের হ্যান্ড-নোট PDF</a>'+
  (pct()===100?'<a class="btn" href="certificate.html?course='+Ilm.esc(course.slug)+'">🏅 সার্টিফিকেট নাও</a>'

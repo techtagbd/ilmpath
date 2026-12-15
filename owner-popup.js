@@ -6,7 +6,7 @@
   var tagline=cfg.tagline||'জ্ঞানের পথে, সাফল্যের সাথে।';
   var btnText=cfg.button||'পড়াশোনা শুরু করো →';
   var accent=cfg.accent||'#1663ff';
-  var today=new Date().toISOString().slice(0,10);
+  var _d=new Date();var today=_d.getFullYear()+'-'+String(_d.getMonth()+1).padStart(2,'0')+'-'+String(_d.getDate()).padStart(2,'0');
   var seen=null; try{seen=localStorage.getItem(KEY);}catch(e){}
   if(seen===today)return;
   var style=document.createElement('style');
