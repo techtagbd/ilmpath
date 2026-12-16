@@ -145,6 +145,7 @@ function cleanCode(s){return String(s||"").toUpperCase().replace(/[^A-Z0-9]/g,""
 var myName="",partnerName="বন্ধু",roomCode="",isHost=false;
 var params=new URLSearchParams(location.search);
 var urlRoom=cleanCode(params.get("room"));
+var autoJoin=params.get("autojoin")==="1"&&urlRoom.length===6,autoJoinDone=false;
 if(urlRoom)$("codeInput").value=urlRoom;
 // ---- সাইটের ভিতরে মেম্বার তালিকা + invite (Study Partner v2) -------------
 // তালিকা আসে Supabase public_profiles view থেকে (শুধু নাম/আইডি, ইমেইল
@@ -200,12 +201,12 @@ function sendInvite(toId){
   .select("id").single()
   .then(function(res){
    inviteBusy=false;
-   if(res.error){setStatus("⚠️ invite পাঠানো যায়নি — "+inviteErrorText(res.error));renderMembers();return}
+   if(res.error){var et="⚠️ invite পাঠানো যায়নি — "+inviteErrorText(res.error);setStatus(et);$("directoryStatus").textContent=et;renderMembers();return}
    sentInvite={id:res.data.id,toName:memberName(target),roomCode:code};
    createRoom(code);
-   showSentInvite("📩 "+sentInvite.toName+"-কে invite পাঠানো হয়েছে, অপেক্ষা করো — সে গ্রহণ করলেই এই রুমে যোগ দেবে।",true);
+   showSentInvite("📩 "+sentInvite.toName+"-কে invite পাঠানো হয়েছে — সে সাইটের যেকোনো পেজে থাকলেই উপরে গ্রহণের ব্যানার পাবে। অপেক্ষা করো…",true);setStatus("📩 invite পাঠানো হয়েছে — "+sentInvite.toName+"-এর গ্রহণের অপেক্ষায়…");
    renderMembers();
-  }).catch(function(e){inviteBusy=false;setStatus("⚠️ invite পাঠানো যায়নি — "+inviteErrorText(e));renderMembers()});
+  }).catch(function(e){inviteBusy=false;var et="⚠️ invite পাঠানো যায়নি — "+inviteErrorText(e);setStatus(et);$("directoryStatus").textContent=et;renderMembers()});
 }
 $("cancelInviteBtn").addEventListener("click",function(){
  if(!sentInvite||!sb)return;
@@ -243,14 +244,14 @@ function respondInvite(id,status,code,fromName){
 function pollInvites(){
  if(!me||!sb)return;
  sb.from("study_invites").select("id,from_id,from_name,room_code,created_at")
-  .eq("to_id",me.id).eq("status","pending").order("created_at",{ascending:false}).limit(10)
+  .eq("to_id",me.id).eq("status","pending").gte("created_at",new Date(Date.now()-30*60*1000).toISOString()).order("created_at",{ascending:false}).limit(10)
   .then(function(res){if(!res.error)renderIncoming(res.data||[])})
   .catch(function(){});
  if(sentInvite){
   sb.from("study_invites").select("status").eq("id",sentInvite.id).single()
    .then(function(res){
     if(res.error||!res.data||!sentInvite)return;
-    if(res.data.status==="accepted")showSentInvite("✅ "+sentInvite.toName+" invite গ্রহণ করেছে — যোগ দিচ্ছে…",false);
+    if(res.data.status==="accepted"){showSentInvite("✅ "+sentInvite.toName+" invite গ্রহণ করেছে — রুমে যোগ দিচ্ছে…",false);setStatus("✅ "+sentInvite.toName+" invite গ্রহণ করেছে!");if(roomCode!==sentInvite.roomCode||$("roomPanel").classList.contains("hidden"))createRoom(sentInvite.roomCode)}
     else if(res.data.status==="declined"){showSentInvite("😔 "+sentInvite.toName+" invite গ্রহণ করেনি। চাইলে অন্য কাউকে invite করো।",false);sentInvite=null;renderMembers()}
     else if(res.data.status==="cancelled"){sentInvite=null;renderMembers()}
    }).catch(function(){});
@@ -274,12 +275,20 @@ function startDirectory(user){
 $("loginBtn").addEventListener("click",function(){if(window.IlmAuth)IlmAuth.signIn()});
 $("memberSearch").addEventListener("input",renderMembers);
 $("refreshMembersBtn").addEventListener("click",loadMembers);
+function tryAutoJoin(user){
+ if(!autoJoin||autoJoinDone)return;autoJoinDone=true;
+ if(user&&!$("nameInput").value)$("nameInput").value=user.fullName||user.firstName||"";
+ $("codeInput").value=urlRoom;
+ setStatus("✅ invite গ্রহণ করা হয়েছে — রুমে যোগ দেওয়া হচ্ছে…");
+ joinRoom(urlRoom);
+}
 try{
  if(window.IlmAuth&&IlmAuth.init){
   IlmAuth.init().then(function(r){
    if(r&&r.user)startDirectory(r.user);
    else $("loginPanel").classList.remove("hidden");
-  }).catch(function(){$("loginPanel").classList.remove("hidden")});
+   tryAutoJoin(r&&r.user);
+  }).catch(function(){$("loginPanel").classList.remove("hidden");tryAutoJoin(null)});
   if(IlmAuth.onAuthChange)IlmAuth.onAuthChange(function(u){
    if(u&&(!me||me.id!==u.id))startDirectory(u);
   });

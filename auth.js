@@ -154,6 +154,130 @@
     } catch (e) { /* কখনো লগইন আটকাবে না */ }
   }
 
+
+  // ---- Study Partner invite — সাইটের সব পেজে গ্রহণ/বাতিল ব্যানার ----------
+  // আগে invite শুধু study-room.html-এ দেখা যেত; প্রাপক অন্য পেজে থাকলে
+  // invite তার কাছে পৌঁছাত না (মালিকের অভিযোগ 2026-12-16)। এখন লগইন
+  // থাকলে প্রতি ১০ সেকেন্ডে নিজের pending invite (শেষ ১০ মিনিট) দেখা হয়
+  // এবং উপরে ব্যানার আসে: [✅ গ্রহণ করো] [বাতিল]। study-room পেজে নিজের
+  // invite UI আছে বলে সেখানে ব্যানার দেখানো হয় না। সাইট বন্ধ থাকলে
+  // push notification ফ্রি ব্যবস্থায় সম্ভব নয় — সাইট খোলা থাকলেই আসবে।
+  var inviteTimer = null;
+  var inviteWatchUserId = null;
+  var inviteBannerId = null;
+  var vibratedInvites = {};
+  function dismissedInvites() {
+    try { return JSON.parse(sessionStorage.getItem("ilmpath_invite_dismissed") || "[]"); }
+    catch (e) { return []; }
+  }
+  function dismissInvite(id) {
+    try {
+      var list = dismissedInvites();
+      if (list.indexOf(id) === -1) list.push(id);
+      sessionStorage.setItem("ilmpath_invite_dismissed", JSON.stringify(list.slice(-50)));
+    } catch (e) {}
+  }
+  function hideInviteBanner() {
+    var b = document.getElementById("ilmInviteBanner");
+    if (b) b.remove();
+    inviteBannerId = null;
+  }
+  function showInviteBanner(inv) {
+    if (inviteBannerId === inv.id) return;
+    hideInviteBanner();
+    inviteBannerId = inv.id;
+    var name = (inv.from_name && String(inv.from_name).trim()) || "একজন শিক্ষার্থী";
+    var bar = document.createElement("div");
+    bar.id = "ilmInviteBanner";
+    bar.setAttribute("role", "alertdialog");
+    bar.setAttribute("aria-label", "Study Partner invite");
+    bar.style.cssText = "position:fixed;top:0;left:0;right:0;z-index:99999;background:#fff;color:#123;border-bottom:2px solid #1a73e8;box-shadow:0 4px 18px rgba(0,0,0,.18);padding:12px 14px;font-family:inherit";
+    var text = document.createElement("div");
+    text.style.cssText = "font-size:15px;line-height:1.5;margin-bottom:10px";
+    text.textContent = "👥 " + name + " তোমাকে Study Partner-এ invite করেছে — একসাথে পড়াশোনা, চ্যাট ও কল।";
+    var row = document.createElement("div");
+    row.style.cssText = "display:flex;gap:10px;flex-wrap:wrap";
+    var accept = document.createElement("button");
+    accept.type = "button";
+    accept.textContent = "✅ গ্রহণ করো";
+    accept.style.cssText = "background:#1a73e8;color:#fff;border:0;border-radius:10px;padding:11px 18px;font-size:15px;font-weight:700;cursor:pointer;min-height:44px";
+    var decline = document.createElement("button");
+    decline.type = "button";
+    decline.textContent = "বাতিল";
+    decline.style.cssText = "background:#fff;color:#b3261e;border:1px solid #b3261e;border-radius:10px;padding:11px 18px;font-size:15px;font-weight:700;cursor:pointer;min-height:44px";
+    var msg = document.createElement("div");
+    msg.style.cssText = "font-size:13px;color:#b3261e;margin-top:8px";
+    function respond(status) {
+      accept.disabled = true; decline.disabled = true;
+      msg.textContent = status === "accepted" ? "যোগ দেওয়া হচ্ছে…" : "বাতিল করা হচ্ছে…";
+      getSupabase().then(function (sb) {
+        if (!sb) throw new Error("no client");
+        return sb.from("study_invites").update({ status: status })
+          .eq("id", inv.id).eq("status", "pending").select("id");
+      }).then(function (res) {
+        if (res.error) throw res.error;
+        dismissInvite(inv.id);
+        hideInviteBanner();
+        if (status === "accepted") {
+          window.location.href = "study-room.html?room=" +
+            encodeURIComponent(inv.room_code) + "&autojoin=1";
+        } else {
+          checkInvites();
+        }
+      }).catch(function () {
+        accept.disabled = false; decline.disabled = false;
+        msg.textContent = "⚠️ উত্তর পাঠানো যায়নি — ইন্টারনেট দেখে আবার চেষ্টা করো।";
+      });
+    }
+    accept.addEventListener("click", function () { respond("accepted"); });
+    decline.addEventListener("click", function () { respond("declined"); });
+    row.appendChild(accept); row.appendChild(decline);
+    bar.appendChild(text); bar.appendChild(row); bar.appendChild(msg);
+    document.body.appendChild(bar);
+    if (!vibratedInvites[inv.id]) {
+      vibratedInvites[inv.id] = true;
+      try { if (navigator.vibrate) navigator.vibrate(200); } catch (e) {}
+    }
+  }
+  function checkInvites() {
+    var user = getUser();
+    if (!user) { hideInviteBanner(); return Promise.resolve(); }
+    if (/study-room\.html$/.test(window.location.pathname)) return Promise.resolve();
+    return getSupabase().then(function (sb) {
+      if (!sb) return;
+      var since = new Date(Date.now() - 10 * 60 * 1000).toISOString();
+      return sb.from("study_invites")
+        .select("id,from_id,from_name,room_code,created_at")
+        .eq("to_id", user.id).eq("status", "pending")
+        .gte("created_at", since)
+        .order("created_at", { ascending: false }).limit(5)
+        .then(function (res) {
+          if (res.error) return;
+          var dismissed = dismissedInvites();
+          var fresh = (res.data || []).filter(function (inv) {
+            return dismissed.indexOf(inv.id) === -1;
+          });
+          if (fresh.length) showInviteBanner(fresh[0]);
+          else hideInviteBanner();
+        });
+    }).catch(function () { /* invite চেক ব্যর্থ হলেও সাইট চলবে */ });
+  }
+  function startInviteWatch() {
+    var user = getUser();
+    if (!user) {
+      inviteWatchUserId = null;
+      if (inviteTimer) { clearInterval(inviteTimer); inviteTimer = null; }
+      hideInviteBanner();
+      return;
+    }
+    if (inviteWatchUserId === user.id && inviteTimer) return;
+    inviteWatchUserId = user.id;
+    ensureProfile().catch(function () {});
+    checkInvites();
+    if (inviteTimer) clearInterval(inviteTimer);
+    inviteTimer = setInterval(checkInvites, 10000);
+  }
+
   // ---- public API -----------------------------------------------------------
   function init() {
     if (!isConfigured()) {
@@ -167,10 +291,11 @@
             // প্রথম লগইনে profiles row তৈরি; ব্যর্থ হলেও সাইট চলবে।
             ensureProfile().catch(function () {});
             sendLoginNotice();
+            startInviteWatch();
           }
           // পেজ লোডের পরে লগইন হলেও নোটিস যাবে (session প্রতি একবার)।
           if (clerk && clerk.addListener) {
-            clerk.addListener(function () { sendLoginNotice(); });
+            clerk.addListener(function () { sendLoginNotice(); startInviteWatch(); });
           }
           return { configured: true, user: user };
         })
@@ -296,7 +421,8 @@
     getSupabase: getSupabase,
     ensureProfile: ensureProfile,
     onAuthChange: onAuthChange,
-    showSetupNotice: showSetupNotice
+    showSetupNotice: showSetupNotice,
+    checkInvites: checkInvites
   };
 
   // Key বসানো থাকলে পেজ লোডেই Clerk তৈরি রাখা হয় (modal দ্রুত খুলবে);
