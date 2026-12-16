@@ -4,7 +4,7 @@
 // (47 courses/64 MCQ) because background refresh was not kept alive with
 // waitUntil and cache keys kept query strings. Pages and data files are now
 // network-first when online; cache is only the offline fallback.
-const CACHE_VERSION = 'ilmpath-v12'; // v12 (2026-12-16): Study Partner connection fix (TURN+retry); network-first unchanged
+const CACHE_VERSION = 'ilmpath-v13'; // v13 (2026-12-16): Study Partner v4 Supabase Realtime transport; network-first unchanged
 const CORE = [
   './',
   './index.html',

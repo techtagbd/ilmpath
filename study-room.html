@@ -39,7 +39,7 @@
 <header><a class="logo" href="index.html">IlmPath <small>ইলমপাথ</small></a><nav class="top"><a href="courses.html">কোর্স</a><a href="practice.html">প্র্যাকটিস</a><a href="exam.html">পরীক্ষা</a><a href="resources.html">রিসোর্স</a><a href="dashboard.html">ড্যাশবোর্ড</a><a class="keep btn" href="login.html">লগইন</a></nav></header>
 <main class="wrap">
 <h2 class="sec" style="margin-top:6px">👥 Study Partner</h2>
-<p class="note" style="margin-bottom:12px">সাইটের ভিতর থেকেই অ্যাকাউন্ট করা শিক্ষার্থীদের তালিকা থেকে invite করো — আলোচনার চ্যাট ও অডিও/ভিডিও কলে একসাথে পড়ো। এটি <b>invite-only</b> — random অপরিচিত কেউ আসবে না, শুধু যাকে তুমি invite করবে সে-ই ঢুকতে পারবে। কোনো রেকর্ডিং হয় না; কথা সরাসরি দুই ফোনের মধ্যে যায়।</p>
+<p class="note" style="margin-bottom:12px">সাইটের ভিতর থেকেই অ্যাকাউন্ট করা শিক্ষার্থীদের তালিকা থেকে invite করো — আলোচনার চ্যাট ও অডিও/ভিডিও কলে একসাথে পড়ো। এটি <b>invite-only</b> — random অপরিচিত কেউ আসবে না, শুধু যাকে তুমি invite করবে সে-ই ঢুকতে পারবে। কোনো রেকর্ডিং হয় না। চ্যাট ও কল-সংযোগের সংকেত Supabase Realtime দিয়ে যায়, চ্যাট সংরক্ষণ হয় না; কল সরাসরি দুই ফোনের মধ্যে (প্রয়োজনে relay দিয়ে) যায়।</p>
 
 <div class="panel hidden" id="loginPanel">
 <h3 style="font-size:16px">🔐 আগে লগইন করো</h3>
@@ -114,7 +114,7 @@
 <div class="row">
 <button class="btn danger" id="leaveBtn">🚪 রুম ছাড়ো</button>
 </div>
-<p class="note" style="margin-top:10px">সৎ নোট: কিছু নেটওয়ার্কে (NAT) কল নাও লাগতে পারে — তখন চ্যাটে আলোচনা চালিয়ে যাও। ক্যামেরা/মাইক শুধু তুমি কল বাটনে চাপ দিলে বা কল গ্রহণ করলেই চালু হয়।</p>
+<p class="note" style="margin-top:10px">সৎ নোট: চ্যাট ও কল-সংযোগের সংকেত Supabase Realtime দিয়ে যায়, চ্যাট কোথাও সংরক্ষণ হয় না; কল সরাসরি দুই ফোনের মধ্যে (প্রয়োজনে relay দিয়ে) যায়, রেকর্ডিং হয় না। কিছু নেটওয়ার্কে কল নাও লাগতে পারে — তখন চ্যাটে আলোচনা চালিয়ে যাও। ক্যামেরা/মাইক শুধু তুমি কল বাটনে চাপ দিলে বা কল গ্রহণ করলেই চালু হয়।</p>
 </div>
 
 <div class="modal" id="callModal" role="dialog" aria-modal="true" aria-labelledby="callModalTitle">
@@ -131,7 +131,7 @@
 <footer><b style="color:var(--blue)">IlmPath ইলমপাথ</b> — জ্ঞানের পথে, সাফল্যের সাথে।<br><a href="courses.html">কোর্স</a> · <a href="practice.html">প্র্যাকটিস</a> · <a href="privacy.html">গোপনীয়তা নীতি</a> · <a href="terms.html">শর্তাবলি</a><br>© ২০২৬ IlmPath<br>স্বত্বাধিকারী ও প্রতিষ্ঠাতা: <b>সাইদী আহমেদ</b></footer>
 <nav class="bottomnav"><a href="index.html"><b>🏠</b>হোম</a><a href="courses.html"><b>🎓</b>কোর্স</a><a href="practice.html"><b>✍️</b>প্র্যাকটিস</a><a href="dashboard.html"><b>📊</b>ড্যাশবোর্ড</a><a href="login.html"><b>👤</b>প্রোফাইল</a></nav>
 <script src="config.js"></script><script src="auth.js"></script>
-<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 (function(){
 "use strict";
@@ -142,16 +142,7 @@ function nowTime(){try{return new Date().toLocaleTimeString("bn-BD",{hour:"numer
 var CODE_CHARS="ABCDEFGHJKMNPQRSTUVWXYZ23456789";
 function makeCode(){var c="";var a=new Uint32Array(6);(window.crypto||{}).getRandomValues?crypto.getRandomValues(a):a.forEach(function(_,i){a[i]=Math.floor(Math.random()*1e9)});for(var i=0;i<6;i++)c+=CODE_CHARS[a[i]%CODE_CHARS.length];return c}
 function cleanCode(s){return String(s||"").toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,6)}
-var PEER_OPTS={debug:0,config:{iceCandidatePoolSize:10,iceServers:[
-{urls:"stun:stun.l.google.com:19302"},
-{urls:"stun:stun1.l.google.com:19302"},
-{urls:"stun:stun.cloudflare.com:3478"},
-{urls:"turn:openrelay.metered.ca:80",username:"openrelayproject",credential:"openrelayproject"},
-{urls:"turn:openrelay.metered.ca:443",username:"openrelayproject",credential:"openrelayproject"},
-{urls:"turn:openrelay.metered.ca:443?transport=tcp",username:"openrelayproject",credential:"openrelayproject"}
-]}};
-var connOpen=false,helloSent=false,joinAttempt=0,joinTimer=null,heartbeatTimer=null;
-var peer=null,conn=null,call=null,localStream=null,myName="",partnerName="বন্ধু",roomCode="",isHost=false,incomingCall=null,callKind="audio";
+var myName="",partnerName="বন্ধু",roomCode="",isHost=false;
 var params=new URLSearchParams(location.search);
 var urlRoom=cleanCode(params.get("room"));
 if(urlRoom)$("codeInput").value=urlRoom;
@@ -322,125 +313,152 @@ $("copyBtn").addEventListener("click",function(){
  else prompt("Link কপি করো:",link);
 });
 function setChatEnabled(on){$("chatInput").disabled=!on;$("sendBtn").disabled=!on;$("audioBtn").disabled=!on;$("videoBtn").disabled=!on}
-function onConnOpen(){
- if(connOpen)return;connOpen=true;
- if(joinTimer){clearTimeout(joinTimer);joinTimer=null}
- $("retryRow").classList.add("hidden");
- setChatEnabled(true);
- setRoomStatus("✅ "+partnerName+" যোগ দিয়েছে — চ্যাট ও কল করা যাবে।");
- sysMsg(partnerName+" রুমে যোগ দিয়েছে");
- if(!helloSent){helloSent=true;try{conn.send({type:"hello",name:myName})}catch(e){}}
- if(heartbeatTimer)clearInterval(heartbeatTimer);
- heartbeatTimer=setInterval(function(){if(conn&&connOpen){try{conn.send({type:"ping"})}catch(e){}}},20000);
+// ---- v4 transport: Supabase Realtime Broadcast + presence -------------
+// আগের P2P পদ্ধতি বারবার ব্যর্থ হওয়ায় (2026-12-16, ৩টি দুই-ব্রাউজার test)
+// চ্যাট ও কল-signaling এখন Supabase Realtime broadcast channel দিয়ে যায়;
+// চ্যাট WebRTC-র উপর নির্ভর করে না। কল native RTCPeerConnection দিয়ে।
+var ICE_SERVERS=[
+{urls:"stun:stun.l.google.com:19302"},
+{urls:"stun:stun1.l.google.com:19302"},
+{urls:"stun:stun.cloudflare.com:3478"},
+{urls:"turn:openrelay.metered.ca:80",username:"openrelayproject",credential:"openrelayproject"},
+{urls:"turn:openrelay.metered.ca:443",username:"openrelayproject",credential:"openrelayproject"},
+{urls:"turn:openrelay.metered.ca:443?transport=tcp",username:"openrelayproject",credential:"openrelayproject"}
+];
+var sbRoom=null,channel=null,clientId="c"+Math.random().toString(36).slice(2,10)+Date.now().toString(36);
+var partnerId=null,partnerPresent=false,wasPresent=false,subscribed=false;
+var pc=null,localStream=null,pendingCandidates=[],callState="idle",callKind="audio",incomingFrom=null,callTimer=null;
+function roomClient(){
+ if(sbRoom)return sbRoom;
+ var cfg=window.ILMPATH_CONFIG||{};
+ if(!window.supabase||!window.supabase.createClient||!cfg.supabaseUrl||!cfg.supabaseAnonKey)return null;
+ try{
+  sbRoom=window.supabase.createClient(cfg.supabaseUrl,cfg.supabaseAnonKey,{
+   auth:{persistSession:false,autoRefreshToken:false,storageKey:"ilmpath-room-anon"}
+  });
+ }catch(e){sbRoom=null}
+ return sbRoom;
 }
-function guestRetryOrFail(){
- if(isHost||connOpen)return;
- if(joinAttempt<3){
-  setRoomStatus("⏳ সংযোগ হয়নি — আবার চেষ্টা "+(joinAttempt+1)+"/৩…");
-  try{if(conn)conn.close()}catch(e){}
-  conn=null;
-  setTimeout(guestConnect,2000);
- }else{
-  setRoomStatus("⚠️ সংযোগ হয়নি — বন্ধু রুমে অপেক্ষা করছে কিনা ও দুজনের ইন্টারনেট দেখে আবার চেষ্টা করো।");
-  $("retryRow").classList.remove("hidden");
+function broadcast(payload){
+ if(!channel||!subscribed)return Promise.resolve("error");
+ payload.from=clientId;payload.name=myName;
+ try{return channel.send({type:"broadcast",event:"room",payload:payload})}
+ catch(e){return Promise.resolve("error")}
+}
+function setPartnerPresent(on,name,id){
+ if(on){
+  if(id)partnerId=id;
+  if(name){partnerName=String(name).slice(0,40);$("remoteLabel").textContent=partnerName}
+  if(!partnerPresent){
+   partnerPresent=true;wasPresent=true;
+   $("retryRow").classList.add("hidden");
+   setChatEnabled(true);
+   setRoomStatus("✅ "+partnerName+" যোগ দিয়েছে — চ্যাট ও কল করা যাবে।");
+   sysMsg(partnerName+" রুমে যোগ দিয়েছে");
+  }
+ }else if(partnerPresent||wasPresent){
+  partnerPresent=false;wasPresent=false;partnerId=null;
+  setChatEnabled(false);endCall(false);
+  setRoomStatus(isHost?"⏳ বন্ধু রুম ছেড়ে গেছে — সে আবার যোগ দিলে এখানেই দেখাবে।":"⏳ বন্ধু রুমে নেই — code ঠিক আছে কিনা ও বন্ধু অপেক্ষা করছে কিনা দেখো।");
+  sysMsg("বন্ধু রুম ছেড়ে গেছে");
  }
 }
-function guestConnect(){
- joinAttempt++;
- setRoomStatus("⏳ বন্ধুর সঙ্গে সংযোগ হচ্ছে… (চেষ্টা "+joinAttempt+"/৩)");
- wireConn(peer.connect("ilmpath-"+roomCode.toLowerCase(),{reliable:true}));
- if(joinTimer)clearTimeout(joinTimer);
- joinTimer=setTimeout(function(){if(!connOpen)guestRetryOrFail()},12000);
+function updatePresence(){
+ if(!channel)return;
+ var state={};
+ try{state=channel.presenceState()||{}}catch(e){}
+ var others=[];
+ Object.keys(state).forEach(function(k){
+  (state[k]||[]).forEach(function(p){
+   if(p&&p.clientId&&p.clientId!==clientId)others.push(p);
+  });
+ });
+ if(others.length)setPartnerPresent(true,others[0].name,others[0].clientId);
+ else if(subscribed)setPartnerPresent(false);
 }
-function wireConn(c){
- conn=c;
- c.on("open",onConnOpen);
- c.on("data",function(data){
-  if(!data||typeof data!=="object")return;
-  if(data.type==="hello"&&data.name){partnerName=String(data.name).slice(0,40);$("remoteLabel").textContent=partnerName;setRoomStatus("✅ "+partnerName+" যোগ দিয়েছে — চ্যাট ও কল করা যাবে।")}
-  else if(data.type==="chat"&&typeof data.text==="string")addMsg(data.text.slice(0,1000),"partner",partnerName);
-  else if(data.type==="ping"){/* heartbeat */}
-  else if(data.type==="bye")partnerLeft();
+function subscribeRoom(){
+ var client=roomClient();
+ if(!client){
+  setStatus("⚠️ সংযোগ সিস্টেম লোড হয়নি — ইন্টারনেট দেখে পেজ আবার খুলো।");
+  setRoomStatus("⚠️ সংযোগ সিস্টেম লোড হয়নি — আবার চেষ্টা করো।");
+  $("retryRow").classList.remove("hidden");
+  $("createBtn").disabled=false;$("joinBtn").disabled=false;
+  return;
+ }
+ if(channel){try{client.removeChannel(channel)}catch(e){}channel=null}
+ subscribed=false;partnerPresent=false;wasPresent=false;partnerId=null;
+ setChatEnabled(false);
+ channel=client.channel("ilmpath-room-"+roomCode,{
+  config:{broadcast:{self:false},presence:{key:clientId}}
  });
- c.on("close",function(){if(connOpen)partnerLeft();else if(!isHost)guestRetryOrFail()});
- c.on("error",function(){
-  if(connOpen)setRoomStatus("⚠️ সংযোগে সমস্যা হয়েছে — আবার চেষ্টা করো।");
-  else if(!isHost)guestRetryOrFail();
-  else setRoomStatus("⚠️ বন্ধুর সংযোগে সমস্যা — সে আবার চেষ্টা করলে এখানেই যোগ দেবে।");
- });
- c.on("iceStateChanged",function(state){
-  if(state==="failed"||state==="disconnected"){
-   if(!connOpen&&!isHost)guestRetryOrFail();
-   else if(!connOpen&&isHost)setRoomStatus("⚠️ বন্ধুর সংযোগ আটকে গেছে — সে আবার চেষ্টা করলে এখানেই যোগ দেবে।");
+ var ch=channel;
+ ch.on("broadcast",{event:"room"},function(msg){if(channel===ch)handleRoomMsg(msg&&msg.payload)});
+ ch.on("presence",{event:"sync"},function(){if(channel===ch)updatePresence()});
+ ch.on("presence",{event:"join"},function(){if(channel===ch)updatePresence()});
+ ch.on("presence",{event:"leave"},function(){if(channel===ch)updatePresence()});
+ ch.subscribe(function(status){
+  if(channel!==ch)return;
+  if(status==="SUBSCRIBED"){
+   subscribed=true;
+   $("retryRow").classList.add("hidden");
+   try{ch.track({clientId:clientId,name:myName,role:isHost?"host":"guest",ts:Date.now()})}catch(e){}
+   broadcast({kind:"hello",role:isHost?"host":"guest"});
+   if(!partnerPresent)
+    setRoomStatus(isHost?"⏳ বন্ধুর অপেক্ষায় — invite গ্রহণ করলে বা link খুললে সে এখানে যোগ দেবে।":"⏳ বন্ধুর সঙ্গে সংযোগ হচ্ছে…");
+   setTimeout(updatePresence,800);
+  }else if(status==="CHANNEL_ERROR"||status==="TIMED_OUT"||status==="CLOSED"){
+   if(!roomCode)return;
+   subscribed=false;
+   setRoomStatus("⚠️ সংযোগ সার্ভারে পৌঁছানো যাচ্ছে না — ইন্টারনেট দেখে আবার চেষ্টা করো।");
+   $("retryRow").classList.remove("hidden");
   }
  });
 }
-function partnerLeft(){
- if(!conn&&!call)return;
- setChatEnabled(false);endCall(true);
- setRoomStatus("বন্ধু রুম ছেড়ে গেছে। নতুন invite পাঠিয়ে আবার ডাকতে পারো।");
- sysMsg("বন্ধু রুম ছেড়ে গেছে");conn=null;connOpen=false;helloSent=false;if(heartbeatTimer){clearInterval(heartbeatTimer);heartbeatTimer=null}
-}
-function peerError(err){
- var t=err&&err.type;
- if(t==="unavailable-id")setStatus("⚠️ এই code অন্য কেউ ব্যবহার করছে — আবার রুম তৈরি করো।");
- else if(t==="peer-unavailable")setStatus("⚠️ এই code-এর রুম পাওয়া যায়নি — বন্ধু রুম তৈরি করে অপেক্ষা করছে কিনা জেনে আবার চেষ্টা করো।");
- else if(t==="network"||t==="server-error"||t==="socket-error"||t==="socket-closed")setStatus("⚠️ সংযোগ সার্ভারে পৌঁছানো যাচ্ছে না — ইন্টারনেট দেখে আবার চেষ্টা করো।");
- else setStatus("⚠️ সমস্যা হয়েছে ("+(t||"অজানা")+") — আবার চেষ্টা করো।");
- $("createBtn").disabled=false;$("joinBtn").disabled=false;
-}
-function startPeer(id,onOpen){
- if(typeof Peer==="undefined"){setStatus("⚠️ কল সিস্টেম লোড হয়নি — ইন্টারনেট দেখে পেজ আবার খুলো।");return}
- peer=id?new Peer(id,PEER_OPTS):new Peer(PEER_OPTS);
- peer.on("open",onOpen);
- peer.on("error",peerError);
- peer.on("connection",function(c){if(conn&&connOpen){try{c.close()}catch(e){}return}if(conn){try{conn.close()}catch(e){}}connOpen=false;helloSent=false;wireConn(c)});
- peer.on("call",function(c){
-  if(call){try{c.close()}catch(e){}return}
-  incomingCall=c;callKind=(c.metadata&&c.metadata.kind)||"audio";
-  $("callModalText").textContent=partnerName+" "+(callKind==="video"?"ভিডিও":"অডিও")+" কল করছে…";
-  $("callModal").classList.add("open");
- });
- peer.on("disconnected",function(){
-  setRoomStatus("⚠️ সংযোগ সার্ভার থেকে বিচ্ছিন্ন — আবার যুক্ত হওয়ার চেষ্টা চলছে…");
-  try{peer.reconnect()}catch(e){}
- });
+function handleRoomMsg(p){
+ if(!p||typeof p!=="object"||p.from===clientId)return;
+ if(p.kind==="hello"){setPartnerPresent(true,p.name,p.from);broadcast({kind:"hello-ack"})}
+ else if(p.kind==="hello-ack"){setPartnerPresent(true,p.name,p.from)}
+ else if(p.kind==="chat"&&typeof p.text==="string"){
+  setPartnerPresent(true,p.name,p.from);
+  addMsg(p.text.slice(0,1000),"partner",String(p.name||partnerName).slice(0,40));
+ }
+ else if(p.kind==="bye"){setPartnerPresent(false)}
+ else if(p.kind==="signal"){handleSignal(p)}
 }
 function createRoom(code){
  getName();roomCode=code||makeCode();isHost=true;
  $("createBtn").disabled=true;$("joinBtn").disabled=true;
- setStatus("রুম তৈরি হচ্ছে…");
- startPeer("ilmpath-"+roomCode.toLowerCase(),function(){
-  setupInvite();showRoom();
-  setRoomStatus("⏳ বন্ধুর অপেক্ষায় — invite গ্রহণ করলে বা link খুললে সে এখানে যোগ দেবে।");
-  sysMsg("রুম তৈরি হয়েছে · code: "+roomCode);
- });
+ setupInvite();showRoom();
+ setRoomStatus("রুম তৈরি হচ্ছে…");
+ sysMsg("রুম তৈরি হয়েছে · code: "+roomCode);
+ subscribeRoom();
 }
 function joinRoom(code){
  getName();roomCode=cleanCode(code);isHost=false;
  if(roomCode.length!==6){setStatus("⚠️ ৬ অক্ষরের রুম code দাও।");return}
  $("createBtn").disabled=true;$("joinBtn").disabled=true;
- setStatus("রুমে যোগ দেওয়া হচ্ছে…");
- joinAttempt=0;connOpen=false;helloSent=false;
- startPeer(null,function(){
-  showRoom();guestConnect();
- });
+ showRoom();
+ setRoomStatus("⏳ বন্ধুর সঙ্গে সংযোগ হচ্ছে…");
+ subscribeRoom();
 }
 $("createBtn").addEventListener("click",function(){createRoom()});
 $("joinBtn").addEventListener("click",function(){joinRoom($("codeInput").value)});
 $("retryBtn").addEventListener("click",function(){
  $("retryRow").classList.add("hidden");
- try{if(peer)peer.destroy()}catch(e){}
- peer=null;conn=null;connOpen=false;helloSent=false;
- joinRoom(roomCode);
+ endCall(false);
+ subscribeRoom();
 });
 function sendChat(){
- var text=$("chatInput").value.trim();if(!text||!conn)return;
- try{conn.send({type:"chat",text:text})}catch(e){sysMsg("মেসেজ পাঠানো যায়নি — সংযোগ দেখো");return}
+ var text=$("chatInput").value.trim();if(!text)return;
+ if(!partnerPresent){sysMsg("বন্ধু এখনো রুমে নেই — সে যোগ দিলে মেসেজ পাঠানো যাবে");return}
  addMsg(text,"me",myName);$("chatInput").value="";
+ broadcast({kind:"chat",text:text,ts:Date.now()}).then(function(res){
+  if(res!=="ok")sysMsg("মেসেজ পৌঁছেছে কিনা নিশ্চিত নয় — সংযোগ দেখো");
+ }).catch(function(){sysMsg("মেসেজ পাঠানো যায়নি — সংযোগ দেখো")});
 }
 $("sendBtn").addEventListener("click",sendChat);
 $("chatInput").addEventListener("keydown",function(e){if(e.key==="Enter")sendChat()});
+// ---- অডিও/ভিডিও কল: native WebRTC, signaling broadcast দিয়ে --------
 function getMedia(kind){
  var constraints={audio:true,video:kind==="video"?{facingMode:"user"}:false};
  return navigator.mediaDevices.getUserMedia(constraints);
@@ -450,42 +468,158 @@ function showCallUI(on){
  $("callRow").classList.toggle("hidden",on);
  $("inCallRow").classList.toggle("hidden",!on);
 }
-function wireCall(c){
- call=c;
- c.on("stream",function(remote){$("remoteVideo").srcObject=remote;setRoomStatus("📞 "+partnerName+"-এর সঙ্গে কল চলছে")});
- c.on("close",function(){endCall(true);sysMsg("কল শেষ হয়েছে")});
- c.on("error",function(){endCall(true);setRoomStatus("⚠️ কল সংযোগ হয়নি — আবার কল বাটনে চাপ দাও; না হলে চ্যাটে আলোচনা চালাও।")});
+function sendSignal(signal){
+ broadcast({kind:"signal",to:partnerId,signal:signal});
 }
-function startCall(kind){
- if(!conn||!peer)return;callKind=kind;
- getMedia(kind).then(function(stream){
+function createPC(){
+ closePC();
+ pendingCandidates=[];
+ pc=new RTCPeerConnection({iceServers:ICE_SERVERS,iceCandidatePoolSize:10});
+ if(localStream)localStream.getTracks().forEach(function(t){pc.addTrack(t,localStream)});
+ pc.onicecandidate=function(e){
+  if(e.candidate)sendSignal({type:"ice",candidate:e.candidate.toJSON?e.candidate.toJSON():e.candidate});
+ };
+ pc.ontrack=function(e){
+  var stream=(e.streams&&e.streams[0])||new MediaStream([e.track]);
+  $("remoteVideo").srcObject=stream;
+  callState="incall";
+  setRoomStatus("📞 "+partnerName+"-এর সঙ্গে কল চলছে");
+ };
+ pc.onconnectionstatechange=function(){
+  if(!pc)return;
+  var s=pc.connectionState;
+  if(s==="connected"){callState="incall";setRoomStatus("📞 "+partnerName+"-এর সঙ্গে কল চলছে")}
+  else if(s==="failed"||s==="closed"){
+   if(callState!=="idle"){endCall(false);setRoomStatus("⚠️ কল সংযোগ হয়নি — আবার কল বাটনে চাপ দাও; না হলে চ্যাটে আলোচনা চালাও।")}
+  }
+ };
+ return pc;
+}
+function closePC(){
+ if(pc){try{pc.onicecandidate=null;pc.ontrack=null;pc.onconnectionstatechange=null;pc.close()}catch(e){}pc=null}
+ pendingCandidates=[];
+}
+function flushCandidates(){
+ if(!pc||!pc.remoteDescription)return;
+ var list=pendingCandidates;pendingCandidates=[];
+ list.forEach(function(c){pc.addIceCandidate(c).catch(function(){})});
+}
+function clearCallTimer(){if(callTimer){clearTimeout(callTimer);callTimer=null}}
+function endCall(notify){
+ clearCallTimer();
+ if(notify&&(callState==="incall"||callState==="connecting"||callState==="requesting"))
+  sendSignal({type:"end"});
+ callState="idle";incomingFrom=null;
+ closePC();
+ if(localStream){localStream.getTracks().forEach(function(t){t.stop()});localStream=null}
+ $("localVideo").srcObject=null;$("remoteVideo").srcObject=null;showCallUI(false);
+ $("callModal").classList.remove("open");
+}
+function prepareLocalMedia(kind){
+ return getMedia(kind).then(function(stream){
   localStream=stream;$("localVideo").srcObject=stream;showCallUI(true);
   $("camBtn").style.display=kind==="video"?"":"none";
-  setRoomStatus("📞 কল করা হচ্ছে…");
-  wireCall(peer.call(conn.peer,stream,{metadata:{kind:kind}}));
- }).catch(function(){setRoomStatus("⚠️ ক্যামেরা/মাইকের অনুমতি পাওয়া যায়নি — ব্রাউজারের অনুমতি দেখো।")});
+  $("muteBtn").textContent="🔇 মাইক বন্ধ";
+  $("camBtn").textContent="📷 ক্যামেরা বন্ধ";
+  return stream;
+ });
+}
+function startCall(kind){
+ if(!partnerPresent||callState!=="idle")return;
+ callKind=kind;callState="requesting";
+ prepareLocalMedia(kind).then(function(){
+  createPC();
+  setRoomStatus("📞 কল করা হচ্ছে… বন্ধুর গ্রহণের অপেক্ষা");
+  sendSignal({type:"request",media:kind});
+  clearCallTimer();
+  callTimer=setTimeout(function(){
+   if(callState==="requesting"){endCall(true);setRoomStatus("⚠️ বন্ধু কল ধরেনি — আবার চেষ্টা করো বা চ্যাটে লেখো।")}
+  },30000);
+ }).catch(function(){
+  callState="idle";showCallUI(false);
+  setRoomStatus("⚠️ ক্যামেরা/মাইকের অনুমতি পাওয়া যায়নি — ব্রাউজারের অনুমতি দেখো।");
+ });
 }
 $("audioBtn").addEventListener("click",function(){startCall("audio")});
 $("videoBtn").addEventListener("click",function(){startCall("video")});
+function handleSignal(p){
+ var s=p.signal||{};
+ if(p.to&&p.to!==clientId)return;
+ if(s.type==="request"){
+  if(callState!=="idle"){partnerId=p.from;sendSignal({type:"decline",reason:"busy"});return}
+  partnerId=p.from;incomingFrom=p.from;callKind=s.media==="video"?"video":"audio";callState="ringing";
+  setPartnerPresent(true,p.name,p.from);
+  $("callModalText").textContent=partnerName+" "+(callKind==="video"?"ভিডিও":"অডিও")+" কল করছে…";
+  $("callModal").classList.add("open");
+  clearCallTimer();
+  callTimer=setTimeout(function(){
+   if(callState==="ringing"){endCall(false);sendSignal({type:"decline",reason:"timeout"});sysMsg("কল ধরা হয়নি")}
+  },30000);
+ }
+ else if(s.type==="accepted"){
+  if(callState!=="requesting"||!pc)return;
+  clearCallTimer();callState="connecting";
+  setRoomStatus("📞 বন্ধু গ্রহণ করেছে — সংযোগ হচ্ছে…");
+  pc.createOffer().then(function(offer){
+   return pc.setLocalDescription(offer).then(function(){
+    sendSignal({type:"offer",sdp:pc.localDescription});
+   });
+  }).catch(function(){endCall(true);setRoomStatus("⚠️ কল সংযোগ হয়নি — আবার কল বাটনে চাপ দাও।")});
+ }
+ else if(s.type==="offer"){
+  if(callState!=="connecting"||!pc)return;
+  pc.setRemoteDescription(s.sdp).then(function(){
+   flushCandidates();
+   return pc.createAnswer();
+  }).then(function(answer){
+   return pc.setLocalDescription(answer);
+  }).then(function(){
+   sendSignal({type:"answer",sdp:pc.localDescription});
+  }).catch(function(){endCall(true);setRoomStatus("⚠️ কল সংযোগ হয়নি — আবার কল বাটনে চাপ দাও।")});
+ }
+ else if(s.type==="answer"){
+  if(!pc)return;
+  pc.setRemoteDescription(s.sdp).then(flushCandidates).catch(function(){});
+ }
+ else if(s.type==="ice"){
+  if(!s.candidate)return;
+  if(pc&&pc.remoteDescription)pc.addIceCandidate(s.candidate).catch(function(){});
+  else pendingCandidates.push(s.candidate);
+ }
+ else if(s.type==="decline"){
+  if(callState==="requesting"){
+   endCall(false);
+   setRoomStatus(s.reason==="busy"?"⚠️ বন্ধু অন্য কলে আছে — একটু পরে আবার চেষ্টা করো।":"😔 বন্ধু কল গ্রহণ করেনি — চ্যাটে আলোচনা চালাও।");
+  }
+ }
+ else if(s.type==="end"){
+  if(callState!=="idle"){endCall(false);sysMsg("কল শেষ হয়েছে");
+   if(partnerPresent)setRoomStatus("✅ "+partnerName+" রুমে আছে — চ্যাট ও কল করা যাবে।");}
+ }
+}
 $("acceptBtn").addEventListener("click",function(){
- $("callModal").classList.remove("open");if(!incomingCall)return;
- getMedia(callKind).then(function(stream){
-  localStream=stream;$("localVideo").srcObject=stream;showCallUI(true);
-  $("camBtn").style.display=callKind==="video"?"":"none";
-  incomingCall.answer(stream);wireCall(incomingCall);incomingCall=null;
- }).catch(function(){try{incomingCall.close()}catch(e){}incomingCall=null;setRoomStatus("⚠️ ক্যামেরা/মাইকের অনুমতি পাওয়া যায়নি — কল গ্রহণ করা যায়নি।")});
+ $("callModal").classList.remove("open");
+ if(callState!=="ringing")return;
+ clearCallTimer();callState="connecting";
+ prepareLocalMedia(callKind).then(function(){
+  createPC();
+  setRoomStatus("📞 কল গ্রহণ করা হয়েছে — সংযোগ হচ্ছে…");
+  sendSignal({type:"accepted"});
+ }).catch(function(){
+  sendSignal({type:"decline",reason:"media"});
+  endCall(false);
+  setRoomStatus("⚠️ ক্যামেরা/মাইকের অনুমতি পাওয়া যায়নি — কল গ্রহণ করা যায়নি।");
+ });
 });
 $("declineBtn").addEventListener("click",function(){
  $("callModal").classList.remove("open");
- if(incomingCall){try{incomingCall.close()}catch(e){}incomingCall=null}
+ if(callState==="ringing")sendSignal({type:"decline"});
+ endCall(false);
 });
-function endCall(silent){
- if(call){try{call.close()}catch(e){}call=null}
- if(localStream){localStream.getTracks().forEach(function(t){t.stop()});localStream=null}
- $("localVideo").srcObject=null;$("remoteVideo").srcObject=null;showCallUI(false);
- if(!silent)sysMsg("কল শেষ হয়েছে");
-}
-$("endCallBtn").addEventListener("click",function(){endCall(false);if(conn)setRoomStatus("✅ "+partnerName+" রুমে আছে — চ্যাট ও কল করা যাবে।")});
+$("endCallBtn").addEventListener("click",function(){
+ endCall(true);sysMsg("কল শেষ হয়েছে");
+ if(partnerPresent)setRoomStatus("✅ "+partnerName+" রুমে আছে — চ্যাট ও কল করা যাবে।");
+});
 $("muteBtn").addEventListener("click",function(){
  if(!localStream)return;var t=localStream.getAudioTracks()[0];if(!t)return;
  t.enabled=!t.enabled;$("muteBtn").textContent=t.enabled?"🔇 মাইক বন্ধ":"🎤 মাইক চালু";
@@ -498,16 +632,15 @@ $("leaveBtn").addEventListener("click",function(){
  if(sentInvite&&sb){var inv=sentInvite;sentInvite=null;
   sb.from("study_invites").update({status:"cancelled"}).eq("id",inv.id).then(function(){},function(){});
   $("sentInviteStatus").classList.add("hidden");$("cancelInviteRow").classList.add("hidden");renderMembers();}
- try{if(conn)conn.send({type:"bye"})}catch(e){}
- endCall(true);
- try{if(conn)conn.close()}catch(e){}
- try{if(peer)peer.destroy()}catch(e){}
- conn=null;peer=null;
+ broadcast({kind:"bye"});
+ endCall(false);
+ if(channel&&sbRoom){try{channel.untrack()}catch(e){}try{sbRoom.removeChannel(channel)}catch(e){}}
+ channel=null;subscribed=false;partnerPresent=false;wasPresent=false;partnerId=null;roomCode="";
  $("roomPanel").classList.add("hidden");$("invitePanel").classList.add("hidden");$("setupPanel").classList.remove("hidden");
  $("createBtn").disabled=false;$("joinBtn").disabled=false;setChatEnabled(false);
  setStatus("রুম ছেড়ে এসেছো। চাইলে নতুন রুম তৈরি করো।");
 });
-window.addEventListener("beforeunload",function(){try{if(conn)conn.send({type:"bye"})}catch(e){}});
+window.addEventListener("beforeunload",function(){broadcast({kind:"bye"})});
 })();
 </script>
 </body></html>
