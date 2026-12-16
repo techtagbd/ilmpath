@@ -4,7 +4,7 @@
 // (47 courses/64 MCQ) because background refresh was not kept alive with
 // waitUntil and cache keys kept query strings. Pages and data files are now
 // network-first when online; cache is only the offline fallback.
-const CACHE_VERSION = 'ilmpath-v19'; // v18 (2026-12-16): dashboard exam-results summary card; network-first unchanged
+const CACHE_VERSION = 'ilmpath-v20'; // v19 (2026-12-16): Siddique Mohsin Patwary pinned first in English + dashboard card; network-first unchanged
 const CORE = [
   './',
   './index.html',

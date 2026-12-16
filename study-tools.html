@@ -22,6 +22,9 @@
 <h2 class="sec" id="weak">🎯 দুর্বল টপিক বিশ্লেষণ</h2>
 <div class="panel" id="weakBox">লোড হচ্ছে…</div>
 
+<h2 class="sec" id="coach">🧠 পরীক্ষা-ভিত্তিক কোচ পরামর্শ</h2>
+<div class="panel" id="coachBox">লোড হচ্ছে…</div>
+
 <h2 class="sec" id="leaderboard">🏆 আমার লিডারবোর্ড</h2>
 <div class="panel" id="boardBox">লোড হচ্ছে…</div>
 
@@ -68,6 +71,61 @@
    return '<div class="item"><span>'+(i===0?'🎯':'▫️')+'</span><span><b>'+Ilm.esc(r.s.icon+' '+r.s.name)+'</b><br><small style="color:var(--mut)">'+note+' · কোর্স প্রগ্রেস '+Ilm.bn(r.pct)+'% ('+Ilm.bn(r.done)+'/'+Ilm.bn(r.tot)+' ক্লাস)</small></span><a class="btn ghost" style="margin-left:auto" href="courses.html#'+Ilm.esc(r.s.slug)+'">পড়ো</a></div>';
   }).join('')+
   '<p style="color:var(--mut);font-size:13px">কীভাবে সাজানো: MCQ নির্ভুলতা সবচেয়ে কম যার, সে আগে; প্র্যাকটিস না-করা বিষয় সবার শেষে (তথ্য নেই বলে)। পরামর্শ: সবচেয়ে উপরের বিষয়টা দিয়ে আজ শুরু করো — প্রথমে ১টি ভিডিও ক্লাস, তারপর ওই বিষয়ের MCQ প্র্যাকটিস।</p>';
+ // পরীক্ষা-ভিত্তিক কোচ (Exam Center-এর আসল attempt ডেটা থেকে, নিয়মভিত্তিক — AI নয়)
+ (function(){
+  var box=document.getElementById('coachBox');
+  var raw=Ilm.lsGet('ilmpath_exam_attempts',[]);
+  var atts=(Array.isArray(raw)?raw:[]).filter(function(a){return a&&typeof a.percent==='number'&&isFinite(a.percent)});
+  if(!atts.length){
+   box.innerHTML='<p style="color:var(--mut)">এখনো Exam Center-এ কোনো পরীক্ষা দেওয়া হয়নি — তাই কোচ পরামর্শ বানানো যাচ্ছে না। <a href="exam-center.html" style="color:var(--blue);font-weight:700">আজকের Daily Quiz</a> দিয়ে শুরু করো, ফলাফল জমলেই এখানে বিষয়ভিত্তিক পরামর্শ আসবে।</p>';
+   return;
+  }
+  var avg=Math.round(atts.reduce(function(s,a){return s+a.percent},0)/atts.length);
+  var passed=atts.filter(function(a){return a.passed}).length;
+  var totQ=0,unans=0,bySub={},weakMap={};
+  atts.forEach(function(a){
+   totQ+=+a.total||0; unans+=+a.unanswered||0;
+   Object.keys(a.bySubject||{}).forEach(function(s){
+    var v=a.bySubject[s]||{}; if(!bySub[s])bySub[s]={total:0,correct:0};
+    bySub[s].total+=+v.total||0; bySub[s].correct+=+v.correct||0;
+   });
+   (Array.isArray(a.weakTopics)?a.weakTopics:[]).forEach(function(w){
+    if(!w||!w.topic)return; var k=(w.subject||'')+'|'+w.topic;
+    if(!weakMap[k])weakMap[k]={subject:w.subject||'',topic:w.topic,missed:0};
+    weakMap[k].missed+=+w.missed||0;
+   });
+  });
+  var subRows=Object.keys(bySub).map(function(s){var v=bySub[s];
+   return {subject:s,total:v.total,correct:v.correct,pct:v.total?Math.round(v.correct/v.total*100):0};
+  }).filter(function(r){return r.total>0}).sort(function(a,b){return a.pct-b.pct||b.total-a.total});
+  var weakTop=Object.keys(weakMap).map(function(k){return weakMap[k]})
+   .sort(function(a,b){return b.missed-a.missed}).slice(0,3);
+  var trend='';
+  if(atts.length>=4){
+   var recent=atts.slice(0,3),prev=atts.slice(3,6);
+   var ra=recent.reduce(function(s,a){return s+a.percent},0)/recent.length;
+   var pa=prev.reduce(function(s,a){return s+a.percent},0)/prev.length;
+   var d=Math.round(ra-pa);
+   trend=d>2?'📈 সাম্প্রতিক ফলাফল আগের চেয়ে গড়ে '+Ilm.bn(d)+'% ভালো — ধারাটা ধরে রাখো।'
+        :d<-2?'📉 সাম্প্রতিক ফলাফল আগের চেয়ে গড়ে '+Ilm.bn(-d)+'% কম — নতুন বিষয়ের আগে পুরনো ভুলগুলো রিভিশন দাও।'
+        :'➡️ সাম্প্রতিক ফলাফল আগের মতোই আছে — দুর্বল বিষয়ে মন দিলে গড় বাড়বে।';
+  }
+  var tips=[];
+  var w0=subRows[0];
+  if(w0&&w0.pct<50)tips.push('🎯 <b>'+Ilm.esc(w0.subject)+'</b> সবচেয়ে দুর্বল ('+Ilm.bn(w0.correct)+'/'+Ilm.bn(w0.total)+' সঠিক, '+Ilm.bn(w0.pct)+'%) — <a href="exam-center.html" style="color:var(--blue);font-weight:700">Chapter Test</a>-এ এই বিষয় বেছে ছোট ছোট পরীক্ষা দাও, প্রতিবার ভুলের ব্যাখ্যা পড়ো।');
+  else if(w0)tips.push('🎯 তুলনামূলক দুর্বল বিষয় <b>'+Ilm.esc(w0.subject)+'</b> ('+Ilm.bn(w0.pct)+'%) — <a href="exam-center.html" style="color:var(--blue);font-weight:700">বিষয়ভিত্তিক টেস্ট</a> দিয়ে এটা আরো শক্ত করো।');
+  if(totQ&&unans/totQ>0.2)tips.push('⏱️ মোট প্রশ্নের '+Ilm.bn(Math.round(unans/totQ*100))+'% উত্তরই দেওয়া হয়নি — সময় ব্যবস্থাপনায় মন দাও: কঠিন প্রশ্নে আটকে না থেকে এগিয়ে যাও, শেষে ফিরে আসো।');
+  if(avg>=70)tips.push('🏆 গড় '+Ilm.bn(avg)+'% — এখন <a href="exam-center.html" style="color:var(--blue);font-weight:700">১০০ নম্বরের মডেল টেস্ট</a> দিয়ে বোর্ড-ধাঁচের চাপে নিজেকে যাচাই করো।');
+  else if(avg<40)tips.push('🌱 গড় এখন '+Ilm.bn(avg)+'% (পাস ৪০%) — বড় মডেল টেস্টের আগে Daily Quiz ও Chapter Test-এ ছোট লক্ষ্য নিয়ে এগোও।');
+  box.innerHTML=
+   '<span class="stat">📝 মোট পরীক্ষা: '+Ilm.bn(atts.length)+'</span>'+
+   '<span class="stat">📊 গড়: '+Ilm.bn(avg)+'%</span>'+
+   '<span class="stat">✅ পাস: '+Ilm.bn(passed)+'/'+Ilm.bn(atts.length)+'</span>'+
+   (trend?'<p style="margin-top:10px">'+trend+'</p>':'')+
+   (weakTop.length?'<p style="margin-top:8px"><b>সবচেয়ে বেশি ভুলের টপিক:</b><br>'+weakTop.map(function(w){return '• <b>'+Ilm.esc(w.subject)+'</b> — '+Ilm.esc(w.topic)+' ('+Ilm.bn(w.missed)+'টি ভুল)'}).join('<br>')+'</p>':'')+
+   (tips.length?'<ul style="padding-left:20px;margin-top:8px">'+tips.map(function(t){return '<li style="margin:6px 0">'+t+'</li>'}).join('')+'</ul>':'')+
+   '<p style="color:var(--mut);font-size:13px">এই পরামর্শ এই ডিভাইসে সেভ থাকা Exam Center ফলাফল থেকে নিয়মভিত্তিকভাবে বানানো — AI নয়, অন্য শিক্ষার্থীর ডেটাও নয়। <a href="results.html" style="color:var(--blue);font-weight:700">সব ফলাফল দেখো</a></p>';
+ })();
  // লিডারবোর্ড (নিজের)
  var t=Ilm.totals();
  var level=t.points>=1000?'🏆 মাস্টার':t.points>=500?'🥇 অগ্রগামী':t.points>=200?'🥈 নিয়মিত শিক্ষার্থী':t.points>=50?'🥉 শুরু হয়েছে':'🌱 নতুন শুরু';
