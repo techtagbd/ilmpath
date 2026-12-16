@@ -33,7 +33,7 @@ nav button{flex:1;background:none;color:var(--mut);border-radius:0;padding:13px 
   <a class="btn o" href="https://smdigital.dpdns.org" target="_blank">SM DIGITAL সাইট</a></div>
  <div class="card"><b>📢 সর্বশেষ ঘোষণা</b><div id="homeAnn" class="mut">লোড হচ্ছে…</div></div>
  <div class="card"><b>🔑 Owner লগইন অবস্থা</b><div id="ownerState" class="mut">যাচাই হচ্ছে…</div>
-  <a class="btn" href="https://ilmpath.smdigital.dpdns.org/login.html" target="_blank">IlmPath লগইন</a></div>
+  <a class="btn" href="https://ilmpath.smdigital.dpdns.org/login.html">IlmPath লগইন</a></div>
 </section>
 <section id="tab-ilmpath" class="tab"></section>
 <section id="tab-smdigital" class="tab"></section>
@@ -70,7 +70,17 @@ function showTab(t){document.querySelectorAll('.tab').forEach(function(e){e.clas
 function toggleDark(){document.body.classList.toggle('dark');localStorage.setItem('admin_dark',document.body.classList.contains('dark')?'1':'')}
 if(localStorage.getItem('admin_dark'))document.body.classList.add('dark');
 setInterval(function(){document.getElementById('clock').textContent=new Date().toLocaleString('bn-BD')},1000);
-async function token(){try{if(window.Clerk&&Clerk.session)return await Clerk.session.getToken({template:'supabase'})}catch(e){}return null}
+var authReady=null;
+function loadAuth(){if(authReady)return authReady;authReady=new Promise(function(res){
+ function done(){res(!!(window.IlmAuth&&IlmAuth.getToken))}
+ if(window.IlmAuth&&IlmAuth.getToken)return done();
+ var base='https://ilmpath.smdigital.dpdns.org/';
+ var c=document.createElement('script');c.src=base+'config.js';
+ c.onload=function(){var a=document.createElement('script');a.src=base+'auth.js';a.onload=done;a.onerror=done;document.head.appendChild(a)};
+ c.onerror=done;document.head.appendChild(c);setTimeout(done,8000)});return authReady}
+async function token(){try{await loadAuth();
+ if(window.IlmAuth&&IlmAuth.getToken){var t=await IlmAuth.getToken({template:'supabase'});if(t)return t}
+ if(window.Clerk&&Clerk.session)return await Clerk.session.getToken({template:'supabase'})}catch(e){}return null}
 async function api(path,opts){opts=opts||{};var t=await token();
  var h={apikey:ANON,Authorization:'Bearer '+(t||ANON),'Content-Type':'application/json'};
  if(opts.prefer)h.Prefer=opts.prefer;
@@ -166,5 +176,5 @@ async function unlock(){var p=document.getElementById('pin').value;var saved=loc
 function setPin(){localStorage.removeItem('admin_pin');document.getElementById('lock').style.display='flex';
  document.getElementById('lockMsg').textContent='নতুন PIN দিন'}
 if(localStorage.getItem('admin_pin'))document.getElementById('lock').style.display='flex';
-renderIncome();loadAll();checkSites();setInterval(checkSites,10000);
+renderIncome();loadAuth().then(function(){loadAll()});checkSites();setInterval(checkSites,10000);
 </script></body></html>
