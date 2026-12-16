@@ -82,7 +82,7 @@ details.info summary{cursor:pointer;font-weight:700;padding:8px 0}
 
 <div class="panel hidden" id="directoryPanel">
 <div class="dir-head"><h3>👥 বন্ধুরা</h3><button class="icon-btn" id="refreshMembersBtn" aria-label="তালিকা আবার দেখো">🔄</button></div>
-<input type="text" id="memberSearch" maxlength="40" placeholder="🔎 নাম খুঁজো…" autocomplete="off" style="margin-top:8px">
+<input type="search" id="memberSearch" name="member-search" maxlength="40" placeholder="🔎 নাম খুঁজো…" autocomplete="off" enterkeyhint="search" aria-label="বন্ধুর নাম খুঁজো" style="margin-top:8px">
 <div class="status" id="directoryStatus" style="margin-top:12px">তালিকা লোড হচ্ছে…</div>
 <div id="memberList"></div>
 </div>
@@ -132,7 +132,7 @@ details.info summary{cursor:pointer;font-weight:700;padding:8px 0}
 </div>
 <div id="chatBox" aria-live="polite"></div>
 <div class="chatbar">
-<input type="text" id="chatInput" maxlength="1000" placeholder="মেসেজ লিখো…" disabled>
+<input type="text" id="chatInput" name="chat-message" maxlength="1000" placeholder="মেসেজ লিখো…" autocomplete="off" enterkeyhint="send" aria-label="মেসেজ লিখো" disabled>
 <button class="round-btn ghost" id="voiceBtn" disabled aria-label="ভয়েস মেসেজ — চেপে ধরে বলো" title="চেপে ধরে বলো, ছাড়লেই যাবে">🎤</button>
 <button class="round-btn" id="sendBtn" disabled aria-label="পাঠাও">➤</button>
 </div>
