@@ -126,3 +126,53 @@ button:disabled{opacity:.55;cursor:not-allowed}
 /* Stream D: reduced motion (global) + print basics */
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 @media print{header,.bottomnav,.modal,.skip-link,footer{display:none!important}body{background:#fff;padding-bottom:0}.wrap{max-width:none;padding:0}.card,.bar,.q,.chapter,.policy,details{box-shadow:none;border:1px solid #ccc;break-inside:avoid}a{text-decoration:underline}}
+
+/* v16 (2026-12-16) world-best minimal: Khan/Coursera clean hero, Udemy filter bar,
+   lighter cards, spacing scale. Identity unchanged: white + blue. */
+:root{--bg:#f7f9fc;--line:#e3eaf6;--mut:#52637a;--r:14px}
+body{line-height:1.55}
+header{background:#ffffffee;backdrop-filter:blur(8px);padding:8px 16px}
+.wrap{max-width:1080px;padding:14px 16px 8px}
+.hero{border:1px solid var(--line);box-shadow:none;border-radius:18px;padding:34px 20px 26px}
+.hero h1{font-size:clamp(26px,5.4vw,38px);letter-spacing:-.01em}
+.hero p{font-size:15px}
+.search{border:1.5px solid #c9d8f2;background:#fbfdff;padding:14px 18px}
+.btn{padding:11px 22px;font-size:15px}
+.btn.ghost{border-width:1.5px}
+.btn-sm{display:inline-flex;align-items:center;min-height:40px;padding:7px 14px;font-size:13px;border-radius:999px;font-weight:700;color:var(--blue);background:#eef4ff}
+.btn-sm:hover{background:#dfeaff}
+h2.sec{font-size:18px;margin:28px 0 12px;display:flex;align-items:center;gap:8px}
+.card,.ccard,.bar,details,.q,.chapter,.vcard{border:1px solid var(--line);box-shadow:0 1px 2px #12233f0d;border-radius:var(--r)}
+.card{transition:border-color .15s,transform .15s}
+.card:hover,.ccard:hover{border-color:#b9d0fb;transform:translateY(-2px)}
+.chip{min-height:44px;padding:9px 16px;border-color:var(--line)}
+.chiprow{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.chiprow::-webkit-scrollbar{display:none}
+.chiprow .chip{flex:0 0 auto;background:#fff;color:var(--dark);display:inline-flex;align-items:center}
+.chiprow .chip:hover{border-color:var(--blue);color:var(--blue)}
+.row-scroll{display:flex;gap:12px;overflow-x:auto;padding:2px 2px 10px;scroll-snap-type:x mandatory;scrollbar-width:none}
+.row-scroll::-webkit-scrollbar{display:none}
+.mini-card{flex:0 0 258px;scroll-snap-align:start;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px;display:flex;flex-direction:column;gap:6px}
+.mini-card:hover{border-color:#b9d0fb}
+.mini-card h3{font-size:15px;line-height:1.55}
+.mini-card p{color:var(--mut);font-size:13px;line-height:1.6}
+.mini-card .foot{margin-top:auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.trust{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:18px 12px;text-align:center}
+.trust b{display:block;font-size:22px;color:var(--blue);line-height:1.2}
+.trust span{color:var(--mut);font-size:12px;font-weight:600}
+@media(max-width:560px){.trust{grid-template-columns:repeat(2,1fr)}.mini-card{flex-basis:232px}}
+.tools{gap:8px}
+.tool{border:1px solid var(--line);box-shadow:none;border-radius:12px;min-height:60px}
+.tool:hover{outline:none;border-color:var(--blue);color:var(--blue)}
+.filterbar{position:sticky;top:57px;z-index:15;background:#f7f9fcf2;backdrop-filter:blur(8px);padding:10px 0 6px;margin:0 -4px}
+.filterbar .search{max-width:none;margin:0 0 8px}
+.owner-sec{box-shadow:none;padding:16px}
+.owner-sec img{width:96px;height:96px;animation:none}
+@media(max-width:560px){.owner-sec img{width:104px;height:104px}}
+.bottomnav{padding-bottom:env(safe-area-inset-bottom)}
+.bottomnav a{padding:7px 0 8px}
+.bottomnav a b{font-size:20px;line-height:1.25}
+.lesson{border-width:1px!important;border-radius:12px!important}
+.notebtn{border-width:1px!important}
+.kbdhint{color:var(--mut);font-size:13px;margin:4px 0 0}
+@media(max-width:640px){.kbdhint{display:none}.hero{padding:26px 16px 20px}}

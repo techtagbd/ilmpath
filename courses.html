@@ -9,16 +9,16 @@
 .lesson.on{border-color:var(--blue);outline:2px solid #1663ff33} .lesson.done{opacity:.75}
 .bar{height:10px;background:#dbe7ff;border-radius:99px;overflow:hidden} .bar i{display:block;height:100%;background:var(--blue);width:0}
 .row{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}.sortrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 10px}.sortrow select{padding:9px 12px;border:1.5px solid var(--line);border-radius:999px;font-family:inherit;font-size:13px;font-weight:700;background:#fff;color:var(--dark);min-height:40px}.course-count{color:var(--mut);font-size:13px;margin:0} .ccard{background:#fff;border-radius:16px;padding:18px 14px;box-shadow:0 4px 14px #1663ff14}
-</style></head><body><header><a class="logo" href="index.html">IlmPath <small>ইলমপাথ</small></a><nav class="top"><a href="courses.html">কোর্স</a><a href="lessons.html">ভিডিও ক্লাস</a><a href="practice.html">প্র্যাকটিস</a><a href="exam.html">পরীক্ষা</a><a href="resources.html">রিসোর্স</a><a href="dashboard.html">ড্যাশবোর্ড</a><a class="keep btn" href="login.html">লগইন</a></nav></header><main class="wrap"><h2 class="sec" style="margin-top:6px">🎓 সব ভিডিও কোর্স — আলিম ২০২৭ ও স্কিল</h2>
+</style></head><body><header><a class="logo" href="index.html">IlmPath <small>ইলমপাথ</small></a><nav class="top"><a href="courses.html">কোর্স</a><a href="lessons.html">ভিডিও ক্লাস</a><a href="practice.html">প্র্যাকটিস</a><a href="exam.html">পরীক্ষা</a><a href="resources.html">রিসোর্স</a><a href="dashboard.html">ড্যাশবোর্ড</a><a class="keep btn" href="login.html">লগইন</a></nav></header><main class="wrap"><h2 class="sec" style="margin-top:6px">🎓 কোর্স</h2>
 <p style="color:var(--mut);line-height:1.7" id="courseIntro">একাডেমিক কোর্স বোর্ড সিলেবাসভিত্তিক; পাশাপাশি স্কিল/ইনকাম কোর্সও যোগ হচ্ছে। এক বিষয়ে একাধিক শিক্ষকের কোর্স আছে — পছন্দমতো বেছে নাও। ভিডিও ওয়েবসাইটের ভিতরেই চলবে, একটা শেষ হলে পরেরটা আসবে, প্রগ্রেস সেভ থাকবে। Premium কোর্সে প্রথম ২টি ক্লাস ফ্রি preview।</p>
-<div style="display:flex;gap:8px;flex-wrap:wrap;margin:12px 0" role="group" aria-label="কোর্স ফিল্টার">
+<div class="filterbar"><div class="chiprow" role="group" aria-label="কোর্স ফিল্টার" style="padding-top:0">
 <button class="chip on" data-course-filter="all" aria-pressed="true">সব কোর্স</button>
 <button class="chip" data-course-filter="free" aria-pressed="false">ফ্রি</button>
 <button class="chip" data-course-filter="paid" aria-pressed="false">Premium (পেইড)</button>
 <button class="chip" data-course-filter="academic" aria-pressed="false">একাডেমিক</button>
 <button class="chip" data-course-filter="income" aria-pressed="false">ইনকাম ও স্কিল</button>
 <button class="chip" data-course-filter="started" aria-pressed="false">▶️ শুরু করা কোর্স</button>
-</div><input class="search" id="courseSearch" type="search" aria-label="কোর্স বা শিক্ষক খুঁজো" placeholder="🔍 শিক্ষক বা কোর্স খুঁজো… যেমন: তানভীর, সরফ" style="margin:0 0 8px"><div class="sortrow"><label for="courseSort" style="font-size:13px;font-weight:700">সাজাও:</label><select id="courseSort" aria-label="কোর্স সাজানোর ধরন"><option value="default">বিষয় অনুযায়ী (স্বাভাবিক)</option><option value="lessons-desc">বেশি ক্লাস আগে</option><option value="lessons-asc">কম ক্লাস আগে</option><option value="title">নাম অনুযায়ী (অ–হ)</option></select><p class="course-count" id="courseCount" aria-live="polite"></p></div>
+</div><input class="search" id="courseSearch" type="search" aria-label="কোর্স বা শিক্ষক খুঁজো" placeholder="🔍 শিক্ষক বা কোর্স খুঁজো… যেমন: তানভীর, সরফ" style="margin:0 0 8px"><div class="sortrow"><label for="courseSort" style="font-size:13px;font-weight:700">সাজাও:</label><select id="courseSort" aria-label="কোর্স সাজানোর ধরন"><option value="default">বিষয় অনুযায়ী (স্বাভাবিক)</option><option value="lessons-desc">বেশি ক্লাস আগে</option><option value="lessons-asc">কম ক্লাস আগে</option><option value="title">নাম অনুযায়ী (অ–হ)</option></select><p class="course-count" id="courseCount" aria-live="polite"></p></div></div>
 <p class="empty" id="courseNone" style="display:none">কোনো কোর্স মিললো না — অন্য নামে খুঁজে দেখো।<br><button class="chip" id="courseReset" type="button" style="margin-top:12px">↺ খোঁজ ও ফিল্টার রিসেট করো</button></p><div id="list"></div></main>
 <script src="courses-data.js"></script><script src="features.js"></script><script src="drive-notes.js"></script><script>
 (function(){
@@ -28,7 +28,7 @@
  var lessons=courses.reduce(function(a,c){return a+c.lessons.length},0);
  var paidN=courses.filter(function(c){return Ilm.isPaid(c)}).length;
  var intro=document.getElementById('courseIntro');
- if(intro)intro.innerHTML='মোট <b>'+Ilm.bn(courses.length)+'টি কোর্স · '+Ilm.bn(lessons)+'টি ক্লাস</b> ('+Ilm.bn(courses.length-paidN)+'টি ফ্রি'+(paidN?' · '+Ilm.bn(paidN)+'টি Premium':'')+')। একাডেমিক কোর্স বোর্ড সিলেবাসভিত্তিক; পাশাপাশি স্কিল/ইনকাম কোর্সও যোগ হচ্ছে। ভিডিও ওয়েবসাইটের ভিতরেই চলবে, প্রগ্রেস সেভ থাকবে, প্রতি ক্লাসে হ্যান্ড-নোট ও কোর্স শেষে সার্টিফিকেট। Premium কোর্সে প্রথম ২টি ক্লাস ফ্রি preview।';
+ if(intro)intro.innerHTML='<b>'+Ilm.bn(courses.length)+'টি কোর্স · '+Ilm.bn(lessons)+'টি ক্লাস</b> · '+Ilm.bn(courses.length-paidN)+'টি ফ্রি'+(paidN?' · '+Ilm.bn(paidN)+'টি Premium (প্রথম ২ ক্লাস ফ্রি)':'')+' · ভিডিও সাইটের ভিতরেই, প্রগ্রেস সেভ থাকে।';
  document.getElementById('list').innerHTML=groups.map(function(s){
   var cs=courses.filter(function(c){return c.subject===s.slug});
   if(!cs.length)return '';
@@ -43,10 +43,10 @@
    (paid?' <span class="tag" style="background:#ffe4e0;color:#8a1c00">Premium '+Ilm.bn(c.price||0)+'৳</span>':' <span class="tag" style="background:#e6f7ee;color:#066b3c">ফ্রি</span>')+
    (p.pct?' · প্রগ্রেস '+Ilm.bn(p.pct)+'% ('+Ilm.bn(p.done)+'/'+Ilm.bn(p.total)+' ক্লাস)':'')+'</p>'+
    (p.pct?'<div class="prog" role="progressbar" aria-label="'+Ilm.esc(c.title)+' — প্রগ্রেস" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+p.pct+'" style="margin:0 0 12px"><i style="width:'+p.pct+'%"></i></div>':'')+
-   '<div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn" href="course-player.html?course='+Ilm.esc(c.slug)+'">'+(p.pct?'▶️ চালিয়ে যাও':'▶️ কোর্স শুরু করো')+'</a>'+
-   (note?'<a class="btn ghost" href="'+Ilm.esc(note)+'" download>📄 নোট PDF</a>':'')+
-   (drive?'<a class="btn ghost" href="'+Ilm.esc(drive)+'" target="_blank" rel="noopener">☁️ Drive</a>':'')+
-   '<a class="btn ghost" href="certificate.html?course='+Ilm.esc(c.slug)+'">🏅 সার্টিফিকেট</a></div></div>';
+   '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><a class="btn" href="course-player.html?course='+Ilm.esc(c.slug)+'">'+(p.pct?'▶️ চালিয়ে যাও':'▶️ শুরু করো')+'</a>'+
+   (note?'<a class="btn-sm" href="'+Ilm.esc(note)+'" download>📄 নোট</a>':'')+
+   (drive?'<a class="btn-sm" href="'+Ilm.esc(drive)+'" target="_blank" rel="noopener">☁️ Drive</a>':'')+
+   '<a class="btn-sm" href="certificate.html?course='+Ilm.esc(c.slug)+'">🏅 সার্টিফিকেট</a></div></div>';
   }).join('')+'</div>';
  }).join('');
  var filter='all';
@@ -95,7 +95,13 @@
   document.querySelectorAll('[data-course-filter]').forEach(function(c){c.classList.remove('on');c.setAttribute('aria-pressed','false')});
   chip.classList.add('on');chip.setAttribute('aria-pressed','true');filter=chip.getAttribute('data-course-filter');
  }
- document.getElementById('courseSearch').addEventListener('input',apply);
+ var qParam=new URLSearchParams(location.search).get('q');
+ if(qParam)document.getElementById('courseSearch').value=qParam;
+ document.getElementById('courseSearch').addEventListener('input',function(){
+  apply();
+  var v=document.getElementById('courseSearch').value.trim();
+  try{history.replaceState(null,'',location.pathname+(v?'?q='+encodeURIComponent(v):'')+location.hash)}catch(e){}
+ });
  document.getElementById('courseSort').addEventListener('change',sortCards);
  document.querySelectorAll('[data-course-filter]').forEach(function(chip){
   chip.addEventListener('click',function(){setFilter(chip);apply()});
@@ -103,7 +109,7 @@
  document.getElementById('courseReset').addEventListener('click',function(){
   document.getElementById('courseSearch').value='';
   document.getElementById('courseSort').value='default';sortCards();
-  setFilter(document.querySelector('[data-course-filter="all"]'));apply();
+  setFilter(document.querySelector('[data-course-filter="all"]'));apply();try{history.replaceState(null,'',location.pathname)}catch(e){}
   document.getElementById('courseSearch').focus();
  });
  apply();

@@ -4,7 +4,7 @@
 // (47 courses/64 MCQ) because background refresh was not kept alive with
 // waitUntil and cache keys kept query strings. Pages and data files are now
 // network-first when online; cache is only the offline fallback.
-const CACHE_VERSION = 'ilmpath-v15'; // v15 (2026-12-16): Study Partner minimal UI + voice message; network-first unchanged
+const CACHE_VERSION = 'ilmpath-v16'; // v16 (2026-12-16): world-best minimal homepage/courses/player; network-first unchanged
 const CORE = [
   './',
   './index.html',
