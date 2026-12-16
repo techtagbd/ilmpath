@@ -3,89 +3,112 @@
 <meta property="og:type" content="website"><meta property="og:site_name" content="IlmPath ইলমপাথ"><meta property="og:locale" content="bn_BD"><meta property="og:title" content="Study Partner | IlmPath ইলমপাথ"><meta property="og:description" content="বন্ধুকে invite করে চ্যাট ও অডিও/ভিডিও কলে একসাথে পড়ো।"><meta property="og:url" content="https://ilmpath.smdigital.dpdns.org/study-room.html"><meta property="og:image" content="https://ilmpath.smdigital.dpdns.org/og.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="stylesheet" href="style.css"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><meta name="theme-color" content="#1663ff"><style>
-.panel{background:#fff;border-radius:16px;padding:18px;box-shadow:0 4px 14px #1663ff14;margin-bottom:16px;line-height:1.8}
-.panel label{display:block;font-weight:700;font-size:14px;margin:10px 0 6px}
-.panel input[type=text]{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;font-size:16px;font-family:inherit;background:#fff}
-.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.row .btn{flex:1;text-align:center;min-width:120px}
+.sr-wrap{max-width:640px;padding-bottom:90px}
+.sr-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:8px 0 14px}
+.sr-top h1{font-size:24px;margin:0}
+.live-pill{display:flex;align-items:center;gap:7px;background:#fff;border-radius:999px;padding:8px 14px;font-size:13px;font-weight:700;color:var(--mut);white-space:nowrap}
+.live-dot{width:11px;height:11px;border-radius:50%;background:#c3ccd9;flex:none}
+.live-pill.on{color:#0a7d3b}.live-pill.on .live-dot{background:#18b957;box-shadow:0 0 0 4px #18b95722}
+.panel{background:#fff;border-radius:20px;padding:18px;margin-bottom:14px;line-height:1.7}
+.panel h3{font-size:17px;margin:0 0 6px}
+.panel label{display:block;font-weight:700;font-size:14px;margin:14px 0 6px}
+.panel input[type=text]{width:100%;padding:14px;border:1.5px solid var(--line);border-radius:14px;font-size:16px;font-family:inherit;background:#fff;min-height:52px;box-sizing:border-box}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.row .btn{flex:1;text-align:center;min-width:120px;min-height:52px;font-size:16px;display:flex;align-items:center;justify-content:center}
 .btn.danger{background:var(--bad)}
-.btn:disabled{opacity:.45;cursor:not-allowed}
-.status{background:var(--bg);border-radius:12px;padding:10px 14px;font-weight:700;font-size:14px;margin-bottom:12px}
-.code{font-size:26px;font-weight:800;letter-spacing:4px;color:var(--blue);text-align:center;background:var(--bg);border-radius:12px;padding:10px;margin:10px 0}
-#chatBox{height:300px;overflow-y:auto;background:var(--bg);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px}
-.msg{max-width:82%;padding:8px 12px;border-radius:14px;font-size:14px;line-height:1.6;word-break:break-word}
-.msg.me{align-self:flex-end;background:var(--blue);color:#fff;border-bottom-right-radius:4px}
-.msg.partner{align-self:flex-start;background:#fff;border-bottom-left-radius:4px}
-.msg.sys{align-self:center;background:transparent;color:var(--mut);font-size:12px;font-weight:700;text-align:center}
-.msg small{display:block;font-size:11px;opacity:.75;margin-top:2px}
-.chatrow{display:flex;gap:8px;margin-top:10px}
-.chatrow input{flex:1;padding:12px 14px;border:1.5px solid var(--line);border-radius:999px;font-size:16px;font-family:inherit;min-width:0}
-.videos{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
-.videos figure{background:#12233f;border-radius:14px;overflow:hidden;position:relative;aspect-ratio:4/3}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.status{background:var(--bg);border-radius:14px;padding:12px 14px;font-weight:700;font-size:15px;margin-bottom:12px;text-align:center}
+.code{font-size:30px;font-weight:800;letter-spacing:5px;color:var(--blue);text-align:center;background:var(--bg);border-radius:14px;padding:12px;margin:10px 0}
+.or{display:flex;align-items:center;gap:12px;color:var(--mut);font-size:13px;font-weight:700;margin:18px 0 4px}
+.or:before,.or:after{content:"";flex:1;height:1px;background:var(--line)}
+#chatBox{min-height:260px;max-height:52vh;overflow-y:auto;padding:6px 2px;display:flex;flex-direction:column;gap:8px}
+.msg{max-width:82%;padding:10px 14px;border-radius:18px;font-size:16px;line-height:1.55;word-break:break-word}
+.msg.me{align-self:flex-end;background:var(--blue);color:#fff;border-bottom-right-radius:5px}
+.msg.partner{align-self:flex-start;background:#eef2f8;border-bottom-left-radius:5px}
+.msg.sys{align-self:center;background:transparent;color:var(--mut);font-size:12px;font-weight:700;text-align:center;padding:2px}
+.msg small{display:block;font-size:11px;opacity:.75;margin-top:3px}
+.msg audio{width:210px;max-width:100%;height:40px;display:block}
+.chatbar{position:sticky;bottom:66px;display:flex;gap:8px;align-items:center;background:#fff;padding:8px 0 2px;margin-top:8px}
+.chatbar input{flex:1;padding:14px 16px;border:1.5px solid var(--line);border-radius:999px;font-size:16px;font-family:inherit;min-width:0;min-height:52px;box-sizing:border-box}
+.round-btn{width:52px;height:52px;border-radius:50%;border:0;background:var(--blue);color:#fff;font-size:20px;cursor:pointer;flex:none;font-family:inherit}
+.round-btn.ghost{background:#eef2f8}
+.round-btn.rec{background:var(--bad);animation:pulse 1s infinite}
+@keyframes pulse{50%{transform:scale(1.12)}}
+.callbar{display:flex;justify-content:center;gap:26px;padding:14px 0 6px}
+.call-item{display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;cursor:pointer;font-family:inherit;font-size:13px;font-weight:700;color:var(--ink,#12233f)}
+.call-item .circ{width:68px;height:68px;border-radius:50%;background:var(--blue);color:#fff;font-size:28px;display:flex;align-items:center;justify-content:center}
+.call-item.red .circ{background:var(--bad)}
+.call-item.grey .circ{background:#eef2f8}
+.call-item:disabled{opacity:.4;cursor:not-allowed}
+.videos{position:relative;border-radius:18px;overflow:hidden;background:#12233f;aspect-ratio:4/3;margin-bottom:8px}
+.videos .remote{width:100%;height:100%}
 .videos video{width:100%;height:100%;object-fit:cover;display:block}
-.videos figcaption{position:absolute;left:8px;bottom:8px;background:#12233fcc;color:#fff;font-size:11px;font-weight:700;padding:3px 9px;border-radius:99px}
+.videos .local{position:absolute;right:10px;bottom:10px;width:28%;aspect-ratio:3/4;border-radius:12px;overflow:hidden;border:2px solid #fff}
+.videos figcaption{position:absolute;left:10px;bottom:10px;background:#12233fcc;color:#fff;font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px}
 .note{color:var(--mut);font-size:13px;line-height:1.7}
 .hidden{display:none!important}
-.member{display:flex;align-items:center;gap:12px;padding:12px 4px;border-bottom:1px solid var(--line)}
+.member{display:flex;align-items:center;gap:12px;padding:12px 2px;border-bottom:1px solid var(--line)}
 .member:last-child{border-bottom:none}
-.avatar{width:44px;height:44px;border-radius:50%;background:var(--blue);color:#fff;font-weight:800;font-size:18px;display:flex;align-items:center;justify-content:center;flex:none;overflow:hidden}
+.avatar{width:50px;height:50px;border-radius:50%;background:var(--blue);color:#fff;font-weight:800;font-size:20px;display:flex;align-items:center;justify-content:center;flex:none;overflow:hidden}
 .avatar img{width:100%;height:100%;object-fit:cover}
 .member .info{flex:1;min-width:0}
-.member .nm{font-weight:700;font-size:15px;word-break:break-word}
+.member .nm{font-weight:700;font-size:16px;word-break:break-word}
 .member .meta{color:var(--mut);font-size:12px}
-.member .btn{flex:none;padding:10px 14px}
-.inviteCard{background:var(--bg);border:1.5px solid var(--blue);border-radius:14px;padding:14px;margin-bottom:10px;line-height:1.7}
+.member .btn{flex:none;min-height:52px;padding:12px 20px;font-size:15px}
+.inviteCard{background:var(--bg);border-radius:16px;padding:16px;margin-bottom:10px;line-height:1.7;font-size:16px}
+.dir-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.icon-btn{width:52px;height:52px;border-radius:50%;border:0;background:#eef2f8;font-size:20px;cursor:pointer;flex:none}
+details.info{color:var(--mut);font-size:13px;line-height:1.7;margin-top:6px}
+details.info summary{cursor:pointer;font-weight:700;padding:8px 0}
+#callModal .box{border-radius:24px;padding:28px 22px}
+#callModal h3{font-size:22px}
+#callModal .row .btn{min-height:60px;font-size:18px}
 </style></head><body>
 <header><a class="logo" href="index.html">IlmPath <small>ইলমপাথ</small></a><nav class="top"><a href="courses.html">কোর্স</a><a href="practice.html">প্র্যাকটিস</a><a href="exam.html">পরীক্ষা</a><a href="resources.html">রিসোর্স</a><a href="dashboard.html">ড্যাশবোর্ড</a><a class="keep btn" href="login.html">লগইন</a></nav></header>
-<main class="wrap">
-<h2 class="sec" style="margin-top:6px">👥 Study Partner</h2>
-<p class="note" style="margin-bottom:12px">সাইটের ভিতর থেকেই অ্যাকাউন্ট করা শিক্ষার্থীদের তালিকা থেকে invite করো — আলোচনার চ্যাট ও অডিও/ভিডিও কলে একসাথে পড়ো। এটি <b>invite-only</b> — random অপরিচিত কেউ আসবে না, শুধু যাকে তুমি invite করবে সে-ই ঢুকতে পারবে। কোনো রেকর্ডিং হয় না। চ্যাট ও কল-সংযোগের সংকেত Supabase Realtime দিয়ে যায়, চ্যাট সংরক্ষণ হয় না; কল সরাসরি দুই ফোনের মধ্যে (প্রয়োজনে relay দিয়ে) যায়।</p>
+<main class="wrap sr-wrap">
+<div class="sr-top"><h1>👥 Study Partner</h1><div class="live-pill" id="livePill"><span class="live-dot"></span><span id="liveText">অপেক্ষায়</span></div></div>
 
 <div class="panel hidden" id="loginPanel">
-<h3 style="font-size:16px">🔐 আগে লগইন করো</h3>
-<p class="note">শিক্ষার্থীদের তালিকা দেখতে, invite পাঠাতে আর invite পেতে অ্যাকাউন্টে লগইন লাগবে। তালিকায় শুধু নাম ও আইডি দেখা যায়, ইমেইল নয়।</p>
-<div class="row"><button class="btn" id="loginBtn">লগইন / অ্যাকাউন্ট খুলো</button></div>
+<h3>🔐 আগে লগইন করো</h3>
+<p class="note">বন্ধুদের তালিকা দেখতে ও invite পাঠাতে লগইন লাগবে।</p>
+<div class="row"><button class="btn" id="loginBtn">লগইন করো</button></div>
 </div>
 
 <div class="panel hidden" id="incomingPanel">
-<h3 style="font-size:16px">📩 তোমার জন্য invite</h3>
+<h3>📩 তোমার জন্য invite</h3>
 <div id="incomingList"></div>
 </div>
 
 <div class="panel hidden" id="directoryPanel">
-<h3 style="font-size:16px">👥 শিক্ষার্থীদের তালিকা</h3>
-<p class="note">যাকে চাও তাকে invite করো — সে গ্রহণ করলেই তোমার রুমে যোগ দেবে। তালিকায় শুধু নাম ও আইডি দেখা যায়, ইমেইল নয়।</p>
-<label for="memberSearch">নাম দিয়ে খুঁজো</label>
-<input type="text" id="memberSearch" maxlength="40" placeholder="শিক্ষার্থীর নাম লিখো…" autocomplete="off">
+<div class="dir-head"><h3>👥 বন্ধুরা</h3><button class="icon-btn" id="refreshMembersBtn" aria-label="তালিকা আবার দেখো">🔄</button></div>
+<input type="text" id="memberSearch" maxlength="40" placeholder="🔎 নাম খুঁজো…" autocomplete="off" style="margin-top:8px">
 <div class="status" id="directoryStatus" style="margin-top:12px">তালিকা লোড হচ্ছে…</div>
 <div id="memberList"></div>
-<div class="row"><button class="btn ghost" id="refreshMembersBtn">🔄 তালিকা আবার দেখো</button></div>
 </div>
 
 <div class="panel" id="setupPanel">
-<div class="status" id="statusBox">রুম তৈরি করো অথবা বন্ধুর দেওয়া code দিয়ে যোগ দাও।</div>
+<div class="status" id="statusBox">রুম তৈরি করো, অথবা বন্ধুর code দিয়ে যোগ দাও।</div>
 <label for="nameInput">তোমার নাম</label>
 <input type="text" id="nameInput" maxlength="40" placeholder="যেমন: আব্দুল্লাহ" autocomplete="name">
-<div class="row">
-<button class="btn" id="createBtn">➕ রুম তৈরি করো</button>
-</div>
-<label for="codeInput">বন্ধুর রুম code (থাকলে)</label>
-<input type="text" id="codeInput" maxlength="6" placeholder="যেমন: K7P2QX" style="text-transform:uppercase;letter-spacing:3px" autocomplete="off">
-<div class="row">
-<button class="btn ghost" id="joinBtn">রুমে যোগ দাও</button>
-</div>
+<div class="row"><button class="btn" id="createBtn">➕ রুম তৈরি করো</button></div>
+<div class="or">অথবা</div>
+<label for="codeInput">বন্ধুর রুম code</label>
+<input type="text" id="codeInput" maxlength="6" placeholder="K7P2QX" style="text-transform:uppercase;letter-spacing:3px" autocomplete="off">
+<div class="row"><button class="btn ghost" id="joinBtn">রুমে যোগ দাও</button></div>
 </div>
 
 <div class="panel hidden" id="invitePanel">
-<h3 style="font-size:16px">📩 বন্ধুকে invite করো</h3>
 <div class="status hidden" id="sentInviteStatus"></div>
 <div class="row hidden" id="cancelInviteRow"><button class="btn danger" id="cancelInviteBtn">invite বাতিল করো</button></div>
+<div class="row"><button class="btn ghost" id="shareToggleBtn">🔗 লিংক শেয়ার</button></div>
+<div class="hidden" id="shareBox">
 <div class="code" id="roomCodeText">------</div>
-<p class="note">অথবা এই code / নিচের link বন্ধুকে পাঠাও। বন্ধু link খুলে নাম লিখলেই তোমার রুমে যোগ দেবে। Link অপরিচিত কাউকে দিও না।</p>
 <div class="row">
-<button class="btn" id="copyBtn">🔗 Invite link কপি</button>
-<a class="btn ghost" id="waShare" target="_blank" rel="noopener">WhatsApp-এ পাঠাও</a>
-<a class="btn ghost" id="tgShare" target="_blank" rel="noopener">Telegram-এ পাঠাও</a>
+<button class="btn" id="copyBtn">🔗 লিংক কপি</button>
+<a class="btn ghost" id="waShare" target="_blank" rel="noopener">WhatsApp</a>
+<a class="btn ghost" id="tgShare" target="_blank" rel="noopener">Telegram</a>
+</div>
+<p class="note">লিংক শুধু তোমার বন্ধুকেই দাও, অপরিচিত কাউকে নয়।</p>
 </div>
 </div>
 
@@ -93,28 +116,28 @@
 <div class="status" id="roomStatus">অপেক্ষা করা হচ্ছে…</div>
 <div class="row hidden" id="retryRow"><button class="btn" id="retryBtn">🔄 আবার চেষ্টা করো</button></div>
 <div class="videos hidden" id="videoGrid">
-<figure><video id="remoteVideo" autoplay playsinline></video><figcaption id="remoteLabel">বন্ধু</figcaption></figure>
-<figure><video id="localVideo" autoplay playsinline muted></video><figcaption>তুমি</figcaption></figure>
+<figure class="remote" style="margin:0"><video id="remoteVideo" autoplay playsinline></video><figcaption id="remoteLabel">বন্ধু</figcaption></figure>
+<figure class="local" style="margin:0"><video id="localVideo" autoplay playsinline muted></video></figure>
 </div>
-<div class="row" id="callRow">
-<button class="btn" id="audioBtn" disabled>🎧 অডিও কল</button>
-<button class="btn" id="videoBtn" disabled>📹 ভিডিও কল</button>
+<div class="callbar" id="callRow">
+<button class="call-item" id="audioBtn" disabled><span class="circ">🎧</span>ভয়েস কল</button>
+<button class="call-item" id="videoBtn" disabled><span class="circ">📹</span>ভিডিও কল</button>
+<button class="call-item red" id="leaveBtn"><span class="circ">🚪</span>বের হও</button>
 </div>
-<div class="row hidden" id="inCallRow">
-<button class="btn ghost" id="muteBtn">🔇 মাইক বন্ধ</button>
-<button class="btn ghost" id="camBtn">📷 ক্যামেরা বন্ধ</button>
-<button class="btn danger" id="endCallBtn">📴 কল শেষ</button>
+<div class="callbar hidden" id="inCallRow">
+<button class="call-item grey" id="muteBtn"><span class="circ">🔇</span><span id="muteLabel">মাইক বন্ধ</span></button>
+<button class="call-item grey" id="camBtn"><span class="circ">📷</span><span id="camLabel">ক্যামেরা বন্ধ</span></button>
+<button class="call-item red" id="endCallBtn"><span class="circ">📴</span>কল শেষ</button>
 </div>
-<h3 style="font-size:16px;margin:16px 0 8px">💬 আলোচনার চ্যাট</h3>
 <div id="chatBox" aria-live="polite"></div>
-<div class="chatrow">
+<div class="chatbar">
 <input type="text" id="chatInput" maxlength="1000" placeholder="মেসেজ লিখো…" disabled>
-<button class="btn" id="sendBtn" disabled>পাঠাও</button>
+<button class="round-btn ghost" id="voiceBtn" disabled aria-label="ভয়েস মেসেজ — চেপে ধরে বলো" title="চেপে ধরে বলো, ছাড়লেই যাবে">🎤</button>
+<button class="round-btn" id="sendBtn" disabled aria-label="পাঠাও">➤</button>
 </div>
-<div class="row">
-<button class="btn danger" id="leaveBtn">🚪 রুম ছাড়ো</button>
-</div>
-<p class="note" style="margin-top:10px">সৎ নোট: চ্যাট ও কল-সংযোগের সংকেত Supabase Realtime দিয়ে যায়, চ্যাট কোথাও সংরক্ষণ হয় না; কল সরাসরি দুই ফোনের মধ্যে (প্রয়োজনে relay দিয়ে) যায়, রেকর্ডিং হয় না। কিছু নেটওয়ার্কে কল নাও লাগতে পারে — তখন চ্যাটে আলোচনা চালিয়ে যাও। ক্যামেরা/মাইক শুধু তুমি কল বাটনে চাপ দিলে বা কল গ্রহণ করলেই চালু হয়।</p>
+<details class="info"><summary>ℹ️ জানা দরকার</summary>
+শুধু যাকে invite করবে সে-ই ঢুকতে পারবে, random কেউ নয়। কোনো রেকর্ডিং হয় না, চ্যাট সংরক্ষণ হয় না। 🎤 বাটন চেপে ধরে ভয়েস মেসেজ পাঠাও (সর্বোচ্চ ৩০ সেকেন্ড)। ক্যামেরা/মাইক শুধু কল করলে বা ধরলেই চালু হয়। কোনো নেটওয়ার্কে কল না লাগলে চ্যাটেই আলোচনা চালাও।
+</details>
 </div>
 
 <div class="modal" id="callModal" role="dialog" aria-modal="true" aria-labelledby="callModalTitle">
@@ -122,8 +145,8 @@
 <h3 id="callModalTitle">📞 কল আসছে</h3>
 <p id="callModalText">বন্ধু কল করছে…</p>
 <div class="row">
-<button class="btn" id="acceptBtn">✅ গ্রহণ করো</button>
-<button class="btn danger" id="declineBtn">❌ না</button>
+<button class="btn" id="acceptBtn">✅ ধরো</button>
+<button class="btn danger" id="declineBtn">❌ কাটো</button>
 </div>
 </div>
 </div>
@@ -171,7 +194,7 @@ function renderMembers(){
   var nm=memberName(m);
   var av=m.avatar_url?'<img src="'+esc(m.avatar_url)+'" alt="">':esc(nm.charAt(0));
   var meta="আইডি: …"+esc(shortId(m.id))+(m.class_year?" · আলিম "+esc(m.class_year):"");
-  return '<div class="member"><div class="avatar">'+av+'</div><div class="info"><div class="nm">'+esc(nm)+'</div><div class="meta">'+meta+'</div></div><button class="btn" data-invite="'+esc(m.id)+'"'+(inviteBusy||sentInvite?" disabled":"")+'>👥 Invite করো</button></div>';
+  return '<div class="member"><div class="avatar">'+av+'</div><div class="info"><div class="nm">'+esc(nm)+'</div><div class="meta">'+meta+'</div></div><button class="btn" data-invite="'+esc(m.id)+'"'+(inviteBusy||sentInvite?" disabled":"")+'>Invite</button></div>';
  }).join("");
  Array.prototype.forEach.call($("memberList").querySelectorAll("[data-invite]"),function(btn){
   btn.addEventListener("click",function(){sendInvite(btn.getAttribute("data-invite"))});
@@ -223,7 +246,7 @@ function renderIncoming(invites){
  panel.classList.remove("hidden");
  $("incomingList").innerHTML=invites.map(function(inv){
   var nm=(inv.from_name&&String(inv.from_name).trim())||"একজন শিক্ষার্থী";
-  return '<div class="inviteCard"><b>'+esc(nm)+'</b> তোমাকে Study Partner হতে invite করেছে — চ্যাট ও কলে একসাথে পড়তে।<div class="row"><button class="btn" data-accept="'+esc(inv.id)+'" data-code="'+esc(inv.room_code)+'" data-name="'+esc(nm)+'">✅ গ্রহণ করে যোগ দাও</button><button class="btn danger" data-decline="'+esc(inv.id)+'">❌ না</button></div></div>';
+  return '<div class="inviteCard"><b>'+esc(nm)+'</b> তোমাকে Study Partner হতে invite করেছে — চ্যাট ও কলে একসাথে পড়তে।<div class="row"><button class="btn" data-accept="'+esc(inv.id)+'" data-code="'+esc(inv.room_code)+'" data-name="'+esc(nm)+'">✅ গ্রহণ করো</button><button class="btn danger" data-decline="'+esc(inv.id)+'">❌ না</button></div></div>';
  }).join("");
  Array.prototype.forEach.call($("incomingList").querySelectorAll("[data-accept]"),function(btn){
   btn.addEventListener("click",function(){respondInvite(btn.getAttribute("data-accept"),"accepted",btn.getAttribute("data-code"),btn.getAttribute("data-name"))});
@@ -295,7 +318,7 @@ try{
  }else $("loginPanel").classList.remove("hidden");
 }catch(e){$("loginPanel").classList.remove("hidden")}
 function setStatus(t){$("statusBox").textContent=t}
-function setRoomStatus(t){$("roomStatus").textContent=t}
+function setRoomStatus(t){$("roomStatus").textContent=t;var on=typeof partnerPresent!=="undefined"&&partnerPresent;$("livePill").classList.toggle("on",!!on);$("liveText").textContent=on?"🟢 বন্ধু আছে":"অপেক্ষায়"}
 function sysMsg(t){addMsg(t,"sys","")}
 function addMsg(text,who,whoName){
  var d=document.createElement("div");d.className="msg "+who;
@@ -317,11 +340,11 @@ function setupInvite(){
 }
 $("copyBtn").addEventListener("click",function(){
  var link=inviteLink();
- function done(){$("copyBtn").textContent="✅ কপি হয়েছে";setTimeout(function(){$("copyBtn").textContent="🔗 Invite link কপি"},2000)}
+ function done(){$("copyBtn").textContent="✅ কপি হয়েছে";setTimeout(function(){$("copyBtn").textContent="🔗 লিংক কপি"},2000)}
  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(link).then(done).catch(function(){prompt("Link কপি করো:",link)});
  else prompt("Link কপি করো:",link);
 });
-function setChatEnabled(on){$("chatInput").disabled=!on;$("sendBtn").disabled=!on;$("audioBtn").disabled=!on;$("videoBtn").disabled=!on}
+function setChatEnabled(on){$("chatInput").disabled=!on;$("sendBtn").disabled=!on;$("voiceBtn").disabled=!on;$("audioBtn").disabled=!on;$("videoBtn").disabled=!on}
 // ---- v4 transport: Supabase Realtime Broadcast + presence -------------
 // আগের P2P পদ্ধতি বারবার ব্যর্থ হওয়ায় (2026-12-16, ৩টি দুই-ব্রাউজার test)
 // চ্যাট ও কল-signaling এখন Supabase Realtime broadcast channel দিয়ে যায়;
@@ -431,6 +454,10 @@ function handleRoomMsg(p){
   setPartnerPresent(true,p.name,p.from);
   addMsg(p.text.slice(0,1000),"partner",String(p.name||partnerName).slice(0,40));
  }
+ else if(p.kind==="voice"&&typeof p.data==="string"&&p.data.indexOf("data:audio/")===0&&p.data.length<400000){
+  setPartnerPresent(true,p.name,p.from);
+  addVoiceMsg(p.data,"partner",String(p.name||partnerName).slice(0,40));
+ }
  else if(p.kind==="bye"){setPartnerPresent(false)}
  else if(p.kind==="signal"){handleSignal(p)}
 }
@@ -528,8 +555,8 @@ function prepareLocalMedia(kind){
  return getMedia(kind).then(function(stream){
   localStream=stream;$("localVideo").srcObject=stream;showCallUI(true);
   $("camBtn").style.display=kind==="video"?"":"none";
-  $("muteBtn").textContent="🔇 মাইক বন্ধ";
-  $("camBtn").textContent="📷 ক্যামেরা বন্ধ";
+  $("muteLabel").textContent="মাইক বন্ধ";
+  $("camLabel").textContent="ক্যামেরা বন্ধ";
   return stream;
  });
 }
@@ -631,12 +658,61 @@ $("endCallBtn").addEventListener("click",function(){
 });
 $("muteBtn").addEventListener("click",function(){
  if(!localStream)return;var t=localStream.getAudioTracks()[0];if(!t)return;
- t.enabled=!t.enabled;$("muteBtn").textContent=t.enabled?"🔇 মাইক বন্ধ":"🎤 মাইক চালু";
+ t.enabled=!t.enabled;$("muteLabel").textContent=t.enabled?"মাইক বন্ধ":"মাইক চালু";
 });
 $("camBtn").addEventListener("click",function(){
  if(!localStream)return;var t=localStream.getVideoTracks()[0];if(!t)return;
- t.enabled=!t.enabled;$("camBtn").textContent=t.enabled?"📷 ক্যামেরা বন্ধ":"📷 ক্যামেরা চালু";
+ t.enabled=!t.enabled;$("camLabel").textContent=t.enabled?"ক্যামেরা বন্ধ":"ক্যামেরা চালু";
 });
+
+$("shareToggleBtn").addEventListener("click",function(){$("shareBox").classList.toggle("hidden")});
+// ---- ভয়েস মেসেজ: চেপে ধরে রেকর্ড, broadcast-এ ছোট অডিও ----
+function addVoiceMsg(dataUrl,who,whoName){
+ var d=document.createElement("div");d.className="msg "+who;
+ var a=document.createElement("audio");a.controls=true;a.src=dataUrl;
+ var sm=document.createElement("small");sm.textContent="🎤 "+(whoName||"")+" · "+nowTime();
+ d.appendChild(a);d.appendChild(sm);
+ $("chatBox").appendChild(d);$("chatBox").scrollTop=$("chatBox").scrollHeight;
+}
+var rec=null,recChunks=[],recStream=null,recTimer=null,recStart=0;
+function stopRec(send){
+ if(recTimer){clearTimeout(recTimer);recTimer=null}
+ if(rec&&rec.state!=="inactive"){rec._send=send;try{rec.stop()}catch(e){}}
+ $("voiceBtn").classList.remove("rec");
+}
+function startRec(){
+ if(!partnerPresent){sysMsg("বন্ধু এখনো রুমে নেই — সে যোগ দিলে ভয়েস পাঠানো যাবে");return}
+ if(!navigator.mediaDevices||!window.MediaRecorder){sysMsg("এই ব্রাউজারে ভয়েস মেসেজ চলবে না — লিখে পাঠাও");return}
+ navigator.mediaDevices.getUserMedia({audio:true}).then(function(stream){
+  recStream=stream;recChunks=[];recStart=Date.now();
+  var mime=MediaRecorder.isTypeSupported("audio/webm;codecs=opus")?"audio/webm;codecs=opus":"";
+  rec=new MediaRecorder(stream,mime?{mimeType:mime,audioBitsPerSecond:24000}:{audioBitsPerSecond:24000});
+  rec.ondataavailable=function(e){if(e.data&&e.data.size)recChunks.push(e.data)};
+  rec.onstop=function(){
+   if(recStream){recStream.getTracks().forEach(function(t){t.stop()});recStream=null}
+   if(!rec._send)return;
+   var dur=Math.round((Date.now()-recStart)/1000);
+   if(dur<1){sysMsg("খুব ছোট — 🎤 চেপে ধরে বলো, ছাড়লেই যাবে");return}
+   var blob=new Blob(recChunks,{type:rec.mimeType||"audio/webm"});
+   if(blob.size>200*1024){sysMsg("ভয়েসটা বড় হয়ে গেছে — ৩০ সেকেন্ডের মধ্যে ছোট করে পাঠাও");return}
+   var r=new FileReader();
+   r.onload=function(){
+    addVoiceMsg(r.result,"me",myName);
+    broadcast({kind:"voice",data:r.result,dur:dur,ts:Date.now()}).then(function(res){
+     if(res!=="ok")sysMsg("ভয়েস পৌঁছেছে কিনা নিশ্চিত নয় — সংযোগ দেখো");
+    }).catch(function(){sysMsg("ভয়েস পাঠানো যায়নি — সংযোগ দেখো")});
+   };
+   r.readAsDataURL(blob);
+  };
+  rec.start();$("voiceBtn").classList.add("rec");
+  sysMsg("🎤 রেকর্ড হচ্ছে… ছাড়লেই পাঠানো হবে (সর্বোচ্চ ৩০ সেকেন্ড)");
+  recTimer=setTimeout(function(){stopRec(true)},30000);
+ }).catch(function(){sysMsg("মাইকের অনুমতি পাওয়া যায়নি — ব্রাউজারের অনুমতি দেখো")});
+}
+$("voiceBtn").addEventListener("pointerdown",function(e){e.preventDefault();startRec()});
+$("voiceBtn").addEventListener("pointerup",function(e){e.preventDefault();stopRec(true)});
+$("voiceBtn").addEventListener("pointerleave",function(){if(rec&&rec.state==="recording")stopRec(true)});
+$("voiceBtn").addEventListener("pointercancel",function(){stopRec(false)});
 $("leaveBtn").addEventListener("click",function(){
  if(sentInvite&&sb){var inv=sentInvite;sentInvite=null;
   sb.from("study_invites").update({status:"cancelled"}).eq("id",inv.id).then(function(){},function(){});
