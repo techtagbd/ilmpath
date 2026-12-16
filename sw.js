@@ -1,6 +1,10 @@
-// IlmPath service worker — cache-first static assets, offline fallback to index.
-// Bump CACHE_VERSION on every deploy that changes cached files.
-const CACHE_VERSION = 'ilmpath-v8';
+// IlmPath service worker — network-first pages/data, cache-first static assets,
+// offline fallback to index. Bump CACHE_VERSION on every deploy that changes cached files.
+// v9 (2026-12-16): returning visitors were stuck on an old cached version
+// (47 courses/64 MCQ) because background refresh was not kept alive with
+// waitUntil and cache keys kept query strings. Pages and data files are now
+// network-first when online; cache is only the offline fallback.
+const CACHE_VERSION = 'ilmpath-v9';
 const CORE = [
   './',
   './index.html',
@@ -63,28 +67,50 @@ self.addEventListener('fetch', (event) => {
   // Never cache API/auth/backend calls — always go to network.
   if (url.origin !== self.location.origin) return;
 
+  // Cache under a query-free key so ?v=... requests update the same entry
+  // that ignoreSearch matching reads back.
+  const cacheKey = url.origin + url.pathname;
+  const putInCache = (res) => {
+    if (res && res.ok) {
+      const copy = res.clone();
+      return caches.open(CACHE_VERSION).then((cache) => cache.put(cacheKey, copy));
+    }
+    return Promise.resolve();
+  };
+  const offlineFallback = () => caches.match(cacheKey).then((cached) => {
+    if (cached) return cached;
+    if (req.mode === 'navigate') return caches.match('./index.html');
+    return Response.error();
+  });
+
+  // Pages and data files: fresh from network when online, cache offline.
+  const networkFirst = req.mode === 'navigate'
+    || url.pathname.endsWith('.html')
+    || /\/(courses-data|question-bank|exam-center)\.js$/.test(url.pathname);
+  if (networkFirst) {
+    event.respondWith(
+      fetch(req).then((res) => {
+        event.waitUntil(putInCache(res));
+        return res;
+      }).catch(offlineFallback)
+    );
+    return;
+  }
+
   event.respondWith(
-    caches.match(req, { ignoreSearch: true }).then((cached) => {
+    caches.match(cacheKey).then((cached) => {
       if (cached) {
-        // Refresh in the background so the next visit is up to date.
-        fetch(req).then((res) => {
-          if (res && res.ok) {
-            caches.open(CACHE_VERSION).then((cache) => cache.put(req, res.clone()));
-          }
-        }).catch(() => {});
+        // Refresh in the background; waitUntil keeps the worker alive
+        // until the refreshed copy is actually stored.
+        event.waitUntil(
+          fetch(req).then(putInCache).catch(() => {})
+        );
         return cached;
       }
       return fetch(req).then((res) => {
-        if (res && res.ok) {
-          const copy = res.clone();
-          caches.open(CACHE_VERSION).then((cache) => cache.put(req, copy));
-        }
+        event.waitUntil(putInCache(res));
         return res;
-      }).catch(() => {
-        // Offline and not cached: pages fall back to the cached home page.
-        if (req.mode === 'navigate') return caches.match('./index.html');
-        return Response.error();
-      });
+      }).catch(offlineFallback);
     })
   );
 });
