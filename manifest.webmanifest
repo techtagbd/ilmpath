@@ -38,5 +38,47 @@
   "scope": "./",
   "short_name": "IlmPath",
   "start_url": "./index.html",
-  "theme_color": "#1663ff"
+  "theme_color": "#1663ff",
+  "id": "./index.html",
+  "display_override": [
+    "standalone",
+    "minimal-ui",
+    "browser"
+  ],
+  "prefer_related_applications": false,
+  "shortcuts": [
+    {
+      "name": "সব কোর্স",
+      "short_name": "কোর্স",
+      "url": "./courses.html",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "পরীক্ষা দাও",
+      "short_name": "পরীক্ষা",
+      "url": "./exam.html",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "MCQ প্র্যাকটিস",
+      "short_name": "প্র্যাকটিস",
+      "url": "./practice.html",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    }
+  ]
 }

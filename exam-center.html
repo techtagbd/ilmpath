@@ -33,11 +33,12 @@
 <section id="examView" style="display:none">
 <div class="timerbar" id="timerBar">
 <span>⏱️ <span class="clock" id="clock">১০:০০</span></span>
-<div class="prog"><i id="ansProg" style="width:0%"></i></div>
-<span id="ansCount" style="font-size:13px"></span>
+<div class="prog" id="ansProgWrap" role="progressbar" aria-label="উত্তর দেওয়ার অগ্রগতি" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="ansProg" style="width:0%"></i></div>
+<span id="ansCount" style="font-size:13px"></span><span id="timerWarn" role="status" aria-live="polite" style="font-size:13px"></span>
 <button class="btn" id="submitBtn" style="padding:8px 16px">জমা দাও</button>
 </div>
-<div class="palette" id="palette"></div>
+<p style="color:var(--mut);font-size:12px;margin-bottom:8px">⌨️ কীবোর্ড: ১–৪ বা A–D চাপলে উত্তর বাছাই, ← → দিয়ে আগের/পরের প্রশ্ন।</p>
+<div class="palette" id="palette" aria-label="প্রশ্ন নম্বর তালিকা"></div>
 <div id="qBox"></div>
 <div class="navrow">
 <button class="btn ghost" id="prevBtn">⬅️ আগের</button>

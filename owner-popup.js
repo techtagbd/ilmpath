@@ -5,10 +5,16 @@
   var brand=cfg.brand||'IlmPath (ইলমপাথ)';
   var tagline=cfg.tagline||'জ্ঞানের পথে, সাফল্যের সাথে।';
   var btnText=cfg.button||'পড়াশোনা শুরু করো →';
-  var accent=cfg.accent||'#1663ff';
+  var accent=/^#[0-9a-f]{3,8}$/i.test(cfg.accent||'')?cfg.accent:'#1663ff'; // accent goes into CSS: hex only
+  // Config text goes into innerHTML/attributes: escape it so a stray quote/tag cannot break the popup.
+  function esc(t){return String(t).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  brand=esc(brand);tagline=esc(tagline);btnText=esc(btnText);
   var _d=new Date();var today=_d.getFullYear()+'-'+String(_d.getMonth()+1).padStart(2,'0')+'-'+String(_d.getDate()).padStart(2,'0');
+  if(document.getElementById('ownerModal'))return; // duplicate include: never stack two popups
   var seen=null; try{seen=localStorage.getItem(KEY);}catch(e){}
+  if(seen!==today){try{seen=sessionStorage.getItem(KEY);}catch(e){}} // localStorage blocked (private mode): fall back to session
   if(seen===today)return;
+  function markSeen(){try{localStorage.setItem(KEY,today);}catch(e){} try{sessionStorage.setItem(KEY,today);}catch(e){}}
   var style=document.createElement('style');
   style.textContent=
    '.owner-pop{position:fixed;inset:0;background:#0b1526b8;display:none;align-items:center;justify-content:center;z-index:9999;padding:16px}'+
@@ -47,7 +53,7 @@
   var closeBtn=modal.querySelector('#ownerClose'),startBtn=modal.querySelector('#ownerStart'),lastFocus=null;
   function close(){
     modal.classList.remove('open');
-    try{localStorage.setItem(KEY,today);}catch(e){}
+    markSeen();
     document.removeEventListener('keydown',onKey);
     if(lastFocus&&lastFocus.focus)lastFocus.focus();
   }
@@ -63,5 +69,6 @@
   startBtn.addEventListener('click',close);
   modal.addEventListener('click',function(e){if(e.target===modal)close();});
   lastFocus=document.activeElement;
-  setTimeout(function(){modal.classList.add('open');closeBtn.focus();document.addEventListener('keydown',onKey);},600);
+  // Mark seen when shown, not only on close: leaving the page without closing must not re-show it all day.
+  setTimeout(function(){modal.classList.add('open');markSeen();closeBtn.focus();document.addEventListener('keydown',onKey);},600);
 })();

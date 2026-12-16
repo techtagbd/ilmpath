@@ -30,12 +30,12 @@
 <h1>IlmPath অ্যাকাউন্ট</h1>
 <p>অ্যাকাউন্ট খুললে পরীক্ষার রেজাল্ট অ্যাকাউন্টে সেভ হবে। কোর্স প্রগ্রেস ও রুটিন এখন এই ডিভাইসেই সেভ থাকে — সব ডিভাইসে sync পরের ধাপে আসছে।</p>
 
-<div id="authState">
+<div id="authState" aria-live="polite">
   <div class="authbtns">
-    <button class="btn" id="btnSignIn">লগইন করো</button>
-    <button class="btn ghost" id="btnSignUp">নতুন অ্যাকাউন্ট খোলো</button>
+    <button class="btn" type="button" id="btnSignIn">লগইন করো</button>
+    <button class="btn ghost" type="button" id="btnSignUp">নতুন অ্যাকাউন্ট খোলো</button>
   </div>
-  <div class="setupnote" id="setupNote" style="display:none"></div>
+  <div class="setupnote" id="setupNote" role="alert" style="display:none"></div>
 </div>
 
 <p class="free-note">অ্যাকাউন্ট ছাড়াই ফ্রি কোর্স ও টুলস ব্যবহার করা যাচ্ছে:<br>
@@ -64,29 +64,38 @@
   function bindButtons() {
     var inBtn = document.getElementById('btnSignIn');
     var upBtn = document.getElementById('btnSignUp');
-    if (inBtn) inBtn.addEventListener('click', function () {
-      IlmAuth.signIn().catch(function () { showError(); });
-    });
-    if (upBtn) upBtn.addEventListener('click', function () {
-      IlmAuth.signUp().catch(function () { showError(); });
-    });
+    function busy(btn, label, fn) {
+      if (!btn || btn.disabled) return;
+      btn.addEventListener('click', function () {
+        var old = btn.textContent;
+        [inBtn, upBtn].forEach(function (b) { if (b) b.disabled = true; });
+        btn.textContent = label; btn.setAttribute('aria-busy', 'true');
+        fn().catch(function () {
+          [inBtn, upBtn].forEach(function (b) { if (b) b.disabled = false; });
+          btn.textContent = old; btn.removeAttribute('aria-busy');
+          showError();
+        });
+      });
+    }
+    busy(inBtn, 'লগইন খুলছে…', function () { return IlmAuth.signIn(); });
+    busy(upBtn, 'অ্যাকাউন্ট ফর্ম খুলছে…', function () { return IlmAuth.signUp(); });
   }
 
   function showError() {
     var note = document.getElementById('setupNote');
     if (note) {
       note.style.display = 'block';
-      note.innerHTML = '⚠️ লগইন সিস্টেমে এখন সমস্যা হচ্ছে — একটু পরে আবার চেষ্টা করো। ততদিন কোর্স, প্র্যাকটিস ও রুটিন ফ্রিতে চলবে।';
+      note.innerHTML = '⚠️ লগইন সিস্টেমে এখন সমস্যা হচ্ছে — একটু পরে আবার চেষ্টা করো। ততদিন কোর্স, প্র্যাকটিস ও রুটিন ফ্রিতে চলবে।<br><button class="btn ghost" type="button" style="margin-top:10px" onclick="location.reload()">পেজ রিলোড করে আবার চেষ্টা করো</button>';
     }
   }
 
   function renderSignedOut(configured) {
     stateBox.innerHTML =
       '<div class="authbtns">' +
-      '<button class="btn" id="btnSignIn">লগইন করো</button>' +
-      '<button class="btn ghost" id="btnSignUp">নতুন অ্যাকাউন্ট খোলো</button></div>' +
+      '<button class="btn" type="button" id="btnSignIn">লগইন করো</button>' +
+      '<button class="btn ghost" type="button" id="btnSignUp">নতুন অ্যাকাউন্ট খোলো</button></div>' +
       (configured ? '' :
-        '<div class="setupnote">⚠️ লগইন এই মুহূর্তে পাওয়া যাচ্ছে না — একটু পরে আবার চেষ্টা করো। ততদিন কোর্স, প্র্যাকটিস ও রুটিন ফ্রিতে চলবে।</div>');
+        '<div class="setupnote" role="alert">⚠️ লগইন এই মুহূর্তে পাওয়া যাচ্ছে না — একটু পরে আবার চেষ্টা করো। ততদিন কোর্স, প্র্যাকটিস ও রুটিন ফ্রিতে চলবে।<br><button class="btn ghost" type="button" style="margin-top:10px" onclick="location.reload()">পেজ রিলোড করে আবার চেষ্টা করো</button></div>');
     bindButtons();
   }
 
@@ -99,7 +108,7 @@
       (email ? '<br>' + esc(email) : '') + '</div>' +
       '<div class="authbtns">' +
       '<a class="btn" href="dashboard.html">ড্যাশবোর্ডে যাও →</a>' +
-      '<button class="btn ghost" id="btnSignOut">লগআউট করো</button></div>';
+      '<button class="btn ghost" type="button" id="btnSignOut">লগআউট করো</button></div>';
     document.getElementById('btnSignOut').addEventListener('click', function () {
       IlmAuth.signOut().then(function () { renderSignedOut(true); });
     });

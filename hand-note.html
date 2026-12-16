@@ -7,7 +7,7 @@
 .note li{margin:8px 0}.note h3{margin:18px 0 6px}
 .note textarea{width:100%;min-height:110px;border:1.5px solid var(--line);border-radius:12px;padding:12px;font-family:inherit;font-size:15px;line-height:1.8;resize:vertical}
 .ruled{height:238px;background:repeating-linear-gradient(#fff,#fff 33px,#c9d9f5 34px);border:1.5px solid var(--line);border-radius:12px;margin-top:8px}
-@media print{header,footer,.bottomnav,.noprint{display:none!important}body{background:#fff;padding:0}.note{box-shadow:none}.note textarea{border:0}}
+@media print{header,footer,.bottomnav,.noprint{display:none!important}body{background:#fff;padding:0}.note{box-shadow:none;padding:0}.note textarea{border:0;min-height:0}.note h3{page-break-after:avoid}.ruled{-webkit-print-color-adjust:exact;print-color-adjust:exact;page-break-inside:avoid}@page{margin:14mm}}
 </style></head><body>
 <header><a class="logo" href="index.html">IlmPath <small>ইলমপাথ</small></a><nav class="top"><a href="courses.html">কোর্স</a><a href="practice.html">প্র্যাকটিস</a><a href="exam.html">পরীক্ষা</a><a href="resources.html">রিসোর্স</a><a href="dashboard.html">ড্যাশবোর্ড</a><a class="keep btn" href="login.html">লগইন</a></nav></header>
 <main class="wrap" id="app"><p>লোড হচ্ছে…</p></main>
@@ -37,9 +37,9 @@
  app.innerHTML='<p class="noprint"><a href="course-player.html?course='+Ilm.esc(course.slug)+'">← কোর্সে ফিরে যাও</a></p>'
  +'<div class="note"><p style="color:var(--mut);font-size:13px">IlmPath হ্যান্ড-নোট · AI-সহায়তায় তৈরি খসড়া, যাচাই সাপেক্ষে</p>'
  +'<h2 style="line-height:1.6">✍️ '+Ilm.esc(subj.icon)+' ক্লাস '+Ilm.bn(idx+1)+': '+Ilm.esc(l.title)+'</h2>'
- +'<p style="color:var(--mut)">বিষয়: '+Ilm.esc(subj.name)+' · কোর্স: '+Ilm.esc(course.title)+'<br>শিক্ষক/চ্যানেল: '+Ilm.esc(course.teacher)+' ('+Ilm.esc(course.channel)+') · <a href="'+Ilm.esc(course.source)+'" target="_blank" rel="noopener" style="color:var(--blue)">মূল উৎস</a></p>'
+ +'<p style="color:var(--mut)">ক্লাস '+Ilm.bn(idx+1)+' / মোট '+Ilm.bn(course.lessons.length)+'টি'+(idx<course.lessons.length-1?' · এরপর আর '+Ilm.bn(course.lessons.length-idx-1)+'টি ক্লাস বাকি':' · এটাই শেষ ক্লাস 🎉')+'<br>বিষয়: '+Ilm.esc(subj.name)+' · কোর্স: '+Ilm.esc(course.title)+'<br>শিক্ষক/চ্যানেল: '+Ilm.esc(course.teacher)+' ('+Ilm.esc(course.channel)+') · <a href="'+Ilm.esc(course.source)+'" target="_blank" rel="noopener" style="color:var(--blue)">মূল উৎস</a></p>'
  +'<h3>📌 মূল পয়েন্ট (মৌলিক সারাংশ কাঠামো)</h3><ul>'+pts.map(function(x){return '<li>'+Ilm.esc(x)+'</li>'}).join('')+'</ul>'
- +'<h3>✏️ আমার মূল পয়েন্ট (এখানে লেখো, এই ডিভাইসে সেভ থাকবে)</h3><textarea id="myNote" placeholder="ভিডিও দেখে মূল পয়েন্টগুলো নিজের ভাষায় লেখো…"></textarea>'
+ +'<h3><label for="myNote">✏️ আমার মূল পয়েন্ট (এখানে লেখো, এই ডিভাইসে সেভ থাকবে)</label></h3><textarea id="myNote" placeholder="ভিডিও দেখে মূল পয়েন্টগুলো নিজের ভাষায় লেখো…"></textarea><p id="noteStatus" class="noprint" role="status" aria-live="polite" style="color:var(--mut);font-size:13px;margin:6px 0 0"></p>'
  +'<h3>📝 অনুশীলনী প্রশ্ন</h3><ol><li>"'+Ilm.esc(l.title)+'" — এই ক্লাসের মূল ধারণা নিজের ভাষায় ৩–৫ লাইনে লেখো।</li><li>উপরের প্রতিটি পয়েন্টের একটি করে উদাহরণ দাও।</li><li>এই ক্লাস থেকে আসতে পারে এমন ২টি প্রশ্ন নিজে বানিয়ে উত্তর লেখো।</li><li>কঠিন শব্দ/সূত্র/নিয়মগুলো আলাদা তালিকায় লিখে মুখস্থ করো।</li></ol>'
  +'<h3>🖊️ হাতে লেখার জায়গা (প্রিন্ট করে লেখো)</h3><div class="ruled" aria-hidden="true"></div>'
  +'<p style="color:var(--mut);font-size:13px;margin-top:14px">এই নোট ভিডিওর transcript নয় — ক্লাসের শিরোনাম ও বিষয় অনুযায়ী মৌলিক সারাংশ কাঠামো ও অনুশীলনী। ভিডিও সংশ্লিষ্ট শিক্ষক/চ্যানেলের নিজস্ব কনটেন্ট; IlmPath-এ শুধু embed করা হয়েছে।</p></div>'
@@ -47,12 +47,13 @@
  +(course.notePdf?'<a class="btn ghost" href="'+Ilm.esc(course.notePdf)+'" download>📄 পুরো কোর্সের নোট PDF</a>':'')
  +(['quran','hadith','arabic1','arabic2','fiqh','english','bangla','ict'].indexOf(course.subject)>-1?'<a class="btn ghost" href="notes/'+Ilm.esc(course.subject)+'.pdf" download>📄 '+Ilm.esc(subj.name)+' বিষয় নোট PDF</a>':'')
  +(drive?'<a class="btn ghost" href="'+Ilm.esc(drive)+'" target="_blank" rel="noopener">☁️ Drive-এ দেখো</a>':'')
- +(idx>0?'<a class="btn ghost" href="hand-note.html?course='+Ilm.esc(course.slug)+'&lesson='+(idx-1)+'">← আগের ক্লাসের নোট</a>':'')
- +(idx<course.lessons.length-1?'<a class="btn ghost" href="hand-note.html?course='+Ilm.esc(course.slug)+'&lesson='+(idx+1)+'">পরের ক্লাসের নোট →</a>':'')
+ +(idx>0?'<a class="btn ghost" aria-label="আগের ক্লাসের নোট: '+Ilm.esc(course.lessons[idx-1].title)+'" href="hand-note.html?course='+Ilm.esc(course.slug)+'&lesson='+(idx-1)+'">← আগের নোট: ক্লাস '+Ilm.bn(idx)+'</a>':'')
+ +(idx<course.lessons.length-1?'<a class="btn ghost" aria-label="পরের ক্লাসের নোট: '+Ilm.esc(course.lessons[idx+1].title)+'" href="hand-note.html?course='+Ilm.esc(course.slug)+'&lesson='+(idx+1)+'">পরের নোট: ক্লাস '+Ilm.bn(idx+2)+' →</a>':'')
  +'</p>';
- var ta=document.getElementById('myNote');
- ta.value=Ilm.lsGet(noteKey,'');
- ta.addEventListener('input',function(){Ilm.lsSet(noteKey,ta.value)});
+ var ta=document.getElementById('myNote'),ns=document.getElementById('noteStatus');
+ function noteStat(saved){var w=ta.value.trim()?ta.value.trim().split(/\s+/).length:0;ns.textContent=(saved?'✅ সেভ হয়েছে · ':'')+'শব্দ: '+Ilm.bn(w)+'টি'+(w?'':' — এখনো কিছু লেখা হয়নি')}
+ ta.value=Ilm.lsGet(noteKey,'');noteStat(false);
+ ta.addEventListener('input',function(){Ilm.lsSet(noteKey,ta.value);noteStat(true)});
  document.getElementById('printBtn').addEventListener('click',function(){window.print()});
 })();
 </script><script src="app.js"></script><script src="owner-popup.js"></script>

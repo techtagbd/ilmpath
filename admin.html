@@ -38,14 +38,14 @@ form.adm input:focus,form.adm select:focus,form.adm textarea:focus{border-color:
 <a class="keep btn" href="login.html">লগইন</a></nav></header>
 <main class="wrap locked" id="adminMain">
 <h2 class="sec" style="margin-top:6px">🛠️ অ্যাডমিন প্যানেল</h2>
-<div class="notice" id="modeNotice">⏳ অবস্থা যাচাই করা হচ্ছে…</div>
+<div class="notice" id="modeNotice" role="status" aria-live="polite">⏳ অবস্থা যাচাই করা হচ্ছে…</div>
 <div id="gateActions">
 <a class="btn" href="login.html">🔐 লগইন করো</a>
 <button class="btn ghost" type="button" id="draftUnlockBtn">লোকাল ড্রাফট মোডে ঢোকো (শুধু এই ব্রাউজার — সার্ভারে সেভ হবে না)</button>
 </div>
 <noscript><div class="notice">⚠️ অ্যাডমিন প্যানেল ব্যবহার করতে JavaScript চালু করে <a href="login.html">লগইন</a> করো।</div></noscript>
 
-<div class="tabs" id="tabs">
+<div class="tabs" id="tabs" role="tablist" aria-label="অ্যাডমিন বিভাগ">
 <button class="chip on" data-panel="pDash">📊 ড্যাশবোর্ড</button>
 <button class="chip" data-panel="pCourses">🎓 কোর্স</button>
 <button class="chip" data-panel="pLessons">📚 অধ্যায় / লেসন</button>
@@ -473,10 +473,15 @@ async function init(){
 }
 
 /* ---------- tabs ---------- */
+document.querySelectorAll('.msg').forEach(function(m){m.setAttribute('aria-live','polite')});
 document.querySelectorAll('#tabs .chip').forEach(function(chip){
+  var pid=chip.getAttribute('data-panel'),panel=$(pid);
+  chip.setAttribute('role','tab');chip.id='tab-'+pid;chip.setAttribute('aria-controls',pid);
+  chip.setAttribute('aria-selected',chip.classList.contains('on')?'true':'false');
+  if(panel){panel.setAttribute('role','tabpanel');panel.setAttribute('aria-labelledby','tab-'+pid)}
   chip.addEventListener('click',function(){
-    document.querySelectorAll('#tabs .chip').forEach(function(c){c.classList.remove('on')});
-    chip.classList.add('on');
+    document.querySelectorAll('#tabs .chip').forEach(function(c){c.classList.remove('on');c.setAttribute('aria-selected','false')});
+    chip.classList.add('on');chip.setAttribute('aria-selected','true');
     document.querySelectorAll('.panel').forEach(function(p){p.classList.remove('on')});
     $(chip.getAttribute('data-panel')).classList.add('on');
   });

@@ -11,3 +11,17 @@ window.ILMPATH_DRIVE_NOTES = {
   bangla: "https://drive.google.com/file/d/1LlK_antrvUvFa72HFsb9p1zjdZdWdZnU/view?usp=drivesdk",
   ict: "https://drive.google.com/file/d/1QwDvkCjCgA0G1qfz6mn9k-ht0jcoaNHx/view?usp=drivesdk"
 };
+
+// Safe accessor for consumers: returns '' (hide the button) for a missing subject
+// or any value that is not an https Google Drive link, instead of linking junk.
+(function () {
+  function validDriveUrl(u) {
+    return (typeof u === 'string' && /^https:\/\/drive\.google\.com\//.test(u)) ? u : '';
+  }
+  window.IlmDriveNote = function (subject) {
+    var notes = window.ILMPATH_DRIVE_NOTES;
+    if (!subject || !notes || typeof notes !== 'object') return '';
+    return validDriveUrl(notes[String(subject)]);
+  };
+  window.IlmDriveFolder = function () { return validDriveUrl(window.ILMPATH_DRIVE_FOLDER); };
+})();

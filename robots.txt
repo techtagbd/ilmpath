@@ -2,5 +2,7 @@ User-agent: *
 Allow: /
 Disallow: /admin.html
 Disallow: /admin/
+Disallow: /dashboard.html
+Disallow: /results.html
 
 Sitemap: https://ilmpath.smdigital.dpdns.org/sitemap.xml

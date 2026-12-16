@@ -12,9 +12,7 @@
   <url><loc>https://ilmpath.smdigital.dpdns.org/hand-note.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://ilmpath.smdigital.dpdns.org/mahfil.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://ilmpath.smdigital.dpdns.org/routine.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://ilmpath.smdigital.dpdns.org/dashboard.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://ilmpath.smdigital.dpdns.org/results.html</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://ilmpath.smdigital.dpdns.org/login.html</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
   <url><loc>https://ilmpath.smdigital.dpdns.org/privacy.html</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
   <url><loc>https://ilmpath.smdigital.dpdns.org/terms.html</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://ilmpath.smdigital.dpdns.org/course.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
 </urlset>

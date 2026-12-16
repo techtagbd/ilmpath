@@ -141,8 +141,8 @@ function render(){
   if(!attempts.length){
     $('content').innerHTML='<div class="hero"><div style="font-size:40px">📝</div>'+
       '<h1 style="font-size:22px">এখনো কোনো পরীক্ষা দাওনি</h1>'+
-      '<p>প্রথম মডেল টেস্টটি দিয়ে ফেলো — ফলাফল, বিষয়ভিত্তিক পারফরম্যান্স আর দুর্বল টপিক এখানে জমা হবে।</p>'+
-      '<a class="btn" style="margin-top:14px" href="exam.html">▶️ পরীক্ষা দাও</a></div>';
+      '<p>প্রথম মডেল টেস্টটি দিয়ে ফেলো — ফলাফল, বিষয়ভিত্তিক পারফরম্যান্স আর দুর্বল টপিক এখানে জমা হবে। ফলাফল এই ডিভাইসের ব্রাউজারে সেভ থাকে; ব্রাউজারের ডেটা মুছলে ইতিহাসও মুছে যাবে।</p>'+
+      '<div style="margin-top:14px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><a class="btn" href="exam-center.html">▶️ Exam Center-এ পরীক্ষা দাও</a><a class="btn ghost" href="practice.html">✍️ আগে প্র্যাকটিস করো</a></div></div>';
     return;
   }
   var totalQ=0,totalC=0,best=0;

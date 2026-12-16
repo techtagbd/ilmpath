@@ -10,6 +10,7 @@
 .lessonrow{display:flex;gap:8px;align-items:stretch}.lessonrow .lesson{flex:1}.notebtn{display:flex;align-items:center;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:0 14px;margin:8px 0;font-weight:700;color:var(--blue);font-size:13px;white-space:nowrap}
 .bar{height:10px;background:#dbe7ff;border-radius:99px;overflow:hidden} .bar i{display:block;height:100%;background:var(--blue);width:0}
 .row{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0} .ccard{background:#fff;border-radius:16px;padding:18px 14px;box-shadow:0 4px 14px #1663ff14}
+.kbd{display:inline-block;border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:0 6px;font-size:12px;background:#fff}
 </style></head><body><header><a class="logo" href="index.html">IlmPath <small>ইলমপাথ</small></a><nav class="top"><a href="courses.html">কোর্স</a><a href="lessons.html">ভিডিও ক্লাস</a><a href="practice.html">প্র্যাকটিস</a><a href="exam.html">পরীক্ষা</a><a href="resources.html">রিসোর্স</a><a href="dashboard.html">ড্যাশবোর্ড</a><a class="keep btn" href="login.html">লগইন</a></nav></header><main class="wrap" id="app"><p>লোড হচ্ছে…</p></main>
 <script src="courses-data.js"></script><script src="features.js"></script><script src="drive-notes.js"></script>
 <script>
@@ -23,6 +24,8 @@ var cur=Math.max(0,Math.min(state.last||0,course.lessons.length-1)), yt=null;
 function save(){state.last=cur;try{localStorage.setItem(key,JSON.stringify(state))}catch(e){}}
 function doneCount(){return Object.keys(state.done).filter(function(k){return state.done[k]}).length}
 function pct(){return course.lessons.length?Math.round(doneCount()/course.lessons.length*100):0}
+function progLabel(){var r=course.lessons.length-doneCount();return '<b>প্রগ্রেস: '+Ilm.bn(pct())+'%</b> ('+Ilm.bn(doneCount())+'/'+Ilm.bn(course.lessons.length)+' সম্পন্ন'+(r>0?' · আর '+Ilm.bn(r)+'টি বাকি':' · 🎉 সব ক্লাস সম্পন্ন')+')'}
+function lessonLabel(i){return 'ক্লাস '+Ilm.bn(i+1)+': '+course.lessons[i].title+(isLocked(i)?' (Premium, লক করা)':state.done[i]?' (সম্পন্ন)':i===cur?' (এখন চলছে)':'')}
 function isLocked(i){return Ilm.isPaid(course)&&!Ilm.unlocked(course)&&i>=2}
 function render(){
  var l=course.lessons[cur],locked=isLocked(cur),paid=Ilm.isPaid(course);
@@ -31,7 +34,7 @@ function render(){
  '<p><a href="courses.html#'+Ilm.esc(course.subject)+'">← সব কোর্স</a></p>'+
  '<h2 class="sec">'+Ilm.esc(subj.icon+' '+course.title)+'</h2>'+
  '<p style="color:var(--mut);line-height:1.7">👨‍🏫 <b>'+Ilm.esc(course.teacher)+'</b> · '+Ilm.esc(course.channel)+' · '+Ilm.bn(course.lessons.length)+'টি ক্লাস · '+Ilm.esc(Ilm.categoryLabel(course))+' · '+(paid?'Premium '+Ilm.bn(course.price||0)+'৳ (প্রথম ২ ক্লাস ফ্রি preview'+(Ilm.unlocked(course)?', unlock করা আছে':'')+')':'ফ্রি কোর্স')+' · <a href="'+Ilm.esc(course.source)+'" target="_blank" rel="noopener" style="color:var(--blue)">মূল উৎস (YouTube)</a></p>'+
- '<div class="bar" style="margin:12px 0"><i style="width:'+pct()+'%"></i></div><p><b>প্রগ্রেস: '+Ilm.bn(pct())+'%</b> ('+Ilm.bn(doneCount())+'/'+Ilm.bn(course.lessons.length)+' সম্পন্ন)</p>'+
+ '<div class="bar" id="progBar" role="progressbar" aria-label="কোর্স প্রগ্রেস" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+pct()+'" style="margin:12px 0"><i id="progFill" style="width:'+pct()+'%"></i></div><p id="progText" aria-live="polite">'+progLabel()+'</p>'+
  '<h3 style="margin:16px 0 10px">▶️ ক্লাস '+Ilm.bn(cur+1)+': '+Ilm.esc(l.title)+'</h3>'+
  (locked?'<div class="ccard" style="text-align:center;padding:28px 16px"><h3>🔒 Premium ক্লাস</h3>'+
   '<p style="color:var(--mut);line-height:1.8">প্রথম ২টি ক্লাস ফ্রি preview। বাকি ক্লাসের সাজানো পথ, হ্যান্ড-নোট ও সার্টিফিকেট বান্ডল <b>'+Ilm.bn(course.price||0)+'৳</b>।<br>ম্যানুয়াল পেমেন্ট: বিকাশ <b>'+Ilm.PAY.bkash+'</b> / নগদ <b>'+Ilm.PAY.nagad+'</b> (Send Money, TrxIDসহ জানাও)। পিন/OTP কখনো দিও না।<br>পেমেন্ট মালিক যাচাই করলেই Telegram-এ unlock code দেওয়া হবে — স্ক্রিনশট দেখেই পেমেন্ট সফল ধরা হবে না।</p>'+
@@ -40,27 +43,38 @@ function render(){
   '<div style="display:flex;gap:8px;margin-top:6px"><input id="unlockCode" type="text" placeholder="unlock code বসাও" style="flex:1;padding:11px 14px;border:1.5px solid var(--line);border-radius:12px;font-family:inherit"><button class="btn" id="unlockBtn">Unlock</button></div>'+
   '<p id="unlockMsg" style="color:var(--mut);font-size:13px;line-height:1.7;margin-top:8px">Code এই ডিভাইসেই সেভ থাকবে। ভিডিও মূল শিক্ষক/চ্যানেলের কনটেন্ট; Premium মূল্য সাজানো পথ, নোট, সার্টিফিকেট ও সাপোর্ট বান্ডলের জন্য — আয়ের কোনো গ্যারান্টি নয়।</p></div></div>'
  :'<div id="ytwrap"><iframe class="player" id="ytframe" src="https://www.youtube-nocookie.com/embed/'+Ilm.esc(l.id)+'?rel=0&enablejsapi=1" title="'+Ilm.esc(l.title)+'" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>')+
- '<div class="row"><button class="btn ghost" id="prev"'+(cur===0?' disabled style="opacity:.45"':'')+'>← আগের ক্লাস</button>'+
- '<button class="btn" id="done"'+(locked?' disabled style="opacity:.45"':'')+'>'+(state.done[cur]?'✅ সম্পন্ন (আবার চাপলে বাতিল)':'✔️ এই ক্লাস সম্পন্ন')+'</button>'+
- '<button class="btn ghost" id="next"'+(cur>=course.lessons.length-1?' disabled style="opacity:.45"':'')+'>পরের ক্লাস →</button>'+
+ '<div class="row"><button class="btn ghost" id="prev" aria-label="'+(cur===0?'আগের ক্লাস নেই, তুমি প্রথম ক্লাসে আছো':'আগের ক্লাস: '+Ilm.esc(course.lessons[cur-1].title))+'"'+(cur===0?' disabled style="opacity:.45"':'')+'>'+(cur===0?'← আগের ক্লাস (প্রথম ক্লাস)':'← আগের: ক্লাস '+Ilm.bn(cur))+'</button>'+
+ '<button class="btn" id="done" aria-pressed="'+(!!state.done[cur])+'"'+(locked?' disabled style="opacity:.45"':'')+'>'+(state.done[cur]?'✅ সম্পন্ন (আবার চাপলে বাতিল)':'✔️ এই ক্লাস সম্পন্ন')+'</button>'+
+ '<button class="btn ghost" id="next" aria-label="'+(cur>=course.lessons.length-1?'পরের ক্লাস নেই, এটাই শেষ ক্লাস':'পরের ক্লাস: '+Ilm.esc(course.lessons[cur+1].title))+'"'+(cur>=course.lessons.length-1?' disabled style="opacity:.45"':'')+'>'+(cur>=course.lessons.length-1?'পরের ক্লাস (শেষ ক্লাস) →':'পরের: ক্লাস '+Ilm.bn(cur+2)+' →')+'</button>'+
  ((course.notePdf||['quran','hadith','arabic1','arabic2','fiqh','english','bangla','ict'].indexOf(course.subject)>-1)?'<a class="btn ghost" href="'+Ilm.esc(course.notePdf||('notes/'+course.subject+'.pdf'))+'" download>📄 কোর্স নোট PDF</a>':'')+
  (drive?'<a class="btn ghost" href="'+Ilm.esc(drive)+'" target="_blank" rel="noopener">☁️ Drive-এ নোট দেখো</a>':'')+
  '<a class="btn ghost" href="hand-note.html?course='+Ilm.esc(course.slug)+'&lesson='+cur+'">✍️ এই ক্লাসের হ্যান্ড-নোট PDF</a>'+
  (pct()===100?'<a class="btn" href="certificate.html?course='+Ilm.esc(course.slug)+'">🏅 সার্টিফিকেট নাও</a>'
-              :'<a class="btn ghost" href="certificate.html?course='+Ilm.esc(course.slug)+'">🏅 সার্টিফিকেট ('+Ilm.bn(pct())+'% হয়েছে)</a>')+'</div>'+
- '<h3 class="sec">📋 ক্লাস তালিকা</h3>'+course.lessons.map(function(x,i){
-   return '<div class="lessonrow"><button class="lesson'+(i===cur?' on':'')+(state.done[i]?' done':'')+'" data-i="'+i+'"><span>'+(isLocked(i)?'🔒':(state.done[i]?'✅':(i===cur?'▶️':'▫️')))+'</span><span><b>ক্লাস '+Ilm.bn(i+1)+'</b>'+(paid&&i<2&&!Ilm.unlocked(course)?' <span class="tag">ফ্রি preview</span>':'')+'<br>'+Ilm.esc(x.title)+'</span></button>'+
-   '<a class="notebtn" href="hand-note.html?course='+Ilm.esc(course.slug)+'&lesson='+i+'" aria-label="ক্লাস '+(i+1)+' হ্যান্ড-নোট">✍️ নোট</a></div>'}).join('')+
+              :'<a class="btn ghost" href="certificate.html?course='+Ilm.esc(course.slug)+'">🏅 সার্টিফিকেট ('+Ilm.bn(pct())+'% হয়েছে)</a>')+'<button class="btn ghost" id="shareBtn">🔗 কোর্সের লিংক শেয়ার/কপি</button><span id="shareMsg" role="status" aria-live="polite" style="align-self:center;font-size:13px;color:var(--mut)"></span></div>'+
+ '<p style="color:var(--mut);font-size:13px;margin:4px 0 0">⌨️ কীবোর্ড: <span class="kbd">←</span> আগের · <span class="kbd">→</span> পরের ক্লাস · <span class="kbd">D</span> সম্পন্ন/বাতিল (ভিডিওতে ক্লিক করা থাকলে আগে পেজের ফাঁকা জায়গায় ক্লিক করো)</p>'+'<h3 class="sec">📋 ক্লাস তালিকা</h3>'+course.lessons.map(function(x,i){
+   return '<div class="lessonrow"><button class="lesson'+(i===cur?' on':'')+(state.done[i]?' done':'')+'" data-i="'+i+'" aria-label="'+Ilm.esc(lessonLabel(i))+'"'+(i===cur?' aria-current="true"':'')+'><span>'+(isLocked(i)?'🔒':(state.done[i]?'✅':(i===cur?'▶️':'▫️')))+'</span><span><b>ক্লাস '+Ilm.bn(i+1)+'</b>'+(paid&&i<2&&!Ilm.unlocked(course)?' <span class="tag">ফ্রি preview</span>':'')+'<br>'+Ilm.esc(x.title)+'</span></button>'+
+   '<a class="notebtn" href="hand-note.html?course='+Ilm.esc(course.slug)+'&lesson='+i+'" aria-label="ক্লাস '+Ilm.bn(i+1)+' হ্যান্ড-নোট: '+Ilm.esc(x.title)+'">✍️ নোট</a></div>'}).join('')+
  '<p style="color:var(--mut);font-size:13px;line-height:1.7;margin-top:14px">ভিডিওগুলো সংশ্লিষ্ট শিক্ষক/চ্যানেলের নিজস্ব কনটেন্ট; IlmPath-এ শুধু embed করে দেখানো হচ্ছে, ডাউনলোড/পুনঃআপলোড করা হয়নি। ক্লাস শেষ হলে পরের ক্লাস নিজে থেকে আসবে। প্রগ্রেস এই ডিভাইসেই সেভ থাকে।</p>';
  document.querySelectorAll('.lesson').forEach(function(b){b.onclick=function(){cur=+b.dataset.i;save();render();window.scrollTo(0,0)}});
  document.getElementById('prev').onclick=function(){if(cur>0){cur--;save();render()}};
  document.getElementById('next').onclick=function(){next()};
+ document.getElementById('shareBtn').onclick=function(){
+   var url=location.origin+location.pathname+'?course='+encodeURIComponent(course.slug);
+   var msg=document.getElementById('shareMsg');
+   function copied(){msg.textContent='✅ লিংক কপি হয়েছে'}
+   if(navigator.share){navigator.share({title:course.title+' | IlmPath ইলমপাথ',url:url}).catch(function(){})}
+   else if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(copied,function(){msg.textContent=url})}
+   else msg.textContent=url;
+ };
  document.getElementById('done').onclick=function(){
    if(isLocked(cur))return;
    state.done[cur]=!state.done[cur];if(!state.done[cur])delete state.done[cur];save();Ilm.touchActivity();
-   var b=document.getElementById('done');b.textContent=state.done[cur]?'✅ সম্পন্ন (আবার চাপলে বাতিল)':'✔️ এই ক্লাস সম্পন্ন';
+   var b=document.getElementById('done');b.textContent=state.done[cur]?'✅ সম্পন্ন (আবার চাপলে বাতিল)':'✔️ এই ক্লাস সম্পন্ন';b.setAttribute('aria-pressed',!!state.done[cur]);
    document.querySelectorAll('.lesson')[cur].classList.toggle('done',!!state.done[cur]);
-   var bar=document.querySelector('.bar i');if(bar)bar.style.width=pct()+'%';
+   var fill=document.getElementById('progFill');if(fill)fill.style.width=pct()+'%';
+   var pb=document.getElementById('progBar');if(pb)pb.setAttribute('aria-valuenow',pct());
+   var pt=document.getElementById('progText');if(pt)pt.innerHTML=progLabel();
+   var lb=document.querySelectorAll('.lesson')[cur];if(lb)lb.setAttribute('aria-label',lessonLabel(cur));
  };
  var ub=document.getElementById('unlockBtn');
  if(ub)ub.onclick=function(){
@@ -83,6 +97,13 @@ function loadYT(){
  window.onYouTubeIframeAPIReady=makePlayer;
 }
 function makePlayer(){try{yt=new YT.Player('ytframe',{events:{onStateChange:function(e){if(e.data===YT.PlayerState.ENDED)next()}}})}catch(e){}}
+document.addEventListener('keydown',function(e){
+ if(e.ctrlKey||e.metaKey||e.altKey)return;
+ var t=e.target;if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.tagName==='SELECT'||t.isContentEditable))return;
+ if(e.key==='ArrowLeft'&&cur>0){e.preventDefault();cur--;save();render()}
+ else if(e.key==='ArrowRight'&&cur<course.lessons.length-1){e.preventDefault();next()}
+ else if((e.key==='d'||e.key==='D')&&!isLocked(cur)){var b=document.getElementById('done');if(b)b.click()}
+});
 render();
 </script><footer><b style="color:var(--blue)">IlmPath ইলমপাথ</b> — জ্ঞানের পথে, সাফল্যের সাথে।<br><a href="courses.html">কোর্স</a> · <a href="practice.html">প্র্যাকটিস</a> · <a href="privacy.html">গোপনীয়তা নীতি</a> · <a href="terms.html">শর্তাবলি</a><br>© ২০২৬ IlmPath<br>স্বত্বাধিকারী ও প্রতিষ্ঠাতা: <b>সাইদী আহমেদ</b></footer><nav class="bottomnav"><a href="index.html"><b>🏠</b>হোম</a><a href="courses.html" class="active"><b>🎓</b>কোর্স</a><a href="practice.html"><b>✍️</b>প্র্যাকটিস</a><a href="dashboard.html"><b>📊</b>ড্যাশবোর্ড</a><a href="login.html"><b>👤</b>প্রোফাইল</a></nav><script src="app.js"></script><script src="owner-popup.js"></script>
 </body></html>

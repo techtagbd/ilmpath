@@ -13,9 +13,9 @@
 <main class="wrap">
 <h2 class="sec" style="margin-top:6px">📊 আমার ড্যাশবোর্ড</h2>
 <p style="color:var(--mut);margin-bottom:16px;line-height:1.7">এই ব্রাউজারে করা কোর্সের আসল প্রগ্রেস এখানে দেখাবে। লগইন করলে পরীক্ষার রেজাল্ট অ্যাকাউন্টে সেভ হবে; কোর্স প্রগ্রেস এখন এই ডিভাইসেই থাকে।</p>
-<div class="bar" id="continueCard"><b>▶️ যেখানে ছেড়েছিলে</b><br><span style="color:var(--mut);font-size:14px">লোড হচ্ছে…</span></div>
-<div class="bar" id="myStats"><b>⭐ আমার হিসাব</b><br><span style="color:var(--mut);font-size:14px">লোড হচ্ছে…</span></div>
-<h2 class="sec">বিষয়ভিত্তিক প্রগ্রেস (এই ব্রাউজার)</h2><div id="subjProg"><p style="color:var(--mut)">লোড হচ্ছে…</p></div>
+<div class="bar" id="continueCard" aria-live="polite"><b>▶️ যেখানে ছেড়েছিলে</b><br><span style="color:var(--mut);font-size:14px">লোড হচ্ছে…</span></div>
+<div class="bar" id="myStats" aria-live="polite"><b>⭐ আমার হিসাব</b><br><span style="color:var(--mut);font-size:14px">লোড হচ্ছে…</span></div>
+<h2 class="sec">বিষয়ভিত্তিক প্রগ্রেস (এই ব্রাউজার)</h2><div id="subjProg" aria-live="polite"><p style="color:var(--mut)">লোড হচ্ছে…</p></div>
 <h2 class="sec">📝 এখনই পরীক্ষা দাও</h2>
 <div class="item">🏫 Exam Center — Daily Quiz, মডেল টেস্ট, ১০০ নম্বর<a class="btn" style="margin-left:auto" href="exam-center.html">শুরু করো</a></div>
 <div class="item">📝 সার্ভার পরীক্ষা (শিক্ষক-প্রকাশিত)<a class="btn ghost" style="margin-left:auto" href="exam.html">দেখো</a></div>
@@ -34,16 +34,16 @@
 <nav class="bottomnav"><a href="index.html"><b>🏠</b>হোম</a><a href="courses.html"><b>🎓</b>কোর্স</a><a href="practice.html"><b>✍️</b>প্র্যাকটিস</a><a href="dashboard.html" class="active"><b>📊</b>ড্যাশবোর্ড</a><a href="login.html"><b>👤</b>প্রোফাইল</a></nav>
 
 <script src="courses-data.js"></script><script src="features.js"></script><script>
-(function(){var el=document.getElementById('subjProg');if(!el||!window.ILMPATH_COURSES)return;
+(function(){var el=document.getElementById('subjProg');if(!el||!window.ILMPATH_COURSES||!window.ILMPATH_SUBJECTS||!window.Ilm){var fail='<b>⚠️ প্রগ্রেস লোড হয়নি</b><br><span style="color:var(--mut);font-size:14px">ইন্টারনেট বা পেজের ফাইল লোডে সমস্যা হতে পারে — তোমার সেভ করা প্রগ্রেস মুছে যায়নি।</span><br><button class="btn" style="margin-top:12px" type="button" onclick="location.reload()">আবার চেষ্টা করো</button>';var cc0=document.getElementById('continueCard');if(cc0)cc0.innerHTML=fail;var ms0=document.getElementById('myStats');if(ms0)ms0.innerHTML='<b>⭐ আমার হিসাব</b><br><span style="color:var(--mut);font-size:14px">এখন লোড করা যায়নি — উপরে আবার চেষ্টা করো।</span>';if(el)el.innerHTML='<p class="empty">বিষয়ভিত্তিক প্রগ্রেস এখন দেখানো যাচ্ছে না।</p>';return}
 var html=window.ILMPATH_SUBJECTS.map(function(s){var tot=0,done=0;
 window.ILMPATH_COURSES.filter(function(c){return c.subject===s.slug}).forEach(function(c){tot+=c.lessons.length;
 try{var st=JSON.parse(localStorage.getItem('ilmpath-progress-'+c.slug)||'{}');done+=Object.keys(st.done||{}).filter(function(k){return st.done[k]}).length}catch(e){}});
 var pct=tot?Math.round(done/tot*100):0;
-return '<div class="bar">'+Ilm.esc(s.icon+' '+s.name)+' · '+Ilm.bn(pct)+'% ('+Ilm.bn(done)+'/'+Ilm.bn(tot)+' ক্লাস)<div class="prog"><i style="width:'+pct+'%"></i></div></div>'}).join('');
+return '<div class="bar">'+Ilm.esc(s.icon+' '+s.name)+' · '+Ilm.bn(pct)+'% ('+Ilm.bn(done)+'/'+Ilm.bn(tot)+' ক্লাস)<div class="prog" role="progressbar" aria-label="'+Ilm.esc(s.name)+' প্রগ্রেস" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+pct+'"><i style="width:'+pct+'%"></i></div></div>'}).join('');
 el.innerHTML=html;
 var best=null;window.ILMPATH_COURSES.forEach(function(c){try{var st=JSON.parse(localStorage.getItem('ilmpath-progress-'+c.slug)||'{}');var d=Object.keys(st.done||{}).filter(function(k){return st.done[k]}).length;if((d||st.last)&&(!best||d>best.d))best={c:c,d:d,last:st.last||0}}catch(e){}});
 var cc=document.getElementById('continueCard');
-if(best){var pc=Math.round(best.d/best.c.lessons.length*100);cc.innerHTML='<b>▶️ যেখানে ছেড়েছিলে</b><br><span style="color:var(--mut);font-size:14px">'+Ilm.esc(best.c.title)+' · ক্লাস '+Ilm.bn(best.last+1)+' · '+Ilm.bn(pc)+'% সম্পন্ন</span><div class="prog"><i style="width:'+pc+'%"></i></div><a class="btn" style="margin-top:12px" href="course-player.html?course='+Ilm.esc(best.c.slug)+'">চালিয়ে যাও</a>';}
+if(best){var pc=Math.round(best.d/best.c.lessons.length*100);cc.innerHTML='<b>▶️ যেখানে ছেড়েছিলে</b><br><span style="color:var(--mut);font-size:14px">'+Ilm.esc(best.c.title)+' · ক্লাস '+Ilm.bn(best.last+1)+' · '+Ilm.bn(pc)+'% সম্পন্ন</span><div class="prog" role="progressbar" aria-label="কোর্স প্রগ্রেস" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+pc+'"><i style="width:'+pc+'%"></i></div><a class="btn" style="margin-top:12px" href="course-player.html?course='+Ilm.esc(best.c.slug)+'">চালিয়ে যাও</a>';}
 else{cc.innerHTML='<b>▶️ এখনো কোনো কোর্স শুরু করোনি</b><br><span style="color:var(--mut);font-size:14px">প্রথম কোর্স শুরু করলেই এখানে চালিয়ে যাওয়ার লিংক আসবে।</span><br><a class="btn" style="margin-top:12px" href="courses.html">কোর্স বেছে নাও</a>';}
 var ms=document.getElementById('myStats');
 if(ms&&window.Ilm){var tt=Ilm.totals();ms.innerHTML='<b>⭐ আমার হিসাব:</b> '+Ilm.bn(tt.points)+' পয়েন্ট · 🎬 '+Ilm.bn(tt.done)+' ক্লাস সম্পন্ন · 🏅 '+Ilm.bn(tt.coursesDone)+' কোর্স সম্পন্ন · ✍️ MCQ '+Ilm.bn(tt.correct)+'/'+Ilm.bn(tt.answered)+' সঠিক · 🔥 '+Ilm.bn(tt.streak)+' দিনের ধারা';}

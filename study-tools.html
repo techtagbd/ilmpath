@@ -58,10 +58,10 @@
  document.getElementById('weakBox').innerHTML=
   (anyPractice?'':'<p style="color:var(--mut)">এখনো MCQ প্র্যাকটিসের ফলাফল সেভ হয়নি — <a href="practice.html" style="color:var(--blue);font-weight:700">প্র্যাকটিস শুরু করো</a>, তাহলে কোন বিষয়ে ভুল বেশি তা এখানে দেখাবে। ততক্ষণ কোর্স প্রগ্রেস অনুযায়ী সাজানো হলো।</p>')+
   weak.map(function(r,i){
-   var note=r.acc===null?'প্র্যাকটিস এখনো হয়নি':('MCQ নির্ভুলতা '+Ilm.bn(r.acc)+'% ('+Ilm.bn(r.correct)+'/'+Ilm.bn(r.answered)+')');
+   var note=r.acc===null?'প্র্যাকটিস এখনো হয়নি — তাই দুর্বল বলা যাচ্ছে না':('MCQ নির্ভুলতা '+Ilm.bn(r.acc)+'% ('+Ilm.bn(r.correct)+'/'+Ilm.bn(r.answered)+')'+(r.answered<5?' · মাত্র '+Ilm.bn(r.answered)+'টি উত্তরের হিসাব, আরো প্র্যাকটিস করলে ছবিটা পরিষ্কার হবে':''));
    return '<div class="item"><span>'+(i===0?'🎯':'▫️')+'</span><span><b>'+Ilm.esc(r.s.icon+' '+r.s.name)+'</b><br><small style="color:var(--mut)">'+note+' · কোর্স প্রগ্রেস '+Ilm.bn(r.pct)+'% ('+Ilm.bn(r.done)+'/'+Ilm.bn(r.tot)+' ক্লাস)</small></span><a class="btn ghost" style="margin-left:auto" href="courses.html#'+Ilm.esc(r.s.slug)+'">পড়ো</a></div>';
   }).join('')+
-  '<p style="color:var(--mut);font-size:13px">পরামর্শ: সবচেয়ে উপরের বিষয়টা দিয়ে আজ শুরু করো — প্রথমে ১টি ভিডিও ক্লাস, তারপর ওই বিষয়ের MCQ প্র্যাকটিস।</p>';
+  '<p style="color:var(--mut);font-size:13px">কীভাবে সাজানো: MCQ নির্ভুলতা সবচেয়ে কম যার, সে আগে; প্র্যাকটিস না-করা বিষয় সবার শেষে (তথ্য নেই বলে)। পরামর্শ: সবচেয়ে উপরের বিষয়টা দিয়ে আজ শুরু করো — প্রথমে ১টি ভিডিও ক্লাস, তারপর ওই বিষয়ের MCQ প্র্যাকটিস।</p>';
  // লিডারবোর্ড (নিজের)
  var t=Ilm.totals();
  var level=t.points>=1000?'🏆 মাস্টার':t.points>=500?'🥇 অগ্রগামী':t.points>=200?'🥈 নিয়মিত শিক্ষার্থী':t.points>=50?'🥉 শুরু হয়েছে':'🌱 নতুন শুরু';

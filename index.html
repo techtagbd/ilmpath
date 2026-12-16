@@ -7,28 +7,31 @@
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="IlmPath ইলমপাথ — আলিম ২০২৭ প্রস্তুতি | জ্ঞানের পথে, সাফল্যের সাথে"><meta name="twitter:description" content="বাংলাদেশি শিক্ষার্থীদের বাংলা-প্রধান EdTech প্ল্যাটফর্ম। আলিম ২০২৭: কোর্স, MCQ প্র্যাকটিস, মডেল টেস্ট, রুটিন।"><meta name="twitter:image" content="https://ilmpath.smdigital.dpdns.org/og.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 
-<link rel="stylesheet" href="style.css"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><meta name="theme-color" content="#1663ff"></head><body>
+<link rel="stylesheet" href="style.css"><style>.skip-link{position:absolute;left:-9999px;top:8px;background:var(--blue);color:#fff;padding:10px 16px;border-radius:999px;font-weight:700;z-index:60}.skip-link:focus{left:8px}.search-count{color:var(--mut);font-size:13px;margin-top:10px}.subj-count{color:var(--blue);font-weight:700;font-size:13px;margin-top:6px}</style><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><meta name="theme-color" content="#1663ff"></head><body>
+<a class="skip-link" href="#main">মূল অংশে যাও</a>
 <header><a class="logo" href="index.html">IlmPath <small>ইলমপাথ</small></a>
 <nav class="top"><a href="courses.html">কোর্স</a><a href="lessons.html">ভিডিও ক্লাস</a><a href="practice.html">প্র্যাকটিস</a><a href="exam.html">পরীক্ষা</a><a href="resources.html">রিসোর্স</a><a href="routine.html">রুটিন</a><a href="dashboard.html">ড্যাশবোর্ড</a>
 <a class="keep btn" href="login.html">লগইন</a></nav></header>
-<main class="wrap">
+<main class="wrap" id="main" tabindex="-1">
 <section class="hero"><div class="motto">জ্ঞানের পথে, সাফল্যের সাথে।</div>
 <h1>সহজে শেখো,<br><span>আত্মবিশ্বাসে পরীক্ষা দাও</span></h1>
 <p>আলিম ২০২৭ শিক্ষার্থীদের জন্য অধ্যায়ভিত্তিক কোর্স, MCQ প্র্যাকটিস, মডেল টেস্ট আর স্টাডি রুটিন — সব বাংলায়, মোবাইলেই।</p>
-<input class="search" id="siteSearch" type="search" aria-label="বিষয় খুঁজো" placeholder="🔍 বিষয় খুঁজো… যেমন: হাদিস, ICT, আরবি">
+<input class="search" id="siteSearch" type="search" aria-label="বিষয় খুঁজো" placeholder="🔍 বিষয় খুঁজো… যেমন: হাদিস, ICT, আরবি" autocomplete="off" enterkeyhint="search">
+<button class="chip" id="clearSiteSearch" type="button" hidden style="margin-top:10px">✕ খোঁজ মুছে ফেলো</button>
+<p class="search-count" id="subjectCount" aria-live="polite"></p>
 <div style="margin-top:18px"><a class="btn" href="courses.html">কোর্স দেখো →</a> <a class="btn ghost" href="practice.html">MCQ প্র্যাকটিস</a></div>
 </section>
 
 <h2 class="sec">📚 বিষয়সমূহ — আলিম ২০২৭</h2>
 <div class="grid" id="subjects">
-<div class="card" data-search="কুরআন quran তাফসির"><div class="ic">📖</div><h3>আল-কুরআন</h3><p>তাফসির, শানে নুযূল ও তাহকীক প্র্যাকটিস।</p><a class="more" href="courses.html#quran">কোর্সের অধ্যায় দেখো →</a></div>
-<div class="card" data-search="হাদিস hadith"><div class="ic">🕌</div><h3>আল-হাদিস</h3><p>নির্বাচিত হাদিস, ব্যাখ্যা ও শিক্ষা।</p><a class="more" href="courses.html#hadith">কোর্সের অধ্যায় দেখো →</a></div>
-<div class="card" data-search="আরবি arabic ১ম প্রথম"><div class="ic">🔤</div><h3>আরবি ১ম পত্র</h3><p>গদ্য, পদ্য ও অনুবাদ অনুশীলন।</p><a class="more" href="courses.html#arabic1">কোর্সের অধ্যায় দেখো →</a></div>
-<div class="card" data-search="আরবি arabic ২য় দ্বিতীয় ব্যাকরণ সরফ নাহু"><div class="ic">✒️</div><h3>আরবি ২য় পত্র</h3><p>সরফ, নাহু ও আরবি ব্যাকরণ।</p><a class="more" href="courses.html#arabic2">কোর্সের অধ্যায় দেখো →</a></div>
-<div class="card" data-search="ফিকহ fiqh"><div class="ic">⚖️</div><h3>ফিকহ</h3><p>ইবাদত ও মুআমালাতের মাসআলা।</p><a class="more" href="courses.html#fiqh">কোর্সের অধ্যায় দেখো →</a></div>
-<div class="card" data-search="ইংরেজি english grammar"><div class="ic">🇬🇧</div><h3>ইংরেজি</h3><p>Grammar, writing ও board প্রশ্নের কৌশল।</p><a class="more" href="courses.html#english">কোর্সের অধ্যায় দেখো →</a></div>
-<div class="card" data-search="বাংলা bangla সাহিত্য"><div class="ic">🇧🇩</div><h3>বাংলা</h3><p>সাহিত্য, ব্যাকরণ ও নির্মিতি।</p><a class="more" href="courses.html#bangla">কোর্সের অধ্যায় দেখো →</a></div>
-<div class="card" data-search="ict তথ্য যোগাযোগ প্রযুক্তি কম্পিউটার"><div class="ic">💻</div><h3>ICT</h3><p>তথ্য ও যোগাযোগ প্রযুক্তি, অধ্যায়ভিত্তিক।</p><a class="more" href="courses.html#ict">কোর্সের অধ্যায় দেখো →</a></div>
+<div class="card" data-search="কুরআন quran তাফসির"><div class="ic" aria-hidden="true">📖</div><h3>আল-কুরআন</h3><p>তাফসির, শানে নুযূল ও তাহকীক প্র্যাকটিস।</p><p class="subj-count" data-count-for="quran">কোর্সের হিসাব লোড হচ্ছে…</p><a class="more" href="courses.html#quran" aria-label="আল-কুরআন কোর্সের অধ্যায় দেখো">কোর্সের অধ্যায় দেখো →</a></div>
+<div class="card" data-search="হাদিস hadith"><div class="ic" aria-hidden="true">🕌</div><h3>আল-হাদিস</h3><p>নির্বাচিত হাদিস, ব্যাখ্যা ও শিক্ষা।</p><p class="subj-count" data-count-for="hadith">কোর্সের হিসাব লোড হচ্ছে…</p><a class="more" href="courses.html#hadith" aria-label="আল-হাদিস কোর্সের অধ্যায় দেখো">কোর্সের অধ্যায় দেখো →</a></div>
+<div class="card" data-search="আরবি arabic ১ম প্রথম"><div class="ic" aria-hidden="true">🔤</div><h3>আরবি ১ম পত্র</h3><p>গদ্য, পদ্য ও অনুবাদ অনুশীলন।</p><p class="subj-count" data-count-for="arabic1">কোর্সের হিসাব লোড হচ্ছে…</p><a class="more" href="courses.html#arabic1" aria-label="আরবি ১ম পত্র কোর্সের অধ্যায় দেখো">কোর্সের অধ্যায় দেখো →</a></div>
+<div class="card" data-search="আরবি arabic ২য় দ্বিতীয় ব্যাকরণ সরফ নাহু"><div class="ic" aria-hidden="true">✒️</div><h3>আরবি ২য় পত্র</h3><p>সরফ, নাহু ও আরবি ব্যাকরণ।</p><p class="subj-count" data-count-for="arabic2">কোর্সের হিসাব লোড হচ্ছে…</p><a class="more" href="courses.html#arabic2" aria-label="আরবি ২য় পত্র কোর্সের অধ্যায় দেখো">কোর্সের অধ্যায় দেখো →</a></div>
+<div class="card" data-search="ফিকহ fiqh"><div class="ic" aria-hidden="true">⚖️</div><h3>ফিকহ</h3><p>ইবাদত ও মুআমালাতের মাসআলা।</p><p class="subj-count" data-count-for="fiqh">কোর্সের হিসাব লোড হচ্ছে…</p><a class="more" href="courses.html#fiqh" aria-label="ফিকহ কোর্সের অধ্যায় দেখো">কোর্সের অধ্যায় দেখো →</a></div>
+<div class="card" data-search="ইংরেজি english grammar"><div class="ic" aria-hidden="true">🇬🇧</div><h3>ইংরেজি</h3><p>Grammar, writing ও board প্রশ্নের কৌশল।</p><p class="subj-count" data-count-for="english">কোর্সের হিসাব লোড হচ্ছে…</p><a class="more" href="courses.html#english" aria-label="ইংরেজি কোর্সের অধ্যায় দেখো">কোর্সের অধ্যায় দেখো →</a></div>
+<div class="card" data-search="বাংলা bangla সাহিত্য"><div class="ic" aria-hidden="true">🇧🇩</div><h3>বাংলা</h3><p>সাহিত্য, ব্যাকরণ ও নির্মিতি।</p><p class="subj-count" data-count-for="bangla">কোর্সের হিসাব লোড হচ্ছে…</p><a class="more" href="courses.html#bangla" aria-label="বাংলা কোর্সের অধ্যায় দেখো">কোর্সের অধ্যায় দেখো →</a></div>
+<div class="card" data-search="ict তথ্য যোগাযোগ প্রযুক্তি কম্পিউটার"><div class="ic" aria-hidden="true">💻</div><h3>ICT</h3><p>তথ্য ও যোগাযোগ প্রযুক্তি, অধ্যায়ভিত্তিক।</p><p class="subj-count" data-count-for="ict">কোর্সের হিসাব লোড হচ্ছে…</p><a class="more" href="courses.html#ict" aria-label="ICT কোর্সের অধ্যায় দেখো">কোর্সের অধ্যায় দেখো →</a></div>
 </div>
 <p class="empty" id="noResult" style="display:none">কোনো বিষয় মিললো না — অন্য নামে খুঁজে দেখো।</p>
 
@@ -68,7 +71,7 @@
 <footer><b style="color:var(--blue)">IlmPath ইলমপাথ</b> — জ্ঞানের পথে, সাফল্যের সাথে।<br>
 <a href="courses.html">কোর্স</a> · <a href="practice.html">প্র্যাকটিস</a> · <a href="routine.html">রুটিন</a> · <a href="privacy.html">গোপনীয়তা নীতি</a> · <a href="terms.html">শর্তাবলি</a><br>
 স্বত্বাধিকারী ও প্রতিষ্ঠাতা: <b>সাইদী আহমেদ</b><br>© ২০২৬ IlmPath</footer>
-<nav class="bottomnav"><a href="index.html" class="active"><b>🏠</b>হোম</a><a href="courses.html"><b>🎓</b>কোর্স</a><a href="practice.html"><b>✍️</b>প্র্যাকটিস</a><a href="dashboard.html"><b>📊</b>ড্যাশবোর্ড</a><a href="login.html"><b>👤</b>প্রোফাইল</a></nav>
+<nav class="bottomnav" aria-label="প্রধান নেভিগেশন"><a href="index.html" class="active" aria-current="page"><b>🏠</b>হোম</a><a href="courses.html"><b>🎓</b>কোর্স</a><a href="practice.html"><b>✍️</b>প্র্যাকটিস</a><a href="dashboard.html"><b>📊</b>ড্যাশবোর্ড</a><a href="login.html"><b>👤</b>প্রোফাইল</a></nav>
 
 <script src="courses-data.js"></script><script src="features.js"></script><script>
 (function(){var cs=window.ILMPATH_COURSES||[],ss=window.ILMPATH_SUBJECTS||[];
@@ -76,9 +79,20 @@ var lessons=cs.reduce(function(a,c){return a+c.lessons.length},0);
 var paid=cs.filter(function(c){return Ilm.isPaid(c)}).length;
 var el=document.getElementById('siteStats');
 if(el)el.textContent=Ilm.bn(ss.length)+' বিষয় · '+Ilm.bn(cs.length)+'টি কোর্স · '+Ilm.bn(lessons)+'টি ভিডিও ক্লাস · '+Ilm.bn(cs.length-paid)+'টি ফ্রি'+(paid?' · '+Ilm.bn(paid)+'টি Premium':'')+' · প্রতি ক্লাসে হ্যান্ড-নোট';
+document.querySelectorAll('[data-count-for]').forEach(function(el){var sc=cs.filter(function(c){return c.subject===el.getAttribute('data-count-for')});var sl=sc.reduce(function(a,c){return a+c.lessons.length},0);el.textContent=sc.length?Ilm.bn(sc.length)+'টি কোর্স · '+Ilm.bn(sl)+'টি ক্লাস':'এখনো কোর্স যোগ হয়নি';});
 var f=document.getElementById('faqNow');
 if(f)f.textContent=Ilm.bn(cs.length)+'টি ভিডিও কোর্স ('+Ilm.bn(lessons)+' ক্লাস, ওয়েবসাইটের ভিতরেই প্লেয়ার ও প্রগ্রেসসহ), প্রতি ক্লাসের হ্যান্ড-নোট, কোর্স সার্টিফিকেট, MCQ প্র্যাকটিস, মডেল টেস্ট, নোট PDF (ডাউনলোড ও Drive), দুর্বল টপিক বিশ্লেষণ, লিডারবোর্ড, স্টাডি সহায়ক ও রুটিন চলছে। প্রতি ঘণ্টায় নতুন কোর্স যোগ হচ্ছে।';
 })();
 </script><script src="app.js"></script>
+<script>
+(function(){var s=document.getElementById('siteSearch'),btn=document.getElementById('clearSiteSearch'),out=document.getElementById('subjectCount'),cards=document.querySelectorAll('#subjects .card');
+function bn(n){return String(n).replace(/\d/g,function(d){return '০১২৩৪৫৬৭৮৯'[d]})}
+function update(){var q=s.value.trim().toLowerCase(),n=0;cards.forEach(function(c){if(c.getAttribute('data-search').toLowerCase().indexOf(q)>-1)n++});
+btn.hidden=!s.value;out.textContent=q?bn(n)+'টি বিষয় মিলেছে (মোট '+bn(cards.length)+'টি)':'মোট '+bn(cards.length)+'টি বিষয় — নাম লিখে খুঁজতে পারো';}
+function clear(){s.value='';s.dispatchEvent(new Event('input',{bubbles:true}));update();s.focus()}
+s.addEventListener('input',update);
+s.addEventListener('keydown',function(e){if(e.key==='Escape'&&s.value)clear()});
+btn.addEventListener('click',clear);update();})();
+</script>
 <script src="owner-popup.js"></script>
 </body></html>

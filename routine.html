@@ -13,14 +13,16 @@
 <main class="wrap">
 <h2 class="sec" style="margin-top:6px">📅 স্টাডি রুটিন প্ল্যানার</h2>
 <p style="color:var(--mut);margin-bottom:16px;line-height:1.7">বিষয় ও সময় যোগ করো — রুটিন এই ডিভাইসেই সেভ থাকবে (localStorage)। অন্য ডিভাইসে এই রুটিন যাবে না।</p>
+<style>.item.next{outline:2px solid var(--blue);outline-offset:-2px}.nextbadge{background:var(--blue);color:#fff;font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px;white-space:nowrap}</style>
 <form class="routine" id="routineForm">
-<select id="rSubject" required aria-label="বিষয়">
+<select id="rSubject" name="subject" autocomplete="off" required aria-label="বিষয়">
 <option value="">বিষয় বেছে নাও</option><option>আল-কুরআন</option><option>আল-হাদিস</option>
 <option>আরবি ১ম</option><option>আরবি ২য়</option><option>ফিকহ</option><option>ইংরেজি</option>
 <option>বাংলা</option><option>ICT</option><option>মডেল টেস্ট</option><option>রিভিশন</option></select>
-<input id="rTime" type="time" required aria-label="সময়">
-<input id="rNote" type="text" aria-label="নোট" placeholder="নোট (ঐচ্ছিক) — যেমন: অধ্যায় ৩, MCQ ২০টি">
+<input id="rTime" name="time" autocomplete="off" type="time" required aria-label="সময়">
+<input id="rNote" name="note" autocomplete="off" maxlength="120" type="text" aria-label="নোট" placeholder="নোট (ঐচ্ছিক) — যেমন: অধ্যায় ৩, MCQ ২০টি">
 <button class="btn" type="submit">➕ রুটিনে যোগ করো</button></form>
+<p id="routineSummary" aria-live="polite" style="color:var(--mut);font-size:13px;margin:4px 0 10px"></p>
 <div id="routineList"></div>
 <script>
 var KEY='ilmpath-routine';
@@ -29,11 +31,17 @@ function save(a){localStorage.setItem(KEY,JSON.stringify(a))}
 function render(){
  var a=load().sort(function(x,y){return x.time<y.time?-1:1});
  var box=document.getElementById('routineList');
- if(!a.length){box.innerHTML='<p class="empty">এখনো রুটিন খালি — উপরে প্রথম পড়ার সময় যোগ করো।</p>';return}
+ var sum=document.getElementById('routineSummary');
+ if(!a.length){if(sum)sum.textContent='';box.innerHTML='<p class="empty">এখনো রুটিন খালি — উপরে প্রথম পড়ার সময় যোগ করো।</p>';return}
+ var now=new Date(),cur=('0'+now.getHours()).slice(-2)+':'+('0'+now.getMinutes()).slice(-2);
+ var nextI=a.findIndex(function(it){return it.time>=cur});var tomorrow=nextI<0;if(tomorrow)nextI=0;
+ var bn=function(n){return String(n).replace(/\d/g,function(d){return '০১২৩৪৫৬৭৮৯'[d]})};
+ if(sum)sum.textContent='আজকের রুটিনে মোট '+bn(a.length)+'টি পড়ার সময় · পরবর্তী: '+bn(a[nextI].time)+' '+a[nextI].subject+(tomorrow?' (আগামীকাল)':'');
  box.innerHTML=a.map(function(it,i){
   var esc=function(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;')};
-  return '<div class="item"><b>'+esc(it.time)+'</b><span>'+esc(it.subject)+(it.note?' · <span style="color:var(--mut)">'+esc(it.note)+'</span>':'')+
-  '</span><button class="del" data-i="'+i+'">মুছো</button></div>'}).join('');
+  return '<div class="item'+(i===nextI?' next':'')+'"><b>'+esc(it.time)+'</b><span>'+esc(it.subject)+(it.note?' · <span style="color:var(--mut)">'+esc(it.note)+'</span>':'')+
+  '</span>'+(i===nextI?'<span class="nextbadge">পরবর্তী'+(tomorrow?' · আগামীকাল':'')+'</span>':'')+
+  '<button class="del" type="button" aria-label="'+esc(it.time+' '+it.subject)+' রুটিন মুছো" data-i="'+i+'">মুছো</button></div>'}).join('');
  box.querySelectorAll('.del').forEach(function(b){b.addEventListener('click',function(){
    var a=load().sort(function(x,y){return x.time<y.time?-1:1});a.splice(+b.getAttribute('data-i'),1);save(a);render();});});
 }
@@ -41,7 +49,7 @@ document.getElementById('routineForm').addEventListener('submit',function(e){
  e.preventDefault();
  var a=load();a.push({subject:document.getElementById('rSubject').value,
   time:document.getElementById('rTime').value,note:document.getElementById('rNote').value.trim()});
- save(a);e.target.reset();render();
+ save(a);e.target.reset();render();document.getElementById('rSubject').focus();
 });
 render();
 </script>

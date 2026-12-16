@@ -61,7 +61,7 @@ function render(){
 }
 function upd(){document.getElementById('score').textContent='স্কোর: '+bn(score)+' / '+bn(view.length)+' · উত্তর দিয়েছো '+bn(done)+'টি'+(view.length&&done===view.length?' · শেষ! 🎉':'')}
 document.getElementById('reset').addEventListener('click',render);
-document.getElementById('intro').textContent='মোট '+bn(QS.length)+'টি অনুশীলনী প্রশ্ন ('+bn(SUBS.length)+'টি বিষয়, প্রতি বিষয়ে '+bn(QS.length/SUBS.length)+'টি করে; সিলেবাস অনুযায়ী তৈরি, বোর্ড প্রশ্ন নয়)। বিষয় বেছে নিয়ে বা সব একসাথে প্র্যাকটিস করো। উত্তরে ক্লিক করলেই সঠিক উত্তর ও ব্যাখ্যা দেখাবে।';
+document.getElementById('intro').textContent='সৎ নোট: উত্তরের ক্রম (ক/খ/গ/ঘ) প্রতিবার শুরু বা "আবার শুরু" চাপলে এলোমেলো বদলায়, কিন্তু প্রশ্নের ক্রম বিষয় অনুযায়ী একই থাকে। মোট '+bn(QS.length)+'টি অনুশীলনী প্রশ্ন ('+bn(SUBS.length)+'টি বিষয়, প্রতি বিষয়ে '+bn(QS.length/SUBS.length)+'টি করে; সিলেবাস অনুযায়ী তৈরি, বোর্ড প্রশ্ন নয়)। বিষয় বেছে নিয়ে বা সব একসাথে প্র্যাকটিস করো। উত্তরে ক্লিক করলেই সঠিক উত্তর ও ব্যাখ্যা দেখাবে।';
 renderFilters();
 render();
 </script>

@@ -8,16 +8,18 @@
 .lesson{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:12px;margin:8px 0;font-family:inherit;cursor:pointer;font-size:14px;line-height:1.6}
 .lesson.on{border-color:var(--blue);outline:2px solid #1663ff33} .lesson.done{opacity:.75}
 .bar{height:10px;background:#dbe7ff;border-radius:99px;overflow:hidden} .bar i{display:block;height:100%;background:var(--blue);width:0}
-.row{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0} .ccard{background:#fff;border-radius:16px;padding:18px 14px;box-shadow:0 4px 14px #1663ff14}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}.sortrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 10px}.sortrow select{padding:9px 12px;border:1.5px solid var(--line);border-radius:999px;font-family:inherit;font-size:13px;font-weight:700;background:#fff;color:var(--dark);min-height:40px}.course-count{color:var(--mut);font-size:13px;margin:0} .ccard{background:#fff;border-radius:16px;padding:18px 14px;box-shadow:0 4px 14px #1663ff14}
 </style></head><body><header><a class="logo" href="index.html">IlmPath <small>ইলমপাথ</small></a><nav class="top"><a href="courses.html">কোর্স</a><a href="lessons.html">ভিডিও ক্লাস</a><a href="practice.html">প্র্যাকটিস</a><a href="exam.html">পরীক্ষা</a><a href="resources.html">রিসোর্স</a><a href="dashboard.html">ড্যাশবোর্ড</a><a class="keep btn" href="login.html">লগইন</a></nav></header><main class="wrap"><h2 class="sec" style="margin-top:6px">🎓 সব ভিডিও কোর্স — আলিম ২০২৭ ও স্কিল</h2>
 <p style="color:var(--mut);line-height:1.7" id="courseIntro">একাডেমিক কোর্স বোর্ড সিলেবাসভিত্তিক; পাশাপাশি স্কিল/ইনকাম কোর্সও যোগ হচ্ছে। এক বিষয়ে একাধিক শিক্ষকের কোর্স আছে — পছন্দমতো বেছে নাও। ভিডিও ওয়েবসাইটের ভিতরেই চলবে, একটা শেষ হলে পরেরটা আসবে, প্রগ্রেস সেভ থাকবে। Premium কোর্সে প্রথম ২টি ক্লাস ফ্রি preview।</p>
 <div style="display:flex;gap:8px;flex-wrap:wrap;margin:12px 0" role="group" aria-label="কোর্স ফিল্টার">
-<button class="chip on" data-course-filter="all">সব কোর্স</button>
-<button class="chip" data-course-filter="free">ফ্রি</button>
-<button class="chip" data-course-filter="paid">Premium (পেইড)</button>
-<button class="chip" data-course-filter="academic">একাডেমিক</button>
-<button class="chip" data-course-filter="income">ইনকাম ও স্কিল</button>
-</div><input class="search" id="courseSearch" type="search" aria-label="কোর্স বা শিক্ষক খুঁজো" placeholder="🔍 শিক্ষক বা কোর্স খুঁজো… যেমন: তানভীর, সরফ" style="margin:0 0 8px"><p class="empty" id="courseNone" style="display:none">কোনো কোর্স মিললো না — অন্য নামে খুঁজে দেখো।</p><div id="list"></div></main>
+<button class="chip on" data-course-filter="all" aria-pressed="true">সব কোর্স</button>
+<button class="chip" data-course-filter="free" aria-pressed="false">ফ্রি</button>
+<button class="chip" data-course-filter="paid" aria-pressed="false">Premium (পেইড)</button>
+<button class="chip" data-course-filter="academic" aria-pressed="false">একাডেমিক</button>
+<button class="chip" data-course-filter="income" aria-pressed="false">ইনকাম ও স্কিল</button>
+<button class="chip" data-course-filter="started" aria-pressed="false">▶️ শুরু করা কোর্স</button>
+</div><input class="search" id="courseSearch" type="search" aria-label="কোর্স বা শিক্ষক খুঁজো" placeholder="🔍 শিক্ষক বা কোর্স খুঁজো… যেমন: তানভীর, সরফ" style="margin:0 0 8px"><div class="sortrow"><label for="courseSort" style="font-size:13px;font-weight:700">সাজাও:</label><select id="courseSort" aria-label="কোর্স সাজানোর ধরন"><option value="default">বিষয় অনুযায়ী (স্বাভাবিক)</option><option value="lessons-desc">বেশি ক্লাস আগে</option><option value="lessons-asc">কম ক্লাস আগে</option><option value="title">নাম অনুযায়ী (অ–হ)</option></select><p class="course-count" id="courseCount" aria-live="polite"></p></div>
+<p class="empty" id="courseNone" style="display:none">কোনো কোর্স মিললো না — অন্য নামে খুঁজে দেখো।<br><button class="chip" id="courseReset" type="button" style="margin-top:12px">↺ খোঁজ ও ফিল্টার রিসেট করো</button></p><div id="list"></div></main>
 <script src="courses-data.js"></script><script src="features.js"></script><script src="drive-notes.js"></script><script>
 (function(){
  var courses=window.ILMPATH_COURSES||[];
@@ -34,12 +36,13 @@
   '<div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(240px,1fr))">'+cs.map(function(c){
    var p=Ilm.progress(c),paid=Ilm.isPaid(c),drive=(window.ILMPATH_DRIVE_NOTES||{})[s.slug];
    var note=c.notePdf||(['quran','hadith','arabic1','arabic2','fiqh','english','bangla','ict'].indexOf(s.slug)>-1?('notes/'+s.slug+'.pdf'):'');
-   return '<div class="ccard" data-paid="'+(paid?'1':'0')+'" data-category="'+Ilm.esc(Ilm.categoryOf(c))+'" data-search="'+Ilm.esc((c.title+' '+c.teacher+' '+c.channel+' '+s.name+' '+Ilm.categoryLabel(c)).toLowerCase())+'"><h3 style="font-size:16px;line-height:1.6">'+Ilm.esc(c.title)+'</h3>'+
+   return '<div class="ccard" data-paid="'+(paid?'1':'0')+'" data-started="'+(p.done>0?'1':'0')+'" data-lessons="'+c.lessons.length+'" data-title="'+Ilm.esc(c.title.toLowerCase())+'" data-category="'+Ilm.esc(Ilm.categoryOf(c))+'" data-search="'+Ilm.esc((c.title+' '+c.teacher+' '+c.channel+' '+s.name+' '+Ilm.categoryLabel(c)).toLowerCase())+'"><h3 style="font-size:16px;line-height:1.6">'+Ilm.esc(c.title)+'</h3>'+
    '<p style="color:var(--mut);font-size:13px;line-height:1.7;margin:8px 0">👨‍🏫 '+Ilm.esc(c.teacher)+'<br>'+Ilm.esc(c.channel)+' · '+Ilm.bn(c.lessons.length)+'টি ক্লাস'+
    (c.lessons.length<=2?' <span class="tag">সংক্ষিপ্ত ক্লাস</span>':'')+
    ' <span class="tag">'+Ilm.esc(Ilm.categoryLabel(c))+'</span>'+
    (paid?' <span class="tag" style="background:#ffe4e0;color:#8a1c00">Premium '+Ilm.bn(c.price||0)+'৳</span>':' <span class="tag" style="background:#e6f7ee;color:#066b3c">ফ্রি</span>')+
-   (p.pct?' · প্রগ্রেস '+Ilm.bn(p.pct)+'%':'')+'</p>'+
+   (p.pct?' · প্রগ্রেস '+Ilm.bn(p.pct)+'% ('+Ilm.bn(p.done)+'/'+Ilm.bn(p.total)+' ক্লাস)':'')+'</p>'+
+   (p.pct?'<div class="prog" role="progressbar" aria-label="'+Ilm.esc(c.title)+' — প্রগ্রেস" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+p.pct+'" style="margin:0 0 12px"><i style="width:'+p.pct+'%"></i></div>':'')+
    '<div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn" href="course-player.html?course='+Ilm.esc(c.slug)+'">'+(p.pct?'▶️ চালিয়ে যাও':'▶️ কোর্স শুরু করো')+'</a>'+
    (note?'<a class="btn ghost" href="'+Ilm.esc(note)+'" download>📄 নোট PDF</a>':'')+
    (drive?'<a class="btn ghost" href="'+Ilm.esc(drive)+'" target="_blank" rel="noopener">☁️ Drive</a>':'')+
@@ -47,14 +50,38 @@
   }).join('')+'</div>';
  }).join('');
  var filter='all';
+ var chipLabels={all:'সব কোর্স',free:'ফ্রি',paid:'Premium (পেইড)',academic:'একাডেমিক',income:'ইনকাম ও স্কিল',started:'▶️ শুরু করা কোর্স'};
+ var chipCounts={all:courses.length,free:courses.length-paidN,paid:paidN,
+  academic:courses.filter(function(c){return Ilm.categoryOf(c)==='academic'}).length,
+  income:courses.filter(function(c){return Ilm.categoryOf(c)==='income'}).length,
+  started:courses.filter(function(c){return Ilm.progress(c).done>0}).length};
+ document.querySelectorAll('[data-course-filter]').forEach(function(chip){
+  var k=chip.getAttribute('data-course-filter');
+  if(chipLabels[k])chip.textContent=chipLabels[k]+' ('+Ilm.bn(chipCounts[k]||0)+')';
+ });
+ document.querySelectorAll('#list .grid').forEach(function(g){
+  Array.prototype.forEach.call(g.children,function(card,i){card.setAttribute('data-order',i)});
+ });
+ function sortCards(){
+  var mode=document.getElementById('courseSort').value;
+  document.querySelectorAll('#list .grid').forEach(function(g){
+   Array.prototype.slice.call(g.children).sort(function(a,b){
+    if(mode==='lessons-desc')return (+b.getAttribute('data-lessons'))-(+a.getAttribute('data-lessons'));
+    if(mode==='lessons-asc')return (+a.getAttribute('data-lessons'))-(+b.getAttribute('data-lessons'));
+    if(mode==='title')return a.getAttribute('data-title').localeCompare(b.getAttribute('data-title'),'bn');
+    return (+a.getAttribute('data-order'))-(+b.getAttribute('data-order'));
+   }).forEach(function(card){g.appendChild(card)});
+  });
+ }
  function apply(){
-  var q=document.getElementById('courseSearch').value.trim().toLowerCase(),any=false;
+  var q=document.getElementById('courseSearch').value.trim().toLowerCase(),any=false,shown=0;
   document.querySelectorAll('.ccard').forEach(function(card){
    var ok=card.getAttribute('data-search').indexOf(q)>-1;
    if(filter==='free')ok=ok&&card.getAttribute('data-paid')==='0';
    if(filter==='paid')ok=ok&&card.getAttribute('data-paid')==='1';
+   if(filter==='started')ok=ok&&card.getAttribute('data-started')==='1';
    if(filter==='academic'||filter==='income')ok=ok&&card.getAttribute('data-category')===filter;
-   card.style.display=ok?'':'none';if(ok)any=true;
+   card.style.display=ok?'':'none';if(ok){any=true;shown++}
   });
   document.querySelectorAll('#list h2.sec').forEach(function(h){
    var g=h.nextElementSibling,vis=false;
@@ -62,14 +89,24 @@
    h.style.display=vis?'':'none';if(g)g.style.display=vis?'':'none';
   });
   document.getElementById('courseNone').style.display=any?'none':'block';
+  document.getElementById('courseCount').textContent=Ilm.bn(shown)+'টি কোর্স দেখাচ্ছে (মোট '+Ilm.bn(courses.length)+'টি)';
+ }
+ function setFilter(chip){
+  document.querySelectorAll('[data-course-filter]').forEach(function(c){c.classList.remove('on');c.setAttribute('aria-pressed','false')});
+  chip.classList.add('on');chip.setAttribute('aria-pressed','true');filter=chip.getAttribute('data-course-filter');
  }
  document.getElementById('courseSearch').addEventListener('input',apply);
+ document.getElementById('courseSort').addEventListener('change',sortCards);
  document.querySelectorAll('[data-course-filter]').forEach(function(chip){
-  chip.addEventListener('click',function(){
-   document.querySelectorAll('[data-course-filter]').forEach(function(c){c.classList.remove('on')});
-   chip.classList.add('on');filter=chip.getAttribute('data-course-filter');apply();
-  });
+  chip.addEventListener('click',function(){setFilter(chip);apply()});
  });
+ document.getElementById('courseReset').addEventListener('click',function(){
+  document.getElementById('courseSearch').value='';
+  document.getElementById('courseSort').value='default';sortCards();
+  setFilter(document.querySelector('[data-course-filter="all"]'));apply();
+  document.getElementById('courseSearch').focus();
+ });
+ apply();
  if(location.hash){var el=document.getElementById(location.hash.slice(1));if(el)el.scrollIntoView()}
 })();
 </script><footer><b style="color:var(--blue)">IlmPath ইলমপাথ</b> — জ্ঞানের পথে, সাফল্যের সাথে।<br><a href="courses.html">কোর্স</a> · <a href="practice.html">প্র্যাকটিস</a> · <a href="privacy.html">গোপনীয়তা নীতি</a> · <a href="terms.html">শর্তাবলি</a><br>© ২০২৬ IlmPath<br>স্বত্বাধিকারী ও প্রতিষ্ঠাতা: <b>সাইদী আহমেদ</b></footer><nav class="bottomnav"><a href="index.html"><b>🏠</b>হোম</a><a href="courses.html" class="active"><b>🎓</b>কোর্স</a><a href="practice.html"><b>✍️</b>প্র্যাকটিস</a><a href="dashboard.html"><b>📊</b>ড্যাশবোর্ড</a><a href="login.html"><b>👤</b>প্রোফাইল</a></nav><script src="app.js"></script><script src="owner-popup.js"></script>

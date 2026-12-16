@@ -272,12 +272,12 @@
       paper: paper, answers: paper.map(function () { return null; }),
       current: 0, marksPerQ: marksPerQ,
       negative: $('negToggle').checked ? 0.25 : 0,
-      endsAt: Date.now() + m.minutes * 60000, submitted: false
+      endsAt: Date.now() + m.minutes * 60000, submitted: false, warned60: false
     };
     $('pickerView').style.display = 'none';
     $('resultView').style.display = 'none';
     $('examView').style.display = 'block';
-    clearInterval(timerId); timerId = setInterval(tick, 500); tick();
+    $('timerWarn').textContent = ''; clearInterval(timerId); timerId = setInterval(tick, 500); tick();
     renderQuestion(); window.scrollTo(0, 0);
   }
 
@@ -287,6 +287,10 @@
     var s = Math.ceil(left / 1000);
     $('clock').textContent = bn(String(Math.floor(s / 60)).padStart(2, '0')) + ':' + bn(String(s % 60).padStart(2, '0'));
     $('timerBar').classList.toggle('low', left < 120000);
+    if (left <= 60000 && left > 0 && !state.warned60) {
+      state.warned60 = true;
+      $('timerWarn').textContent = '⚠️ মাত্র ১ মিনিট বাকি!';
+    }
     if (left <= 0) submit(true);
   }
 
@@ -294,28 +298,33 @@
     var q = state.paper[state.current];
     var answered = state.answers.filter(function (a) { return a !== null; }).length;
     $('ansCount').textContent = 'উত্তর ' + bn(answered) + ' / ' + bn(state.paper.length);
-    $('ansProg').style.width = Math.round(answered / state.paper.length * 100) + '%';
+    var pctDone = Math.round(answered / state.paper.length * 100);
+    $('ansProg').style.width = pctDone + '%';
+    $('ansProgWrap').setAttribute('aria-valuenow', pctDone);
+    $('ansProgWrap').setAttribute('aria-valuetext', bn(answered) + ' / ' + bn(state.paper.length) + ' উত্তর');
     $('palette').innerHTML = state.paper.map(function (_, i) {
-      return '<button data-pal="' + i + '" class="' +
+      return '<button data-pal="' + i + '" aria-label="প্রশ্ন ' + bn(i + 1) + (state.answers[i] !== null ? ', উত্তর দেওয়া' : ', উত্তর বাকি') + '"' +
+        (i === state.current ? ' aria-current="true"' : '') + ' class="' +
         (state.answers[i] !== null ? 'answered ' : '') + (i === state.current ? 'current' : '') +
         '">' + bn(i + 1) + '</button>';
     }).join('');
     document.querySelectorAll('[data-pal]').forEach(function (b) {
-      b.addEventListener('click', function () { state.current = +b.getAttribute('data-pal'); renderQuestion(); });
+      b.addEventListener('click', function () { state.current = +b.getAttribute('data-pal'); renderQuestion(); $('qHead').focus(); });
     });
-    $('qBox').innerHTML = '<div class="q"><div class="meta">' + esc(q.subject) + ' · প্রশ্ন ' +
+    $('qBox').innerHTML = '<div class="q"><h3 id="qHead" tabindex="-1" class="sr-only" style="position:absolute;left:-9999px">প্রশ্ন ' + bn(state.current + 1) + '</h3><div class="meta">' + esc(q.subject) + ' · প্রশ্ন ' +
       bn(state.current + 1) + ' / ' + bn(state.paper.length) + ' · নম্বর ' + fmt(state.marksPerQ) +
       (state.negative ? ' · ভুলে −' + fmt(state.marksPerQ * state.negative) : '') + '</div>' +
       '<h3>' + esc(q.question) + '</h3>' +
       q.options.map(function (o, oi) {
         return '<button class="opt' + (state.answers[state.current] === oi ? ' sel' : '') +
-          '" data-opt="' + oi + '">' + 'কখগঘ'[oi] + '. ' + esc(o) + '</button>';
+          '" aria-pressed="' + (state.answers[state.current] === oi) + '" data-opt="' + oi + '">' + 'কখগঘ'[oi] + '. ' + esc(o) + '</button>';
       }).join('') + '</div>';
     document.querySelectorAll('[data-opt]').forEach(function (b) {
       b.addEventListener('click', function () {
         var oi = +b.getAttribute('data-opt');
         state.answers[state.current] = state.answers[state.current] === oi ? null : oi;
         renderQuestion();
+        var again = document.querySelector('[data-opt="' + oi + '"]'); if (again) again.focus();
       });
     });
     $('prevBtn').disabled = state.current === 0;
@@ -350,6 +359,10 @@
         bn(v.total) + ' সঠিক (' + bn(p) + '%)<div class="prog"><i style="width:' + p + '%;' +
         (p < 40 ? 'background:var(--bad)' : '') + '"></i></div></div>';
     }).join('');
+    var chapterWeak = r.weakTopics.length
+      ? '<div class="weak"><b>📖 অধ্যায়ভিত্তিক ভুল:</b><br>' + r.weakTopics.map(function (w) {
+          return '• ' + esc(w.subject) + ' — ' + esc(w.topic) + ': ' + bn(w.missed) + '/' + bn(w.total) + 'টি ভুল';
+        }).join('<br>') + '</div>' : '';
     var weakHtml = r.weakSubjects.length
       ? '<div class="weak"><b>🎯 ভুল বিশ্লেষণ — এই বিষয়গুলো আবার পড়ো:</b><br>' +
         r.weakSubjects.map(function (w) {
@@ -374,32 +387,59 @@
       '<div class="bigscore">' + fmt(r.score) + ' / ' + fmt(r.totalMarks) + '</div>' +
       '<p style="font-size:17px;font-weight:700">' + bn(r.percent) + '% · ' + (attempt.passed ? '✅ পাস' : '❌ পাস হয়নি') + ' (পাস ৪০%)</p>' +
       '<p>✅ সঠিক ' + bn(r.correct) + 'টি · ❌ ভুল ' + bn(r.wrong) + 'টি · ⚪ উত্তর দাওনি ' + bn(r.unanswered) + 'টি' +
-      (state.negative ? '<br>নেগেটিভ মার্কিং চালু ছিল (ভুলে −' + fmt(state.marksPerQ * state.negative) + ')' : '') + '</p>' +
+      (state.negative ? '<br>নেগেটিভ মার্কিং: প্রতি ভুলে −' + fmt(state.marksPerQ * state.negative) + ', মোট কেটেছে −' + fmt(r.wrong * state.marksPerQ * state.negative) + ' নম্বর' : '') + '</p>' +
       '<p style="font-size:13px;color:var(--mut)">💾 ফলাফল এই ডিভাইসে সেভ হয়েছে — <a href="results.html" style="color:var(--blue);font-weight:700">ফলাফল ইতিহাস</a> দেখো।</p>' +
       '<div style="margin-top:14px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap">' +
-      '<button class="btn" id="againBtn">🔄 আরেকটি পরীক্ষা</button>' +
+      '<button class="btn" id="retryBtn">🔁 একই পরীক্ষা আবার</button>' +
+      '<button class="btn ghost" id="againBtn">🔄 অন্য পরীক্ষা বেছে নাও</button>' +
       '<a class="btn ghost" href="practice.html">✍️ প্র্যাকটিস</a>' +
       '<a class="btn ghost" href="study-tools.html#weak">🎯 দুর্বল টপিক</a></div></div>' +
-      '<h2 class="sec">বিষয়ভিত্তিক ফলাফল</h2>' + subjectRows + weakHtml +
+      '<h2 class="sec">বিষয়ভিত্তিক ফলাফল</h2>' + subjectRows + weakHtml + chapterWeak +
       '<h2 class="sec">উত্তর পর্যালোচনা (সঠিক উত্তর ও ব্যাখ্যাসহ)</h2>' + review;
     $('resultView').style.display = 'block';
+    $('retryBtn').addEventListener('click', function () {
+      if (state.mode === 'daily' && !confirm('Daily Quiz আজকের জন্য একই সেট — আবার দিলে একই প্রশ্নই আসবে। তবু শুরু করবে?')) return;
+      startExam(state.mode);
+    });
     $('againBtn').addEventListener('click', function () {
       $('resultView').style.display = 'none'; $('pickerView').style.display = 'block';
       renderPicker(); window.scrollTo(0, 0);
     });
     window.scrollTo(0, 0);
+    $('retryBtn').focus();
   }
 
-  $('prevBtn').addEventListener('click', function () { if (state.current > 0) { state.current--; renderQuestion(); } });
-  $('nextBtn').addEventListener('click', function () { if (state.current < state.paper.length - 1) { state.current++; renderQuestion(); } });
+  $('prevBtn').addEventListener('click', function () { if (state.current > 0) { state.current--; renderQuestion(); $('qHead').focus(); } });
+  $('nextBtn').addEventListener('click', function () { if (state.current < state.paper.length - 1) { state.current++; renderQuestion(); $('qHead').focus(); } });
+  // 2 keyboard answer selection (1-4 / A-D) and arrow navigation
+  document.addEventListener('keydown', function (e) {
+    if (!state || state.submitted || $('examView').style.display === 'none') return;
+    if ($('confirmModal').classList.contains('open')) {
+      if (e.key === 'Escape') { $('confirmModal').classList.remove('open'); $('submitBtn').focus(); }
+      return;
+    }
+    var tag = (e.target && e.target.tagName) || '';
+    if (tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA') return;
+    var map = { '1': 0, '2': 1, '3': 2, '4': 3, 'a': 0, 'b': 1, 'c': 2, 'd': 3, 'A': 0, 'B': 1, 'C': 2, 'D': 3 };
+    if (e.key in map && map[e.key] < state.paper[state.current].options.length) {
+      var oi = map[e.key];
+      state.answers[state.current] = state.answers[state.current] === oi ? null : oi;
+      renderQuestion();
+      var b2 = document.querySelector('[data-opt="' + oi + '"]'); if (b2) b2.focus();
+    } else if (e.key === 'ArrowRight' && state.current < state.paper.length - 1) { state.current++; renderQuestion(); $('qHead').focus(); }
+    else if (e.key === 'ArrowLeft' && state.current > 0) { state.current--; renderQuestion(); $('qHead').focus(); }
+  });
   $('submitBtn').addEventListener('click', function () {
     var un = state.answers.filter(function (a) { return a === null; }).length;
-    $('confirmText').textContent = un
-      ? bn(un) + 'টি প্রশ্নের উত্তর দাওনি। তবু জমা দেবে?'
-      : 'সব প্রশ্নের উত্তর দিয়েছো। জমা দিলে সঙ্গে সঙ্গে ফলাফল ও পর্যালোচনা দেখাবে।';
+    var doneN = state.paper.length - un;
+    $('confirmText').textContent = 'উত্তর দিয়েছো ' + bn(doneN) + ' / ' + bn(state.paper.length) + 'টি' +
+      (un ? ' — ' + bn(un) + 'টি বাকি (বাকিগুলোতে নম্বর পাবে না, নেগেটিভও কাটবে না)।' : ' — সবগুলোই দেওয়া হয়েছে।') +
+      (state.negative ? ' নেগেটিভ মার্কিং চালু: প্রতি ভুলে −' + fmt(state.marksPerQ * state.negative) + '।' : '') +
+      ' জমা দিলে উত্তর বদলানো যাবে না।';
     $('confirmModal').classList.add('open');
+    $('confirmNo').focus();
   });
-  $('confirmNo').addEventListener('click', function () { $('confirmModal').classList.remove('open'); });
+  $('confirmNo').addEventListener('click', function () { $('confirmModal').classList.remove('open'); $('submitBtn').focus(); });
   $('confirmYes').addEventListener('click', function () { $('confirmModal').classList.remove('open'); submit(false); });
 
   if (!bank.length) {

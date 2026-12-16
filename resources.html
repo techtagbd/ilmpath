@@ -32,7 +32,7 @@
 <section class="hero"><div class="motto">জ্ঞানের পথে, সাফল্যের সাথে।</div>
 <h1>📚 ফ্রি রিসোর্স <span>লাইব্রেরি</span></h1>
 <p>আলিম ২০২৭-এর নোট, সিলেবাস, প্রশ্ন আর রিভিশন — সব ফ্রি। বিষয় ও ধরন দিয়ে ছেঁকে নাও, পছন্দেরটা 🔖 বুকমার্ক করে রাখো (এই ডিভাইসেই সেভ থাকবে)।</p>
-<input class="search" id="resSearch" type="search" placeholder="🔍 রিসোর্স খুঁজো… যেমন: তাহকীক, grammar, ICT">
+<input class="search" id="resSearch" name="resource-search" autocomplete="off" enterkeyhint="search" type="search" aria-label="রিসোর্স খুঁজো" placeholder="🔍 রিসোর্স খুঁজো… যেমন: তাহকীক, grammar, ICT">
 </section>
 
 <h2 class="sec">ছেঁকে নাও</h2>
@@ -55,7 +55,7 @@
 <button class="chip" data-type-filter="revision">🔁 রিভিশন</button>
 <button class="chip" id="bmOnly">🔖 শুধু বুকমার্ক</button>
 </div>
-<p class="count" id="resCount"></p>
+<p class="count" id="resCount" aria-live="polite"></p>
 
 <div class="rgrid" id="resGrid">
 <div class="rcard" data-id="mahfil-photocard" data-subject="general" data-type="revision" data-search="মাহফিল mahfil ফটোকার্ড photocard সফল করুন সৌজন্যে সফলতা কামনায় ওয়াজ খানেকা"><div class="ic">🕌</div><h3>মাহফিল সফল করুন — ফটোকার্ড</h3><p>নিজের ছবি ও নাম দিয়ে মাহফিলের ফটোকার্ড বানিয়ে PNG ডাউনলোড/শেয়ার করো — সম্পূর্ণ ফ্রি।</p><div class="meta">সাধারণ · 🕌 ফটোকার্ড · ফ্রি</div><a class="more" href="mahfil.html">ফটোকার্ড বানাও →</a></div>
@@ -75,7 +75,7 @@
 <div class="rcard" data-id="pdf-syllabus" data-subject="general" data-type="syllabus" data-search="সিলেবাস syllabus আলিম বোর্ড বিষয় অধ্যায়"><div class="ic">🗂️</div><h3>আলিম ২০২৭ বিষয়ভিত্তিক কোর্স মানচিত্র</h3><p>৮ বিষয়ের সব কোর্স ও ক্লাস এক জায়গায় — কোন বিষয়ে কী পড়বে দেখে নাও। (বোর্ডের অফিসিয়াল সিলেবাস PDF এখানে দেওয়া হয়নি।)</p><div class="meta">সাধারণ · 🗂️ সিলেবাস · ফ্রি</div><a class="more" href="courses.html">কোর্স মানচিত্র দেখো →</a></div>
 <div class="rcard" data-id="board-questions" data-subject="general" data-type="question" data-search="প্রশ্ন mcq মডেল টেস্ট অনুশীলনী পরীক্ষা"><div class="ic">❓</div><h3>MCQ প্র্যাকটিস ও মডেল টেস্ট</h3><p>সিলেবাস অনুযায়ী তৈরি অনুশীলনী প্রশ্ন, ব্যাখ্যাসহ — এগুলো বোর্ডের বিগত সালের প্রশ্ন নয়, সৎভাবে অনুশীলনী হিসেবেই দেওয়া।</p><div class="meta">সাধারণ · ❓ প্রশ্ন · ফ্রি</div><a class="more" href="practice.html">প্র্যাকটিস করো →</a> <a class="more" href="exam.html">মডেল টেস্ট দাও →</a></div>
 </div>
-<p class="empty" id="resEmpty" style="display:none">কিছু মিললো না — ফিল্টার বদলে বা অন্য নামে খুঁজে দেখো।</p>
+<p class="empty" id="resEmpty" style="display:none">কিছু মিললো না — ফিল্টার বদলে বা অন্য নামে খুঁজে দেখো।<br><button class="btn ghost" type="button" id="resClear" style="margin-top:12px">সব ফিল্টার ও খোঁজ মুছো</button></p>
 
 <details style="margin-top:26px"><summary>PDF নোট কোথায় পাবো?</summary><p>নিচে ৮ বিষয়ের নোট PDF ডাউনলোড করা যাবে, আর Google Drive ফোল্ডারেও সব নোট একসাথে আছে — "Drive-এ দেখো" লিংকে ক্লিক করলেই খুলবে। প্রতি ভিডিও ক্লাসের আলাদা হ্যান্ড-নোট কোর্স প্লেয়ার থেকে পাওয়া যাবে।</p></details>
 <details><summary>বুকমার্ক কোথায় সেভ হয়?</summary><p>তোমার নিজের ব্রাউজারেই (localStorage) — অ্যাকাউন্ট ছাড়াই থাকে, অন্য ডিভাইসে যাবে না।</p></details>
@@ -87,6 +87,7 @@
 (function(){
   document.querySelectorAll("[data-drive]").forEach(function(a){var u=(window.ILMPATH_DRIVE_NOTES||{})[a.getAttribute("data-drive")];if(u)a.href=u;else a.style.display="none";});
   document.querySelectorAll("[data-drive-folder]").forEach(function(a){if(window.ILMPATH_DRIVE_FOLDER)a.href=window.ILMPATH_DRIVE_FOLDER;});
+  document.querySelectorAll('a[target="_blank"]').forEach(function(a){a.title='নতুন ট্যাবে খুলবে';a.setAttribute('aria-label',a.textContent.trim()+' (নতুন ট্যাবে খুলবে)');});
   var KEY='ilmpath-bookmarks';
   var saved=[];try{saved=JSON.parse(localStorage.getItem(KEY)||'[]');}catch(e){saved=[];}
   var state={subject:'all',type:'all',q:'',bmOnly:false};
@@ -96,12 +97,14 @@
     var btn=document.createElement('button');
     btn.className='bm'+(saved.indexOf(id)>-1?' on':'');
     btn.type='button';btn.textContent=saved.indexOf(id)>-1?'🔖':'🤍';
-    btn.title='বুকমার্ক';btn.setAttribute('aria-label','বুকমার্ক টগল');
+    var ttl=(card.querySelector('h3')||{}).textContent||'রিসোর্স';
+    btn.title='বুকমার্ক';btn.setAttribute('aria-pressed',saved.indexOf(id)>-1?'true':'false');
+    btn.setAttribute('aria-label',ttl+' বুকমার্ক করো বা সরাও');
     btn.addEventListener('click',function(){
       var i=saved.indexOf(id);
       if(i>-1){saved.splice(i,1);}else{saved.push(id);}
       try{localStorage.setItem(KEY,JSON.stringify(saved));}catch(e){}
-      btn.classList.toggle('on',saved.indexOf(id)>-1);
+      btn.classList.toggle('on',saved.indexOf(id)>-1);btn.setAttribute('aria-pressed',saved.indexOf(id)>-1?'true':'false');
       btn.textContent=saved.indexOf(id)>-1?'🔖':'🤍';
       apply();
     });
@@ -122,17 +125,23 @@
   }
   function wire(attr,key){
     document.querySelectorAll('['+attr+']').forEach(function(chip){
+      chip.setAttribute('aria-pressed',chip.classList.contains('on')?'true':'false');
       chip.addEventListener('click',function(){
-        document.querySelectorAll('['+attr+']').forEach(function(c){c.classList.remove('on');});
-        chip.classList.add('on');state[key]=chip.getAttribute(attr);apply();
+        document.querySelectorAll('['+attr+']').forEach(function(c){c.classList.remove('on');c.setAttribute('aria-pressed','false');});
+        chip.classList.add('on');chip.setAttribute('aria-pressed','true');state[key]=chip.getAttribute(attr);apply();
       });
     });
   }
   wire('data-subject-filter','subject');
   wire('data-type-filter','type');
   var bm=document.getElementById('bmOnly');
-  bm.addEventListener('click',function(){state.bmOnly=!state.bmOnly;bm.classList.toggle('on',state.bmOnly);apply();});
+  bm.setAttribute('aria-pressed','false');
+  bm.addEventListener('click',function(){state.bmOnly=!state.bmOnly;bm.classList.toggle('on',state.bmOnly);bm.setAttribute('aria-pressed',state.bmOnly?'true':'false');apply();});
   document.getElementById('resSearch').addEventListener('input',function(e){state.q=e.target.value.trim().toLowerCase();apply();});
+  document.getElementById('resClear').addEventListener('click',function(){
+    state={subject:'all',type:'all',q:'',bmOnly:false};document.getElementById('resSearch').value='';
+    document.querySelectorAll('[data-subject-filter],[data-type-filter]').forEach(function(c){var on=c.getAttribute('data-subject-filter')==='all'||c.getAttribute('data-type-filter')==='all';c.classList.toggle('on',on);c.setAttribute('aria-pressed',on?'true':'false');});
+    bm.classList.remove('on');bm.setAttribute('aria-pressed','false');apply();document.getElementById('resSearch').focus();});
   apply();
   if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){});}
 })();
