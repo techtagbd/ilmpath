@@ -32,6 +32,7 @@
  if(intro)intro.innerHTML='<b>'+Ilm.bn(courses.length)+'টি কোর্স · '+Ilm.bn(lessons)+'টি ক্লাস</b> · '+Ilm.bn(courses.length-paidN)+'টি ফ্রি'+(paidN?' · '+Ilm.bn(paidN)+'টি Premium (প্রথম ২ ক্লাস ফ্রি)':'')+' · ভিডিও সাইটের ভিতরেই, প্রগ্রেস সেভ থাকে।';
  document.getElementById('list').innerHTML=groups.map(function(s){
   var cs=courses.filter(function(c){return c.subject===s.slug});
+  if(s.slug==='english')cs=cs.slice().sort(function(a,b){var pa=(a.teacher||'').toLowerCase().indexOf('siddique mohsin')>-1?0:1,pb=(b.teacher||'').toLowerCase().indexOf('siddique mohsin')>-1?0:1;return pa-pb});
   if(!cs.length)return '';
   return '<h2 class="sec" id="'+Ilm.esc(s.slug)+'">'+Ilm.esc(s.icon+' '+s.name)+' <small style="color:var(--mut);font-size:14px">('+Ilm.bn(cs.length)+'টি কোর্স)</small></h2>'+
   '<div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(240px,1fr))">'+cs.map(function(c){
@@ -39,6 +40,7 @@
    var note=c.notePdf||(['quran','hadith','arabic1','arabic2','fiqh','english','bangla','ict'].indexOf(s.slug)>-1?('notes/'+s.slug+'.pdf'):'');
    return '<div class="ccard" data-paid="'+(paid?'1':'0')+'" data-started="'+(p.done>0?'1':'0')+'" data-lessons="'+c.lessons.length+'" data-title="'+Ilm.esc(c.title.toLowerCase())+'" data-category="'+Ilm.esc(Ilm.categoryOf(c))+'" data-search="'+Ilm.esc((c.title+' '+c.teacher+' '+c.channel+' '+s.name+' '+Ilm.categoryLabel(c)).toLowerCase())+'"><h3 style="font-size:16px;line-height:1.6">'+Ilm.esc(c.title)+'</h3>'+
    '<p style="color:var(--mut);font-size:13px;line-height:1.7;margin:8px 0">👨‍🏫 '+Ilm.esc(c.teacher)+'<br>'+Ilm.esc(c.channel)+' · '+Ilm.bn(c.lessons.length)+'টি ক্লাস'+
+      ((c.teacher||'').toLowerCase().indexOf('siddique mohsin')>-1?' <span class="tag" style="background:#fff3cd;color:#7a5200">⭐ প্রাধান্য প্রাপ্ত স্যার</span>':'')+
    (c.lessons.length<=2?' <span class="tag">সংক্ষিপ্ত ক্লাস</span>':'')+
    ' <span class="tag">'+Ilm.esc(Ilm.categoryLabel(c))+'</span>'+
    (paid?' <span class="tag" style="background:#ffe4e0;color:#8a1c00">Premium '+Ilm.bn(c.price||0)+'৳</span>':' <span class="tag" style="background:#e6f7ee;color:#066b3c">ফ্রি</span>')+
