@@ -1,0 +1,170 @@
+<!DOCTYPE html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Admin Bot v2</title><link rel="manifest" href="manifest.json">
+<style>
+:root{--bg:#f4f7fb;--card:#fff;--tx:#12233d;--mut:#5b6b82;--blue:#1565c0;--green:#0a7d4f;--red:#c62828;--bd:#dbe4f0}
+body.dark{--bg:#0b1526;--card:#13233f;--tx:#eaf2ff;--mut:#9db3d1;--bd:#24405f}
+*{box-sizing:border-box}body{margin:0;font-family:sans-serif;background:var(--bg);color:var(--tx);padding-bottom:76px}
+header{padding:16px;background:linear-gradient(135deg,#0d47a1,#1565c0);color:#fff;display:flex;justify-content:space-between;align-items:center}
+h1{font-size:20px;margin:0}main{padding:12px;max-width:720px;margin:auto}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;margin:10px 0;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.big{font-size:26px;font-weight:700}
+button,.btn{background:var(--blue);color:#fff;border:0;border-radius:10px;padding:11px 14px;font-size:15px;cursor:pointer;text-decoration:none;display:inline-block;margin:4px 2px}
+.btn.g{background:var(--green)}.btn.r{background:var(--red)}.btn.o{background:#eef3fa;color:var(--tx)}
+input,textarea,select{width:100%;padding:11px;border:1px solid var(--bd);border-radius:10px;margin:5px 0;background:var(--card);color:var(--tx);font-size:16px}
+nav{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--bd);display:flex}
+nav button{flex:1;background:none;color:var(--mut);border-radius:0;padding:13px 2px;font-size:14px}nav button.on{color:var(--blue);font-weight:700}
+.tab{display:none}.tab.on{display:block}.mut{color:var(--mut);font-size:13px}.row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.switch{width:52px;height:30px;border-radius:20px;background:#b0bec5;position:relative;flex:none}.switch.on{background:var(--green)}
+.switch:after{content:'';position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:.2s}.switch.on:after{left:25px}
+#lock{position:fixed;inset:0;background:var(--bg);z-index:99;display:none;align-items:center;justify-content:center;padding:20px}
+.ann{border-left:4px solid var(--blue);padding:8px 10px;margin:8px 0;background:var(--bg);border-radius:8px}.ann.urgent{border-color:var(--red)}
+</style></head><body>
+<div id="lock"><div class="card" style="width:100%;max-width:340px"><h2>🔐 Admin Bot</h2><p class="mut" id="lockMsg">PIN দিন</p><input id="pin" type="password" inputmode="numeric" placeholder="PIN"><button onclick="unlock()" style="width:100%">খুলুন</button></div></div>
+<header><div><h1>👑 Admin Bot v2</h1><div id="clock">--:--:--</div></div><button class="btn o" onclick="toggleDark()">🌙</button></header>
+<main>
+<section id="tab-home" class="tab on">
+ <div class="grid">
+  <div class="card"><b>🟦 IlmPath</b><div class="big" id="ilmStatus">…</div><div class="mut" id="ilmCounts">কোর্স/ক্লাস লোড হচ্ছে</div></div>
+  <div class="card"><b>🟩 SM DIGITAL</b><div class="big" id="smStatus">…</div><div class="mut">অর্ডার সাইট</div></div>
+ </div>
+ <div class="card"><b>⚡ দ্রুত কাজ</b><br>
+  <button onclick="showTab('ilmpath')">IlmPath প্যানেল</button><button class="g" onclick="showTab('smdigital')">SM DIGITAL প্যানেল</button>
+  <a class="btn o" href="https://ilmpath.smdigital.dpdns.org" target="_blank">IlmPath সাইট</a>
+  <a class="btn o" href="https://smdigital.dpdns.org" target="_blank">SM DIGITAL সাইট</a></div>
+ <div class="card"><b>📢 সর্বশেষ ঘোষণা</b><div id="homeAnn" class="mut">লোড হচ্ছে…</div></div>
+ <div class="card"><b>🔑 Owner লগইন অবস্থা</b><div id="ownerState" class="mut">যাচাই হচ্ছে…</div>
+  <a class="btn" href="https://ilmpath.smdigital.dpdns.org/login.html" target="_blank">IlmPath লগইন</a></div>
+</section>
+<section id="tab-ilmpath" class="tab"></section>
+<section id="tab-smdigital" class="tab"></section>
+<section id="tab-more" class="tab">
+ <div class="card"><b>💰 আয়ের নোট (এই ফোনে)</b><input id="incomeNote" placeholder="যেমন: আজ ২৯৯৳"><button onclick="saveIncome()">সেভ</button><div id="incomeList" class="mut"></div></div>
+ <div class="card"><b>💾 ব্যাকআপ</b><p class="mut">ঘোষণা + সেটিংস JSON ডাউনলোড</p><button onclick="backup()">ব্যাকআপ নামান</button></div>
+ <div class="card"><b>🔗 সার্ভিস</b><br>
+  <a class="btn o" href="https://github.com/techtagbd" target="_blank">GitHub</a>
+  <a class="btn o" href="https://supabase.com/dashboard/project/yopzyutrnygvckswrdug" target="_blank">Supabase</a>
+  <a class="btn o" href="https://dashboard.clerk.com" target="_blank">Clerk</a>
+  <a class="btn o" href="https://vercel.com/dashboard" target="_blank">Vercel</a>
+  <a class="btn o" href="https://dash.cloudflare.com" target="_blank">Cloudflare</a>
+  <a class="btn o" href="https://t.me/museaihelper_bot" target="_blank">Telegram বট</a></div>
+ <div class="card"><b>🔐 PIN</b><button class="o btn" onclick="setPin()">PIN বদলান</button></div>
+</section>
+</main>
+<nav>
+ <button data-t="home" class="on" onclick="showTab('home')">🏠 হোম</button>
+ <button data-t="ilmpath" onclick="showTab('ilmpath')">🟦 IlmPath</button>
+ <button data-t="smdigital" onclick="showTab('smdigital')">🟩 SM DIGITAL</button>
+ <button data-t="more" onclick="showTab('more')">☰ আরো</button>
+</nav>
+<script>
+var SB='https://yopzyutrnygvckswrdug.supabase.co';
+var ANON='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InlvcHp5dXRybnlndmNrc3dyZHVnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTczMjQ2MzQsImV4cCI6MjExMjkwMDYzNH0.dt1WKmHz0K-japibP4A2Hml8YJvAi-gI1lGPfePXaWM';
+var FEATURES={ilmpath:[['exam','Exam Center'],['study','Study Partner'],['certificate','সার্টিফিকেট'],['premium','Premium']],
+ smdigital:[['order','অর্ডার ফর্ম'],['mahfil','মাহফিল কার্ড']]};
+var LINKS={ilmpath:[['কোর্স','https://ilmpath.smdigital.dpdns.org/courses.html'],['Admin','https://ilmpath.smdigital.dpdns.org/admin.html'],['Exam','https://ilmpath.smdigital.dpdns.org/exam-center.html'],['Study Partner','https://ilmpath.smdigital.dpdns.org/study-room.html']],
+ smdigital:[['অর্ডার','https://smdigital.dpdns.org/order.html'],['ড্যাশবোর্ড','https://smdigital.dpdns.org/dashboard.html'],['ট্র্যাক','https://smdigital.dpdns.org/track.html'],['অর্ডার ফর্ম','https://docs.google.com/forms/d/e/1FAIpQLSc_dDFbzC2plCIbTd0skL_w6rn9Gwgb6gQZVCZ2m9UDC925vw/viewform']]};
+function esc(s){return String(s||'').replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function showTab(t){document.querySelectorAll('.tab').forEach(function(e){e.classList.remove('on')});
+ document.getElementById('tab-'+t).classList.add('on');
+ document.querySelectorAll('nav button').forEach(function(b){b.classList.toggle('on',b.dataset.t===t)});window.scrollTo(0,0)}
+function toggleDark(){document.body.classList.toggle('dark');localStorage.setItem('admin_dark',document.body.classList.contains('dark')?'1':'')}
+if(localStorage.getItem('admin_dark'))document.body.classList.add('dark');
+setInterval(function(){document.getElementById('clock').textContent=new Date().toLocaleString('bn-BD')},1000);
+async function token(){try{if(window.Clerk&&Clerk.session)return await Clerk.session.getToken({template:'supabase'})}catch(e){}return null}
+async function api(path,opts){opts=opts||{};var t=await token();
+ var h={apikey:ANON,Authorization:'Bearer '+(t||ANON),'Content-Type':'application/json'};
+ if(opts.prefer)h.Prefer=opts.prefer;
+ var r=await fetch(SB+'/rest/v1/'+path,{method:opts.method||'GET',headers:h,body:opts.body?JSON.stringify(opts.body):undefined});
+ var txt=await r.text();var data;try{data=JSON.parse(txt)}catch(e){data=txt}
+ if(!r.ok)throw new Error((data&&data.message)||txt||('HTTP '+r.status));return data}
+async function needOwner(){var t=await token();
+ if(!t){alert('⚠️ Owner লগইন দরকার। IlmPath সাইটে owner অ্যাকাউন্টে লগইন করে সেখান থেকে প্যানেল খুলুন। APK থেকে শুধু দেখা যাবে।');return false}return true}
+function panelHTML(site,title){
+ var feats=FEATURES[site].map(function(f){return '<div class="row"><span>'+f[1]+'</span><div class="switch on" id="sw-'+site+'-'+f[0]+'" onclick="toggleFeature(\''+site+'\',\''+f[0]+'\')"></div></div>'}).join('');
+ var links=LINKS[site].map(function(l){return '<a class="btn o" href="'+l[1]+'" target="_blank">'+l[0]+'</a>'}).join('');
+ return '<div class="card"><h2 style="margin:4px 0">'+title+' প্যানেল</h2>'+links+'</div>'
+ +'<div class="card"><b>📢 ঘোষণা যোগ করুন</b><input id="ann-title-'+site+'" placeholder="শিরোনাম"><textarea id="ann-body-'+site+'" placeholder="বিস্তারিত (ঐচ্ছিক)"></textarea>'
+ +'<input id="ann-img-'+site+'" placeholder="ছবির লিংক (ঐচ্ছিক)"><label><input type="checkbox" id="ann-pin-'+site+'" style="width:auto"> 📌 পিন</label> '
+ +'<label><input type="checkbox" id="ann-urg-'+site+'" style="width:auto"> 🔴 জরুরি</label><br>'
+ +'<button onclick="addAnn(\''+site+'\')">ঘোষণা প্রকাশ করুন</button><div id="ann-list-'+site+'" class="mut">লোড হচ্ছে…</div></div>'
+ +'<div class="card"><b>⚙️ সার্ভিস চালু/বন্ধ</b>'+feats
+ +'<div class="row"><span>🛠️ Maintenance মোড</span><div class="switch" id="sw-'+site+'-maintenance" onclick="toggleMaint(\''+site+'\')"></div></div>'
+ +'<input id="maint-msg-'+site+'" placeholder="বন্ধের বার্তা"></div>'
+ +'<div class="card"><b>📝 হোম নোটিশ</b><input id="notice-'+site+'" placeholder="নোটিশ লেখা"><button onclick="saveNotice(\''+site+'\')">সেভ করুন</button></div>'}
+document.getElementById('tab-ilmpath').innerHTML=panelHTML('ilmpath','🟦 IlmPath');
+document.getElementById('tab-smdigital').innerHTML=panelHTML('smdigital','🟩 SM DIGITAL');
+var SETTINGS={};
+async function loadAll(){
+ try{var anns=await api('announcements?order=pinned.desc,created_at.desc&limit=50');
+  ['ilmpath','smdigital'].forEach(function(site){
+   var list=anns.filter(function(a){return a.site===site});
+   document.getElementById('ann-list-'+site).innerHTML=list.length?list.map(function(a){
+    return '<div class="ann'+(a.urgent?' urgent':'')+'"><b>'+(a.pinned?'📌 ':'')+esc(a.title)+'</b><div>'+esc(a.body)+'</div>'
+    +'<button class="btn o" onclick="delAnn(\''+a.id+'\')">🗑 সরান</button></div>'}).join(''):'কোনো ঘোষণা নেই';});
+  document.getElementById('homeAnn').innerHTML=anns.slice(0,3).map(function(a){return '<div class="ann"><b>'+esc(a.title)+'</b> <span class="mut">('+a.site+')</span></div>'}).join('')||'কোনো ঘোষণা নেই';
+ }catch(e){document.getElementById('homeAnn').textContent='ঘোষণা লোড হয়নি (SQL চালানো বাকি থাকতে পারে)'}
+ try{var rows=await api('site_settings?select=*');SETTINGS={};
+  rows.forEach(function(r){SETTINGS[r.site+'/'+r.key]=r.value});
+  ['ilmpath','smdigital'].forEach(function(site){
+   var f=SETTINGS[site+'/features']||{};
+   FEATURES[site].forEach(function(x){var el=document.getElementById('sw-'+site+'-'+x[0]);if(el)el.classList.toggle('on',f[x[0]]!==false)});
+   var m=SETTINGS[site+'/maintenance']||{};
+   document.getElementById('sw-'+site+'-maintenance').classList.toggle('on',!!m.on);
+   document.getElementById('maint-msg-'+site).value=m.message||'';
+   document.getElementById('notice-'+site).value=(SETTINGS[site+'/notice']||{}).text||'';});
+ }catch(e){}
+ var t=await token();
+ document.getElementById('ownerState').textContent=t?'✅ Owner লগইন পাওয়া গেছে — লেখা/বদল করা যাবে':'⚠️ Owner লগইন নেই — এখন শুধু দেখা যাবে। IlmPath-এ owner লগইন করে প্যানেল খুললে সব বদল সবার সাইটে যাবে।';
+}
+async function upsertSetting(site,key,value){
+ if(!await needOwner())return false;
+ await api('site_settings?on_conflict=site,key',{method:'POST',prefer:'resolution=merge-duplicates',body:{site:site,key:key,value:value,updated_at:new Date().toISOString()}});
+ try{await api('admin_log',{method:'POST',body:{action:'setting:'+site+'/'+key,detail:value}})}catch(e){}
+ return true}
+async function addAnn(site){if(!await needOwner())return;
+ var title=document.getElementById('ann-title-'+site).value.trim();if(!title){alert('শিরোনাম লিখুন');return}
+ try{await api('announcements',{method:'POST',body:{site:site,title:title,
+  body:document.getElementById('ann-body-'+site).value,
+  image_url:document.getElementById('ann-img-'+site).value||null,
+  pinned:document.getElementById('ann-pin-'+site).checked,
+  urgent:document.getElementById('ann-urg-'+site).checked,active:true}});
+  alert('✅ ঘোষণা প্রকাশ হয়েছে — সবার সাইটে দেখাবে');loadAll();
+ }catch(e){alert('❌ হয়নি: '+e.message)}}
+async function delAnn(id){if(!await needOwner())return;if(!confirm('ঘোষণা সরাবেন?'))return;
+ try{await api('announcements?id=eq.'+id,{method:'DELETE'});alert('✅ সরানো হয়েছে');loadAll()}catch(e){alert('❌ '+e.message)}}
+async function toggleFeature(site,key){var f=Object.assign({},SETTINGS[site+'/features']||{});
+ f[key]=f[key]===false?true:false;
+ try{if(await upsertSetting(site,'features',f)){SETTINGS[site+'/features']=f;loadAll()}}catch(e){alert('❌ '+e.message)}}
+async function toggleMaint(site){var m=Object.assign({},SETTINGS[site+'/maintenance']||{});
+ m.on=!m.on;m.message=document.getElementById('maint-msg-'+site).value;
+ try{if(await upsertSetting(site,'maintenance',m)){SETTINGS[site+'/maintenance']=m;loadAll()}}catch(e){alert('❌ '+e.message)}}
+async function saveNotice(site){try{if(await upsertSetting(site,'notice',{text:document.getElementById('notice-'+site).value}))alert('✅ নোটিশ সেভ হয়েছে')}catch(e){alert('❌ '+e.message)}}
+async function checkSites(){
+ try{var r=await fetch('https://ilmpath.smdigital.dpdns.org/courses-data.js');var t=await r.text();
+  var courses=(t.match(/slug:/g)||[]).length;var lessons=(t.match(/youtube\.com\/embed|youtu\.be|videoId/g)||[]).length;
+  document.getElementById('ilmStatus').textContent='🟢 চালু';
+  document.getElementById('ilmCounts').textContent=courses+' কোর্স (লাইভ)';
+ }catch(e){document.getElementById('ilmStatus').textContent='🔴 সমস্যা'}
+ try{await fetch('https://smdigital.dpdns.org/',{mode:'no-cors'});document.getElementById('smStatus').textContent='🟢 চালু'}
+ catch(e){document.getElementById('smStatus').textContent='🔴 সমস্যা'}}
+function saveIncome(){var v=document.getElementById('incomeNote').value.trim();if(!v)return;
+ var a=JSON.parse(localStorage.getItem('admin_income')||'[]');a.unshift(new Date().toLocaleDateString('bn-BD')+': '+v);
+ localStorage.setItem('admin_income',JSON.stringify(a));renderIncome()}
+function renderIncome(){document.getElementById('incomeList').innerHTML=
+ JSON.parse(localStorage.getItem('admin_income')||'[]').map(esc).join('<br>')}
+async function backup(){var data={settings:SETTINGS};
+ try{data.announcements=await api('announcements?select=*')}catch(e){}
+ var b=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+ var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='admin-backup.json';a.click()}
+// PIN lock (local only)
+async function hash(s){var b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));
+ return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,'0')}).join('')}
+async function unlock(){var p=document.getElementById('pin').value;var saved=localStorage.getItem('admin_pin');
+ if(!saved){localStorage.setItem('admin_pin',await hash(p));document.getElementById('lock').style.display='none';return}
+ if(await hash(p)===saved)document.getElementById('lock').style.display='none';
+ else document.getElementById('lockMsg').textContent='❌ ভুল PIN'}
+function setPin(){localStorage.removeItem('admin_pin');document.getElementById('lock').style.display='flex';
+ document.getElementById('lockMsg').textContent='নতুন PIN দিন'}
+if(localStorage.getItem('admin_pin'))document.getElementById('lock').style.display='flex';
+renderIncome();loadAll();checkSites();setInterval(checkSites,10000);
+</script></body></html>
