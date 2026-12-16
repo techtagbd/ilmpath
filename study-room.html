@@ -91,6 +91,7 @@
 
 <div class="panel hidden" id="roomPanel">
 <div class="status" id="roomStatus">অপেক্ষা করা হচ্ছে…</div>
+<div class="row hidden" id="retryRow"><button class="btn" id="retryBtn">🔄 আবার চেষ্টা করো</button></div>
 <div class="videos hidden" id="videoGrid">
 <figure><video id="remoteVideo" autoplay playsinline></video><figcaption id="remoteLabel">বন্ধু</figcaption></figure>
 <figure><video id="localVideo" autoplay playsinline muted></video><figcaption>তুমি</figcaption></figure>
@@ -141,7 +142,15 @@ function nowTime(){try{return new Date().toLocaleTimeString("bn-BD",{hour:"numer
 var CODE_CHARS="ABCDEFGHJKMNPQRSTUVWXYZ23456789";
 function makeCode(){var c="";var a=new Uint32Array(6);(window.crypto||{}).getRandomValues?crypto.getRandomValues(a):a.forEach(function(_,i){a[i]=Math.floor(Math.random()*1e9)});for(var i=0;i<6;i++)c+=CODE_CHARS[a[i]%CODE_CHARS.length];return c}
 function cleanCode(s){return String(s||"").toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,6)}
-var PEER_OPTS={debug:0,config:{iceServers:[{urls:"stun:stun.l.google.com:19302"},{urls:"stun:stun1.l.google.com:19302"}]}};
+var PEER_OPTS={debug:0,config:{iceCandidatePoolSize:10,iceServers:[
+{urls:"stun:stun.l.google.com:19302"},
+{urls:"stun:stun1.l.google.com:19302"},
+{urls:"stun:stun.cloudflare.com:3478"},
+{urls:"turn:openrelay.metered.ca:80",username:"openrelayproject",credential:"openrelayproject"},
+{urls:"turn:openrelay.metered.ca:443",username:"openrelayproject",credential:"openrelayproject"},
+{urls:"turn:openrelay.metered.ca:443?transport=tcp",username:"openrelayproject",credential:"openrelayproject"}
+]}};
+var connOpen=false,helloSent=false,joinAttempt=0,joinTimer=null,heartbeatTimer=null;
 var peer=null,conn=null,call=null,localStream=null,myName="",partnerName="বন্ধু",roomCode="",isHost=false,incomingCall=null,callKind="audio";
 var params=new URLSearchParams(location.search);
 var urlRoom=cleanCode(params.get("room"));
@@ -314,10 +323,34 @@ $("copyBtn").addEventListener("click",function(){
 });
 function setChatEnabled(on){$("chatInput").disabled=!on;$("sendBtn").disabled=!on;$("audioBtn").disabled=!on;$("videoBtn").disabled=!on}
 function onConnOpen(){
+ if(connOpen)return;connOpen=true;
+ if(joinTimer){clearTimeout(joinTimer);joinTimer=null}
+ $("retryRow").classList.add("hidden");
  setChatEnabled(true);
  setRoomStatus("✅ "+partnerName+" যোগ দিয়েছে — চ্যাট ও কল করা যাবে।");
  sysMsg(partnerName+" রুমে যোগ দিয়েছে");
- try{conn.send({type:"hello",name:myName})}catch(e){}
+ if(!helloSent){helloSent=true;try{conn.send({type:"hello",name:myName})}catch(e){}}
+ if(heartbeatTimer)clearInterval(heartbeatTimer);
+ heartbeatTimer=setInterval(function(){if(conn&&connOpen){try{conn.send({type:"ping"})}catch(e){}}},20000);
+}
+function guestRetryOrFail(){
+ if(isHost||connOpen)return;
+ if(joinAttempt<3){
+  setRoomStatus("⏳ সংযোগ হয়নি — আবার চেষ্টা "+(joinAttempt+1)+"/৩…");
+  try{if(conn)conn.close()}catch(e){}
+  conn=null;
+  setTimeout(guestConnect,2000);
+ }else{
+  setRoomStatus("⚠️ সংযোগ হয়নি — বন্ধু রুমে অপেক্ষা করছে কিনা ও দুজনের ইন্টারনেট দেখে আবার চেষ্টা করো।");
+  $("retryRow").classList.remove("hidden");
+ }
+}
+function guestConnect(){
+ joinAttempt++;
+ setRoomStatus("⏳ বন্ধুর সঙ্গে সংযোগ হচ্ছে… (চেষ্টা "+joinAttempt+"/৩)");
+ wireConn(peer.connect("ilmpath-"+roomCode.toLowerCase(),{reliable:true}));
+ if(joinTimer)clearTimeout(joinTimer);
+ joinTimer=setTimeout(function(){if(!connOpen)guestRetryOrFail()},12000);
 }
 function wireConn(c){
  conn=c;
@@ -326,16 +359,27 @@ function wireConn(c){
   if(!data||typeof data!=="object")return;
   if(data.type==="hello"&&data.name){partnerName=String(data.name).slice(0,40);$("remoteLabel").textContent=partnerName;setRoomStatus("✅ "+partnerName+" যোগ দিয়েছে — চ্যাট ও কল করা যাবে।")}
   else if(data.type==="chat"&&typeof data.text==="string")addMsg(data.text.slice(0,1000),"partner",partnerName);
+  else if(data.type==="ping"){/* heartbeat */}
   else if(data.type==="bye")partnerLeft();
  });
- c.on("close",partnerLeft);
- c.on("error",function(){setRoomStatus("⚠️ সংযোগে সমস্যা হয়েছে — আবার চেষ্টা করো।")});
+ c.on("close",function(){if(connOpen)partnerLeft();else if(!isHost)guestRetryOrFail()});
+ c.on("error",function(){
+  if(connOpen)setRoomStatus("⚠️ সংযোগে সমস্যা হয়েছে — আবার চেষ্টা করো।");
+  else if(!isHost)guestRetryOrFail();
+  else setRoomStatus("⚠️ বন্ধুর সংযোগে সমস্যা — সে আবার চেষ্টা করলে এখানেই যোগ দেবে।");
+ });
+ c.on("iceStateChanged",function(state){
+  if(state==="failed"||state==="disconnected"){
+   if(!connOpen&&!isHost)guestRetryOrFail();
+   else if(!connOpen&&isHost)setRoomStatus("⚠️ বন্ধুর সংযোগ আটকে গেছে — সে আবার চেষ্টা করলে এখানেই যোগ দেবে।");
+  }
+ });
 }
 function partnerLeft(){
  if(!conn&&!call)return;
  setChatEnabled(false);endCall(true);
  setRoomStatus("বন্ধু রুম ছেড়ে গেছে। নতুন invite পাঠিয়ে আবার ডাকতে পারো।");
- sysMsg("বন্ধু রুম ছেড়ে গেছে");conn=null;
+ sysMsg("বন্ধু রুম ছেড়ে গেছে");conn=null;connOpen=false;helloSent=false;if(heartbeatTimer){clearInterval(heartbeatTimer);heartbeatTimer=null}
 }
 function peerError(err){
  var t=err&&err.type;
@@ -350,14 +394,17 @@ function startPeer(id,onOpen){
  peer=id?new Peer(id,PEER_OPTS):new Peer(PEER_OPTS);
  peer.on("open",onOpen);
  peer.on("error",peerError);
- peer.on("connection",function(c){if(conn){try{c.close()}catch(e){}return}wireConn(c)});
+ peer.on("connection",function(c){if(conn&&connOpen){try{c.close()}catch(e){}return}if(conn){try{conn.close()}catch(e){}}connOpen=false;helloSent=false;wireConn(c)});
  peer.on("call",function(c){
   if(call){try{c.close()}catch(e){}return}
   incomingCall=c;callKind=(c.metadata&&c.metadata.kind)||"audio";
   $("callModalText").textContent=partnerName+" "+(callKind==="video"?"ভিডিও":"অডিও")+" কল করছে…";
   $("callModal").classList.add("open");
  });
- peer.on("disconnected",function(){try{peer.reconnect()}catch(e){}});
+ peer.on("disconnected",function(){
+  setRoomStatus("⚠️ সংযোগ সার্ভার থেকে বিচ্ছিন্ন — আবার যুক্ত হওয়ার চেষ্টা চলছে…");
+  try{peer.reconnect()}catch(e){}
+ });
 }
 function createRoom(code){
  getName();roomCode=code||makeCode();isHost=true;
@@ -374,13 +421,19 @@ function joinRoom(code){
  if(roomCode.length!==6){setStatus("⚠️ ৬ অক্ষরের রুম code দাও।");return}
  $("createBtn").disabled=true;$("joinBtn").disabled=true;
  setStatus("রুমে যোগ দেওয়া হচ্ছে…");
+ joinAttempt=0;connOpen=false;helloSent=false;
  startPeer(null,function(){
-  showRoom();setRoomStatus("⏳ বন্ধুর সঙ্গে সংযোগ হচ্ছে…");
-  wireConn(peer.connect("ilmpath-"+roomCode.toLowerCase(),{reliable:true}));
+  showRoom();guestConnect();
  });
 }
 $("createBtn").addEventListener("click",function(){createRoom()});
 $("joinBtn").addEventListener("click",function(){joinRoom($("codeInput").value)});
+$("retryBtn").addEventListener("click",function(){
+ $("retryRow").classList.add("hidden");
+ try{if(peer)peer.destroy()}catch(e){}
+ peer=null;conn=null;connOpen=false;helloSent=false;
+ joinRoom(roomCode);
+});
 function sendChat(){
  var text=$("chatInput").value.trim();if(!text||!conn)return;
  try{conn.send({type:"chat",text:text})}catch(e){sysMsg("মেসেজ পাঠানো যায়নি — সংযোগ দেখো");return}
@@ -401,7 +454,7 @@ function wireCall(c){
  call=c;
  c.on("stream",function(remote){$("remoteVideo").srcObject=remote;setRoomStatus("📞 "+partnerName+"-এর সঙ্গে কল চলছে")});
  c.on("close",function(){endCall(true);sysMsg("কল শেষ হয়েছে")});
- c.on("error",function(){endCall(true);setRoomStatus("⚠️ কল সংযোগ হয়নি — নেটওয়ার্কের কারণে হতে পারে, চ্যাটে আলোচনা চালাও।")});
+ c.on("error",function(){endCall(true);setRoomStatus("⚠️ কল সংযোগ হয়নি — আবার কল বাটনে চাপ দাও; না হলে চ্যাটে আলোচনা চালাও।")});
 }
 function startCall(kind){
  if(!conn||!peer)return;callKind=kind;
