@@ -4,7 +4,7 @@
 // (47 courses/64 MCQ) because background refresh was not kept alive with
 // waitUntil and cache keys kept query strings. Pages and data files are now
 // network-first when online; cache is only the offline fallback.
-const CACHE_VERSION = 'ilmpath-v10'; // v10 (2026-12-16, Stream D): a11y/print CSS + manifest shortcuts; network-first unchanged
+const CACHE_VERSION = 'ilmpath-v11'; // v11 (2026-12-16): Study Partner room page; network-first unchanged
 const CORE = [
   './',
   './index.html',
@@ -39,6 +39,7 @@ const CORE = [
   './certificate.html',
   './hand-note.html',
   './study-tools.html',
+  './study-room.html',
   './mahfil.html',
   './course.html',
   './owner-popup.js',

@@ -1,0 +1,460 @@
+<!DOCTYPE html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Study Partner | IlmPath ইলমপাথ</title><meta name="description" content="বন্ধুকে invite করে আলোচনার চ্যাট ও অডিও/ভিডিও কলে একসাথে পড়াশোনা — invite-only, random নয়।">
+<link rel="canonical" href="https://ilmpath.smdigital.dpdns.org/study-room.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="IlmPath ইলমপাথ"><meta property="og:locale" content="bn_BD"><meta property="og:title" content="Study Partner | IlmPath ইলমপাথ"><meta property="og:description" content="বন্ধুকে invite করে চ্যাট ও অডিও/ভিডিও কলে একসাথে পড়ো।"><meta property="og:url" content="https://ilmpath.smdigital.dpdns.org/study-room.html"><meta property="og:image" content="https://ilmpath.smdigital.dpdns.org/og.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><meta name="theme-color" content="#1663ff"><style>
+.panel{background:#fff;border-radius:16px;padding:18px;box-shadow:0 4px 14px #1663ff14;margin-bottom:16px;line-height:1.8}
+.panel label{display:block;font-weight:700;font-size:14px;margin:10px 0 6px}
+.panel input[type=text]{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;font-size:16px;font-family:inherit;background:#fff}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.row .btn{flex:1;text-align:center;min-width:120px}
+.btn.danger{background:var(--bad)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.status{background:var(--bg);border-radius:12px;padding:10px 14px;font-weight:700;font-size:14px;margin-bottom:12px}
+.code{font-size:26px;font-weight:800;letter-spacing:4px;color:var(--blue);text-align:center;background:var(--bg);border-radius:12px;padding:10px;margin:10px 0}
+#chatBox{height:300px;overflow-y:auto;background:var(--bg);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.msg{max-width:82%;padding:8px 12px;border-radius:14px;font-size:14px;line-height:1.6;word-break:break-word}
+.msg.me{align-self:flex-end;background:var(--blue);color:#fff;border-bottom-right-radius:4px}
+.msg.partner{align-self:flex-start;background:#fff;border-bottom-left-radius:4px}
+.msg.sys{align-self:center;background:transparent;color:var(--mut);font-size:12px;font-weight:700;text-align:center}
+.msg small{display:block;font-size:11px;opacity:.75;margin-top:2px}
+.chatrow{display:flex;gap:8px;margin-top:10px}
+.chatrow input{flex:1;padding:12px 14px;border:1.5px solid var(--line);border-radius:999px;font-size:16px;font-family:inherit;min-width:0}
+.videos{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.videos figure{background:#12233f;border-radius:14px;overflow:hidden;position:relative;aspect-ratio:4/3}
+.videos video{width:100%;height:100%;object-fit:cover;display:block}
+.videos figcaption{position:absolute;left:8px;bottom:8px;background:#12233fcc;color:#fff;font-size:11px;font-weight:700;padding:3px 9px;border-radius:99px}
+.note{color:var(--mut);font-size:13px;line-height:1.7}
+.hidden{display:none!important}
+.member{display:flex;align-items:center;gap:12px;padding:12px 4px;border-bottom:1px solid var(--line)}
+.member:last-child{border-bottom:none}
+.avatar{width:44px;height:44px;border-radius:50%;background:var(--blue);color:#fff;font-weight:800;font-size:18px;display:flex;align-items:center;justify-content:center;flex:none;overflow:hidden}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.member .info{flex:1;min-width:0}
+.member .nm{font-weight:700;font-size:15px;word-break:break-word}
+.member .meta{color:var(--mut);font-size:12px}
+.member .btn{flex:none;padding:10px 14px}
+.inviteCard{background:var(--bg);border:1.5px solid var(--blue);border-radius:14px;padding:14px;margin-bottom:10px;line-height:1.7}
+</style></head><body>
+<header><a class="logo" href="index.html">IlmPath <small>ইলমপাথ</small></a><nav class="top"><a href="courses.html">কোর্স</a><a href="practice.html">প্র্যাকটিস</a><a href="exam.html">পরীক্ষা</a><a href="resources.html">রিসোর্স</a><a href="dashboard.html">ড্যাশবোর্ড</a><a class="keep btn" href="login.html">লগইন</a></nav></header>
+<main class="wrap">
+<h2 class="sec" style="margin-top:6px">👥 Study Partner</h2>
+<p class="note" style="margin-bottom:12px">সাইটের ভিতর থেকেই অ্যাকাউন্ট করা শিক্ষার্থীদের তালিকা থেকে invite করো — আলোচনার চ্যাট ও অডিও/ভিডিও কলে একসাথে পড়ো। এটি <b>invite-only</b> — random অপরিচিত কেউ আসবে না, শুধু যাকে তুমি invite করবে সে-ই ঢুকতে পারবে। কোনো রেকর্ডিং হয় না; কথা সরাসরি দুই ফোনের মধ্যে যায়।</p>
+
+<div class="panel hidden" id="loginPanel">
+<h3 style="font-size:16px">🔐 আগে লগইন করো</h3>
+<p class="note">শিক্ষার্থীদের তালিকা দেখতে, invite পাঠাতে আর invite পেতে অ্যাকাউন্টে লগইন লাগবে। তালিকায় শুধু নাম ও আইডি দেখা যায়, ইমেইল নয়।</p>
+<div class="row"><button class="btn" id="loginBtn">লগইন / অ্যাকাউন্ট খুলো</button></div>
+</div>
+
+<div class="panel hidden" id="incomingPanel">
+<h3 style="font-size:16px">📩 তোমার জন্য invite</h3>
+<div id="incomingList"></div>
+</div>
+
+<div class="panel hidden" id="directoryPanel">
+<h3 style="font-size:16px">👥 শিক্ষার্থীদের তালিকা</h3>
+<p class="note">যাকে চাও তাকে invite করো — সে গ্রহণ করলেই তোমার রুমে যোগ দেবে। তালিকায় শুধু নাম ও আইডি দেখা যায়, ইমেইল নয়।</p>
+<label for="memberSearch">নাম দিয়ে খুঁজো</label>
+<input type="text" id="memberSearch" maxlength="40" placeholder="শিক্ষার্থীর নাম লিখো…" autocomplete="off">
+<div class="status" id="directoryStatus" style="margin-top:12px">তালিকা লোড হচ্ছে…</div>
+<div id="memberList"></div>
+<div class="row"><button class="btn ghost" id="refreshMembersBtn">🔄 তালিকা আবার দেখো</button></div>
+</div>
+
+<div class="panel" id="setupPanel">
+<div class="status" id="statusBox">রুম তৈরি করো অথবা বন্ধুর দেওয়া code দিয়ে যোগ দাও।</div>
+<label for="nameInput">তোমার নাম</label>
+<input type="text" id="nameInput" maxlength="40" placeholder="যেমন: আব্দুল্লাহ" autocomplete="name">
+<div class="row">
+<button class="btn" id="createBtn">➕ রুম তৈরি করো</button>
+</div>
+<label for="codeInput">বন্ধুর রুম code (থাকলে)</label>
+<input type="text" id="codeInput" maxlength="6" placeholder="যেমন: K7P2QX" style="text-transform:uppercase;letter-spacing:3px" autocomplete="off">
+<div class="row">
+<button class="btn ghost" id="joinBtn">রুমে যোগ দাও</button>
+</div>
+</div>
+
+<div class="panel hidden" id="invitePanel">
+<h3 style="font-size:16px">📩 বন্ধুকে invite করো</h3>
+<div class="status hidden" id="sentInviteStatus"></div>
+<div class="row hidden" id="cancelInviteRow"><button class="btn danger" id="cancelInviteBtn">invite বাতিল করো</button></div>
+<div class="code" id="roomCodeText">------</div>
+<p class="note">অথবা এই code / নিচের link বন্ধুকে পাঠাও। বন্ধু link খুলে নাম লিখলেই তোমার রুমে যোগ দেবে। Link অপরিচিত কাউকে দিও না।</p>
+<div class="row">
+<button class="btn" id="copyBtn">🔗 Invite link কপি</button>
+<a class="btn ghost" id="waShare" target="_blank" rel="noopener">WhatsApp-এ পাঠাও</a>
+<a class="btn ghost" id="tgShare" target="_blank" rel="noopener">Telegram-এ পাঠাও</a>
+</div>
+</div>
+
+<div class="panel hidden" id="roomPanel">
+<div class="status" id="roomStatus">অপেক্ষা করা হচ্ছে…</div>
+<div class="videos hidden" id="videoGrid">
+<figure><video id="remoteVideo" autoplay playsinline></video><figcaption id="remoteLabel">বন্ধু</figcaption></figure>
+<figure><video id="localVideo" autoplay playsinline muted></video><figcaption>তুমি</figcaption></figure>
+</div>
+<div class="row" id="callRow">
+<button class="btn" id="audioBtn" disabled>🎧 অডিও কল</button>
+<button class="btn" id="videoBtn" disabled>📹 ভিডিও কল</button>
+</div>
+<div class="row hidden" id="inCallRow">
+<button class="btn ghost" id="muteBtn">🔇 মাইক বন্ধ</button>
+<button class="btn ghost" id="camBtn">📷 ক্যামেরা বন্ধ</button>
+<button class="btn danger" id="endCallBtn">📴 কল শেষ</button>
+</div>
+<h3 style="font-size:16px;margin:16px 0 8px">💬 আলোচনার চ্যাট</h3>
+<div id="chatBox" aria-live="polite"></div>
+<div class="chatrow">
+<input type="text" id="chatInput" maxlength="1000" placeholder="মেসেজ লিখো…" disabled>
+<button class="btn" id="sendBtn" disabled>পাঠাও</button>
+</div>
+<div class="row">
+<button class="btn danger" id="leaveBtn">🚪 রুম ছাড়ো</button>
+</div>
+<p class="note" style="margin-top:10px">সৎ নোট: কিছু নেটওয়ার্কে (NAT) কল নাও লাগতে পারে — তখন চ্যাটে আলোচনা চালিয়ে যাও। ক্যামেরা/মাইক শুধু তুমি কল বাটনে চাপ দিলে বা কল গ্রহণ করলেই চালু হয়।</p>
+</div>
+
+<div class="modal" id="callModal" role="dialog" aria-modal="true" aria-labelledby="callModalTitle">
+<div class="box">
+<h3 id="callModalTitle">📞 কল আসছে</h3>
+<p id="callModalText">বন্ধু কল করছে…</p>
+<div class="row">
+<button class="btn" id="acceptBtn">✅ গ্রহণ করো</button>
+<button class="btn danger" id="declineBtn">❌ না</button>
+</div>
+</div>
+</div>
+</main>
+<footer><b style="color:var(--blue)">IlmPath ইলমপাথ</b> — জ্ঞানের পথে, সাফল্যের সাথে।<br><a href="courses.html">কোর্স</a> · <a href="practice.html">প্র্যাকটিস</a> · <a href="privacy.html">গোপনীয়তা নীতি</a> · <a href="terms.html">শর্তাবলি</a><br>© ২০২৬ IlmPath<br>স্বত্বাধিকারী ও প্রতিষ্ঠাতা: <b>সাইদী আহমেদ</b></footer>
+<nav class="bottomnav"><a href="index.html"><b>🏠</b>হোম</a><a href="courses.html"><b>🎓</b>কোর্স</a><a href="practice.html"><b>✍️</b>প্র্যাকটিস</a><a href="dashboard.html"><b>📊</b>ড্যাশবোর্ড</a><a href="login.html"><b>👤</b>প্রোফাইল</a></nav>
+<script src="config.js"></script><script src="auth.js"></script>
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script>
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id)};
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function nowTime(){try{return new Date().toLocaleTimeString("bn-BD",{hour:"numeric",minute:"2-digit"})}catch(e){return ""}}
+// বিভ্রান্তিকর অক্ষর (0/O, 1/I/L) বাদ — মুখে বলা/টাইপ করা সহজ
+var CODE_CHARS="ABCDEFGHJKMNPQRSTUVWXYZ23456789";
+function makeCode(){var c="";var a=new Uint32Array(6);(window.crypto||{}).getRandomValues?crypto.getRandomValues(a):a.forEach(function(_,i){a[i]=Math.floor(Math.random()*1e9)});for(var i=0;i<6;i++)c+=CODE_CHARS[a[i]%CODE_CHARS.length];return c}
+function cleanCode(s){return String(s||"").toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,6)}
+var PEER_OPTS={debug:0,config:{iceServers:[{urls:"stun:stun.l.google.com:19302"},{urls:"stun:stun1.l.google.com:19302"}]}};
+var peer=null,conn=null,call=null,localStream=null,myName="",partnerName="বন্ধু",roomCode="",isHost=false,incomingCall=null,callKind="audio";
+var params=new URLSearchParams(location.search);
+var urlRoom=cleanCode(params.get("room"));
+if(urlRoom)$("codeInput").value=urlRoom;
+// ---- সাইটের ভিতরে মেম্বার তালিকা + invite (Study Partner v2) -------------
+// তালিকা আসে Supabase public_profiles view থেকে (শুধু নাম/আইডি, ইমেইল
+// নয়); invite যায় study_invites টেবিলে, RLS দিয়ে সুরক্ষিত। টেবিল/view
+// এখনো তৈরি না থাকলে সৎভাবে "চালু হচ্ছে" দেখায়, ভুয়া সফল নয়।
+var me=null,sb=null,members=[],sentInvite=null,pollTimer=null,inviteBusy=false;
+function shortId(id){id=String(id||"");return id.length>6?id.slice(-6):id}
+function memberName(m){return (m&&m.name&&String(m.name).trim())||"শিক্ষার্থী"}
+function inviteErrorText(err){
+ var m=String((err&&err.message)||err||"");
+ if(/public_profiles|study_invites|relation|does not exist|schema cache/i.test(m))
+  return "invite সিস্টেম চালু হচ্ছে — একটু পরে আবার চেষ্টা করো।";
+ if(/JWT|auth|permission|row-level/i.test(m))
+  return "লগইনের মেয়াদ শেষ হতে পারে — আবার লগইন করে চেষ্টা করো।";
+ return "সমস্যা হয়েছে — ইন্টারনেট দেখে আবার চেষ্টা করো।";
+}
+function renderMembers(){
+ var q=$("memberSearch").value.trim().toLowerCase();
+ var list=members.filter(function(m){return !q||memberName(m).toLowerCase().indexOf(q)>-1});
+ if(!members.length){$("memberList").innerHTML="";$("directoryStatus").textContent="এখনো অন্য কোনো শিক্ষার্থীর অ্যাকাউন্ট তালিকায় নেই। বন্ধুকে IlmPath-এ অ্যাকাউন্ট খুলে একবার লগইন করতে বলো, তাহলেই সে এখানে দেখাবে।";return}
+ $("directoryStatus").textContent=list.length?("মোট "+members.length+" জন শিক্ষার্থী — যাকে চাও invite করো।"):"এই নামে কাউকে পাওয়া যায়নি।";
+ $("memberList").innerHTML=list.map(function(m){
+  var nm=memberName(m);
+  var av=m.avatar_url?'<img src="'+esc(m.avatar_url)+'" alt="">':esc(nm.charAt(0));
+  var meta="আইডি: …"+esc(shortId(m.id))+(m.class_year?" · আলিম "+esc(m.class_year):"");
+  return '<div class="member"><div class="avatar">'+av+'</div><div class="info"><div class="nm">'+esc(nm)+'</div><div class="meta">'+meta+'</div></div><button class="btn" data-invite="'+esc(m.id)+'"'+(inviteBusy||sentInvite?" disabled":"")+'>👥 Invite করো</button></div>';
+ }).join("");
+ Array.prototype.forEach.call($("memberList").querySelectorAll("[data-invite]"),function(btn){
+  btn.addEventListener("click",function(){sendInvite(btn.getAttribute("data-invite"))});
+ });
+}
+function loadMembers(){
+ if(!sb)return;
+ $("directoryStatus").textContent="তালিকা লোড হচ্ছে…";
+ sb.from("public_profiles").select("id,name,avatar_url,class_year,created_at")
+  .neq("id",me.id).order("created_at",{ascending:true}).limit(200)
+  .then(function(res){
+   if(res.error){$("memberList").innerHTML="";$("directoryStatus").textContent="⚠️ "+inviteErrorText(res.error);return}
+   members=res.data||[];renderMembers();
+  }).catch(function(e){$("directoryStatus").textContent="⚠️ "+inviteErrorText(e)});
+}
+function showSentInvite(text,canCancel){
+ var box=$("sentInviteStatus");box.textContent=text;box.classList.remove("hidden");
+ $("cancelInviteRow").classList.toggle("hidden",!canCancel);
+}
+function sendInvite(toId){
+ if(!me||!sb||inviteBusy||sentInvite)return;
+ var target=members.filter(function(m){return m.id===toId})[0];
+ if(!target)return;
+ inviteBusy=true;renderMembers();
+ getName();var code=makeCode();
+ sb.from("study_invites").insert({from_id:me.id,from_name:myName,to_id:toId,room_code:code})
+  .select("id").single()
+  .then(function(res){
+   inviteBusy=false;
+   if(res.error){setStatus("⚠️ invite পাঠানো যায়নি — "+inviteErrorText(res.error));renderMembers();return}
+   sentInvite={id:res.data.id,toName:memberName(target),roomCode:code};
+   createRoom(code);
+   showSentInvite("📩 "+sentInvite.toName+"-কে invite পাঠানো হয়েছে, অপেক্ষা করো — সে গ্রহণ করলেই এই রুমে যোগ দেবে।",true);
+   renderMembers();
+  }).catch(function(e){inviteBusy=false;setStatus("⚠️ invite পাঠানো যায়নি — "+inviteErrorText(e));renderMembers()});
+}
+$("cancelInviteBtn").addEventListener("click",function(){
+ if(!sentInvite||!sb)return;
+ var inv=sentInvite;
+ sb.from("study_invites").update({status:"cancelled"}).eq("id",inv.id)
+  .then(function(res){
+   if(res.error){showSentInvite("⚠️ invite বাতিল করা যায়নি — "+inviteErrorText(res.error),true);return}
+   sentInvite=null;showSentInvite("invite বাতিল করা হয়েছে। চাইলে অন্য কাউকে invite করো।",false);renderMembers();
+  }).catch(function(e){showSentInvite("⚠️ invite বাতিল করা যায়নি — "+inviteErrorText(e),true)});
+});
+function renderIncoming(invites){
+ var panel=$("incomingPanel");
+ if(!invites.length){panel.classList.add("hidden");$("incomingList").innerHTML="";return}
+ panel.classList.remove("hidden");
+ $("incomingList").innerHTML=invites.map(function(inv){
+  var nm=(inv.from_name&&String(inv.from_name).trim())||"একজন শিক্ষার্থী";
+  return '<div class="inviteCard"><b>'+esc(nm)+'</b> তোমাকে Study Partner হতে invite করেছে — চ্যাট ও কলে একসাথে পড়তে।<div class="row"><button class="btn" data-accept="'+esc(inv.id)+'" data-code="'+esc(inv.room_code)+'" data-name="'+esc(nm)+'">✅ গ্রহণ করে যোগ দাও</button><button class="btn danger" data-decline="'+esc(inv.id)+'">❌ না</button></div></div>';
+ }).join("");
+ Array.prototype.forEach.call($("incomingList").querySelectorAll("[data-accept]"),function(btn){
+  btn.addEventListener("click",function(){respondInvite(btn.getAttribute("data-accept"),"accepted",btn.getAttribute("data-code"),btn.getAttribute("data-name"))});
+ });
+ Array.prototype.forEach.call($("incomingList").querySelectorAll("[data-decline]"),function(btn){
+  btn.addEventListener("click",function(){respondInvite(btn.getAttribute("data-decline"),"declined",null,null)});
+ });
+}
+function respondInvite(id,status,code,fromName){
+ if(!sb)return;
+ sb.from("study_invites").update({status:status}).eq("id",id)
+  .then(function(res){
+   if(res.error){setStatus("⚠️ উত্তর পাঠানো যায়নি — "+inviteErrorText(res.error));return}
+   pollInvites();
+   if(status==="accepted"&&code){partnerName=fromName||partnerName;joinRoom(code)}
+  }).catch(function(e){setStatus("⚠️ উত্তর পাঠানো যায়নি — "+inviteErrorText(e))});
+}
+function pollInvites(){
+ if(!me||!sb)return;
+ sb.from("study_invites").select("id,from_id,from_name,room_code,created_at")
+  .eq("to_id",me.id).eq("status","pending").order("created_at",{ascending:false}).limit(10)
+  .then(function(res){if(!res.error)renderIncoming(res.data||[])})
+  .catch(function(){});
+ if(sentInvite){
+  sb.from("study_invites").select("status").eq("id",sentInvite.id).single()
+   .then(function(res){
+    if(res.error||!res.data||!sentInvite)return;
+    if(res.data.status==="accepted")showSentInvite("✅ "+sentInvite.toName+" invite গ্রহণ করেছে — যোগ দিচ্ছে…",false);
+    else if(res.data.status==="declined"){showSentInvite("😔 "+sentInvite.toName+" invite গ্রহণ করেনি। চাইলে অন্য কাউকে invite করো।",false);sentInvite=null;renderMembers()}
+    else if(res.data.status==="cancelled"){sentInvite=null;renderMembers()}
+   }).catch(function(){});
+ }
+}
+function startDirectory(user){
+ me=user;
+ if(!$("nameInput").value)$("nameInput").value=user.fullName||user.firstName||"";
+ $("loginPanel").classList.add("hidden");
+ $("directoryPanel").classList.remove("hidden");
+ IlmAuth.ensureProfile().catch(function(){}).then(function(){
+  return IlmAuth.getSupabase();
+ }).then(function(client){
+  sb=client;
+  if(!sb){$("directoryStatus").textContent="⚠️ invite সিস্টেম চালু হচ্ছে — একটু পরে আবার চেষ্টা করো।";return}
+  loadMembers();pollInvites();
+  if(pollTimer)clearInterval(pollTimer);
+  pollTimer=setInterval(pollInvites,5000);
+ }).catch(function(e){$("directoryStatus").textContent="⚠️ "+inviteErrorText(e)});
+}
+$("loginBtn").addEventListener("click",function(){if(window.IlmAuth)IlmAuth.signIn()});
+$("memberSearch").addEventListener("input",renderMembers);
+$("refreshMembersBtn").addEventListener("click",loadMembers);
+try{
+ if(window.IlmAuth&&IlmAuth.init){
+  IlmAuth.init().then(function(r){
+   if(r&&r.user)startDirectory(r.user);
+   else $("loginPanel").classList.remove("hidden");
+  }).catch(function(){$("loginPanel").classList.remove("hidden")});
+  if(IlmAuth.onAuthChange)IlmAuth.onAuthChange(function(u){
+   if(u&&(!me||me.id!==u.id))startDirectory(u);
+  });
+ }else $("loginPanel").classList.remove("hidden");
+}catch(e){$("loginPanel").classList.remove("hidden")}
+function setStatus(t){$("statusBox").textContent=t}
+function setRoomStatus(t){$("roomStatus").textContent=t}
+function sysMsg(t){addMsg(t,"sys","")}
+function addMsg(text,who,whoName){
+ var d=document.createElement("div");d.className="msg "+who;
+ if(who==="sys"){d.textContent=text}
+ else{d.innerHTML=esc(text)+"<small>"+esc(whoName||"")+" · "+esc(nowTime())+"</small>"}
+ $("chatBox").appendChild(d);$("chatBox").scrollTop=$("chatBox").scrollHeight;
+}
+function getName(){myName=$("nameInput").value.trim().slice(0,40)||"শিক্ষার্থী";return myName}
+function showRoom(){
+ $("setupPanel").classList.add("hidden");$("roomPanel").classList.remove("hidden");
+ if(isHost)$("invitePanel").classList.remove("hidden");
+}
+function inviteLink(){return "https://ilmpath.smdigital.dpdns.org/study-room.html?room="+roomCode}
+function setupInvite(){
+ $("roomCodeText").textContent=roomCode;
+ var text="IlmPath Study Partner রুমে যোগ দাও — একসাথে পড়াশোনা, চ্যাট ও কল: "+inviteLink();
+ $("waShare").href="https://wa.me/?text="+encodeURIComponent(text);
+ $("tgShare").href="https://t.me/share/url?url="+encodeURIComponent(inviteLink())+"&text="+encodeURIComponent("IlmPath Study Partner রুমে যোগ দাও — একসাথে পড়াশোনা, চ্যাট ও কল");
+}
+$("copyBtn").addEventListener("click",function(){
+ var link=inviteLink();
+ function done(){$("copyBtn").textContent="✅ কপি হয়েছে";setTimeout(function(){$("copyBtn").textContent="🔗 Invite link কপি"},2000)}
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(link).then(done).catch(function(){prompt("Link কপি করো:",link)});
+ else prompt("Link কপি করো:",link);
+});
+function setChatEnabled(on){$("chatInput").disabled=!on;$("sendBtn").disabled=!on;$("audioBtn").disabled=!on;$("videoBtn").disabled=!on}
+function onConnOpen(){
+ setChatEnabled(true);
+ setRoomStatus("✅ "+partnerName+" যোগ দিয়েছে — চ্যাট ও কল করা যাবে।");
+ sysMsg(partnerName+" রুমে যোগ দিয়েছে");
+ try{conn.send({type:"hello",name:myName})}catch(e){}
+}
+function wireConn(c){
+ conn=c;
+ c.on("open",onConnOpen);
+ c.on("data",function(data){
+  if(!data||typeof data!=="object")return;
+  if(data.type==="hello"&&data.name){partnerName=String(data.name).slice(0,40);$("remoteLabel").textContent=partnerName;setRoomStatus("✅ "+partnerName+" যোগ দিয়েছে — চ্যাট ও কল করা যাবে।")}
+  else if(data.type==="chat"&&typeof data.text==="string")addMsg(data.text.slice(0,1000),"partner",partnerName);
+  else if(data.type==="bye")partnerLeft();
+ });
+ c.on("close",partnerLeft);
+ c.on("error",function(){setRoomStatus("⚠️ সংযোগে সমস্যা হয়েছে — আবার চেষ্টা করো।")});
+}
+function partnerLeft(){
+ if(!conn&&!call)return;
+ setChatEnabled(false);endCall(true);
+ setRoomStatus("বন্ধু রুম ছেড়ে গেছে। নতুন invite পাঠিয়ে আবার ডাকতে পারো।");
+ sysMsg("বন্ধু রুম ছেড়ে গেছে");conn=null;
+}
+function peerError(err){
+ var t=err&&err.type;
+ if(t==="unavailable-id")setStatus("⚠️ এই code অন্য কেউ ব্যবহার করছে — আবার রুম তৈরি করো।");
+ else if(t==="peer-unavailable")setStatus("⚠️ এই code-এর রুম পাওয়া যায়নি — বন্ধু রুম তৈরি করে অপেক্ষা করছে কিনা জেনে আবার চেষ্টা করো।");
+ else if(t==="network"||t==="server-error"||t==="socket-error"||t==="socket-closed")setStatus("⚠️ সংযোগ সার্ভারে পৌঁছানো যাচ্ছে না — ইন্টারনেট দেখে আবার চেষ্টা করো।");
+ else setStatus("⚠️ সমস্যা হয়েছে ("+(t||"অজানা")+") — আবার চেষ্টা করো।");
+ $("createBtn").disabled=false;$("joinBtn").disabled=false;
+}
+function startPeer(id,onOpen){
+ if(typeof Peer==="undefined"){setStatus("⚠️ কল সিস্টেম লোড হয়নি — ইন্টারনেট দেখে পেজ আবার খুলো।");return}
+ peer=id?new Peer(id,PEER_OPTS):new Peer(PEER_OPTS);
+ peer.on("open",onOpen);
+ peer.on("error",peerError);
+ peer.on("connection",function(c){if(conn){try{c.close()}catch(e){}return}wireConn(c)});
+ peer.on("call",function(c){
+  if(call){try{c.close()}catch(e){}return}
+  incomingCall=c;callKind=(c.metadata&&c.metadata.kind)||"audio";
+  $("callModalText").textContent=partnerName+" "+(callKind==="video"?"ভিডিও":"অডিও")+" কল করছে…";
+  $("callModal").classList.add("open");
+ });
+ peer.on("disconnected",function(){try{peer.reconnect()}catch(e){}});
+}
+function createRoom(code){
+ getName();roomCode=code||makeCode();isHost=true;
+ $("createBtn").disabled=true;$("joinBtn").disabled=true;
+ setStatus("রুম তৈরি হচ্ছে…");
+ startPeer("ilmpath-"+roomCode.toLowerCase(),function(){
+  setupInvite();showRoom();
+  setRoomStatus("⏳ বন্ধুর অপেক্ষায় — invite গ্রহণ করলে বা link খুললে সে এখানে যোগ দেবে।");
+  sysMsg("রুম তৈরি হয়েছে · code: "+roomCode);
+ });
+}
+function joinRoom(code){
+ getName();roomCode=cleanCode(code);isHost=false;
+ if(roomCode.length!==6){setStatus("⚠️ ৬ অক্ষরের রুম code দাও।");return}
+ $("createBtn").disabled=true;$("joinBtn").disabled=true;
+ setStatus("রুমে যোগ দেওয়া হচ্ছে…");
+ startPeer(null,function(){
+  showRoom();setRoomStatus("⏳ বন্ধুর সঙ্গে সংযোগ হচ্ছে…");
+  wireConn(peer.connect("ilmpath-"+roomCode.toLowerCase(),{reliable:true}));
+ });
+}
+$("createBtn").addEventListener("click",function(){createRoom()});
+$("joinBtn").addEventListener("click",function(){joinRoom($("codeInput").value)});
+function sendChat(){
+ var text=$("chatInput").value.trim();if(!text||!conn)return;
+ try{conn.send({type:"chat",text:text})}catch(e){sysMsg("মেসেজ পাঠানো যায়নি — সংযোগ দেখো");return}
+ addMsg(text,"me",myName);$("chatInput").value="";
+}
+$("sendBtn").addEventListener("click",sendChat);
+$("chatInput").addEventListener("keydown",function(e){if(e.key==="Enter")sendChat()});
+function getMedia(kind){
+ var constraints={audio:true,video:kind==="video"?{facingMode:"user"}:false};
+ return navigator.mediaDevices.getUserMedia(constraints);
+}
+function showCallUI(on){
+ $("videoGrid").classList.toggle("hidden",!on);
+ $("callRow").classList.toggle("hidden",on);
+ $("inCallRow").classList.toggle("hidden",!on);
+}
+function wireCall(c){
+ call=c;
+ c.on("stream",function(remote){$("remoteVideo").srcObject=remote;setRoomStatus("📞 "+partnerName+"-এর সঙ্গে কল চলছে")});
+ c.on("close",function(){endCall(true);sysMsg("কল শেষ হয়েছে")});
+ c.on("error",function(){endCall(true);setRoomStatus("⚠️ কল সংযোগ হয়নি — নেটওয়ার্কের কারণে হতে পারে, চ্যাটে আলোচনা চালাও।")});
+}
+function startCall(kind){
+ if(!conn||!peer)return;callKind=kind;
+ getMedia(kind).then(function(stream){
+  localStream=stream;$("localVideo").srcObject=stream;showCallUI(true);
+  $("camBtn").style.display=kind==="video"?"":"none";
+  setRoomStatus("📞 কল করা হচ্ছে…");
+  wireCall(peer.call(conn.peer,stream,{metadata:{kind:kind}}));
+ }).catch(function(){setRoomStatus("⚠️ ক্যামেরা/মাইকের অনুমতি পাওয়া যায়নি — ব্রাউজারের অনুমতি দেখো।")});
+}
+$("audioBtn").addEventListener("click",function(){startCall("audio")});
+$("videoBtn").addEventListener("click",function(){startCall("video")});
+$("acceptBtn").addEventListener("click",function(){
+ $("callModal").classList.remove("open");if(!incomingCall)return;
+ getMedia(callKind).then(function(stream){
+  localStream=stream;$("localVideo").srcObject=stream;showCallUI(true);
+  $("camBtn").style.display=callKind==="video"?"":"none";
+  incomingCall.answer(stream);wireCall(incomingCall);incomingCall=null;
+ }).catch(function(){try{incomingCall.close()}catch(e){}incomingCall=null;setRoomStatus("⚠️ ক্যামেরা/মাইকের অনুমতি পাওয়া যায়নি — কল গ্রহণ করা যায়নি।")});
+});
+$("declineBtn").addEventListener("click",function(){
+ $("callModal").classList.remove("open");
+ if(incomingCall){try{incomingCall.close()}catch(e){}incomingCall=null}
+});
+function endCall(silent){
+ if(call){try{call.close()}catch(e){}call=null}
+ if(localStream){localStream.getTracks().forEach(function(t){t.stop()});localStream=null}
+ $("localVideo").srcObject=null;$("remoteVideo").srcObject=null;showCallUI(false);
+ if(!silent)sysMsg("কল শেষ হয়েছে");
+}
+$("endCallBtn").addEventListener("click",function(){endCall(false);if(conn)setRoomStatus("✅ "+partnerName+" রুমে আছে — চ্যাট ও কল করা যাবে।")});
+$("muteBtn").addEventListener("click",function(){
+ if(!localStream)return;var t=localStream.getAudioTracks()[0];if(!t)return;
+ t.enabled=!t.enabled;$("muteBtn").textContent=t.enabled?"🔇 মাইক বন্ধ":"🎤 মাইক চালু";
+});
+$("camBtn").addEventListener("click",function(){
+ if(!localStream)return;var t=localStream.getVideoTracks()[0];if(!t)return;
+ t.enabled=!t.enabled;$("camBtn").textContent=t.enabled?"📷 ক্যামেরা বন্ধ":"📷 ক্যামেরা চালু";
+});
+$("leaveBtn").addEventListener("click",function(){
+ if(sentInvite&&sb){var inv=sentInvite;sentInvite=null;
+  sb.from("study_invites").update({status:"cancelled"}).eq("id",inv.id).then(function(){},function(){});
+  $("sentInviteStatus").classList.add("hidden");$("cancelInviteRow").classList.add("hidden");renderMembers();}
+ try{if(conn)conn.send({type:"bye"})}catch(e){}
+ endCall(true);
+ try{if(conn)conn.close()}catch(e){}
+ try{if(peer)peer.destroy()}catch(e){}
+ conn=null;peer=null;
+ $("roomPanel").classList.add("hidden");$("invitePanel").classList.add("hidden");$("setupPanel").classList.remove("hidden");
+ $("createBtn").disabled=false;$("joinBtn").disabled=false;setChatEnabled(false);
+ setStatus("রুম ছেড়ে এসেছো। চাইলে নতুন রুম তৈরি করো।");
+});
+window.addEventListener("beforeunload",function(){try{if(conn)conn.send({type:"bye"})}catch(e){}});
+})();
+</script>
+</body></html>
