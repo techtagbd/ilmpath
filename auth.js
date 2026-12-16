@@ -123,6 +123,37 @@
       .then(function () { return clerk; });
   }
 
+  // ---- লগইন নোটিফিকেশন (মালিকের কাছে) -------------------------------------
+  // কেউ লগইন করলে প্রতি session-এ একবার মালিকের private Google Form-এ
+  // নাম/ইমেইল/সময় পাঠানো হয়; মালিকের চেক-ব্যবস্থা সেখান থেকে নোটিফিকেশন
+  // দেয়। ব্যর্থ হলেও লগইন/সাইট কখনো আটকায় না। (privacy.html-এ উল্লেখ আছে)
+  var LOGIN_NOTICE_URL =
+    "https://docs.google.com/forms/d/e/1FAIpQLSeAvpUTOCe9HGywHvXRXoviwvd4Z4J5q82HTdTW2HwUYRqWng/formResponse";
+  function sendLoginNotice() {
+    try {
+      var user = getUser();
+      var session = clerk && clerk.session;
+      if (!user || !session || !session.id) return;
+      var flagKey = "ilmpath_login_notice_" + session.id;
+      if (window.localStorage && localStorage.getItem(flagKey)) return;
+      var email =
+        user.primaryEmailAddress &&
+        user.primaryEmailAddress.emailAddress;
+      var body = new URLSearchParams();
+      body.append("entry.78309435", email || "");
+      body.append("entry.423960756", user.fullName || user.firstName || "");
+      body.append("entry.596704124", user.id || "");
+      body.append("entry.715165198", session.id);
+      body.append("entry.1058004804", window.location.pathname);
+      body.append("entry.1944949523", new Date().toISOString());
+      fetch(LOGIN_NOTICE_URL, { method: "POST", mode: "no-cors", body: body })
+        .then(function () {
+          try { localStorage.setItem(flagKey, "1"); } catch (e) {}
+        })
+        .catch(function () { /* নোটিস ব্যর্থ হলেও সাইট চলবে */ });
+    } catch (e) { /* কখনো লগইন আটকাবে না */ }
+  }
+
   // ---- public API -----------------------------------------------------------
   function init() {
     if (!isConfigured()) {
@@ -135,6 +166,11 @@
           if (user) {
             // প্রথম লগইনে profiles row তৈরি; ব্যর্থ হলেও সাইট চলবে।
             ensureProfile().catch(function () {});
+            sendLoginNotice();
+          }
+          // পেজ লোডের পরে লগইন হলেও নোটিস যাবে (session প্রতি একবার)।
+          if (clerk && clerk.addListener) {
+            clerk.addListener(function () { sendLoginNotice(); });
           }
           return { configured: true, user: user };
         })
