@@ -158,6 +158,10 @@ form.adm input:focus,form.adm select:focus,form.adm textarea:focus{border-color:
 <!-- ===== Students ===== -->
 <section class="panel" id="pStudents">
 <h2 class="sec" style="margin-top:0">👥 শিক্ষার্থী তালিকা</h2>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">
+<button class="btn ghost" type="button" id="studentCsvBtn" disabled>⬇️ শিক্ষার্থী তালিকা CSV (Excel-এ খুলবে)</button>
+</div>
+<div class="msg" id="studentMsg"></div>
 <div id="studentList"><div class="empty">লোড হচ্ছে…</div></div>
 </section>
 </main>
@@ -399,11 +403,14 @@ function renderExams(){
   }).join(''):'<div class="empty">এখনো কোনো পরীক্ষা বানানো হয়নি।</div>';
 }
 function renderStudents(){
+  var csvBtn=$('studentCsvBtn');
   if(mode!=='server'){
+    if(csvBtn)csvBtn.disabled=true;
     $('studentList').innerHTML='<div class="notice">ℹ️ সার্ভার সংযোগ (Supabase + অ্যাডমিন লগইন) ছাড়া শিক্ষার্থী তালিকা দেখা যাবে না। এখানে কোনো নমুনা/ভুয়া শিক্ষার্থী দেখানো হয় না।</div>';
     return;
   }
-  if(students===null){$('studentList').innerHTML='<div class="empty">লোড হচ্ছে…</div>';return}
+  if(students===null){if(csvBtn)csvBtn.disabled=true;$('studentList').innerHTML='<div class="empty">লোড হচ্ছে…</div>';return}
+  if(csvBtn)csvBtn.disabled=!students.length;
   $('studentList').innerHTML=students.length?students.map(function(s){
     return '<div class="item"><div><b>'+esc(s.name||'(নাম নেই)')+'</b>'+
       '<small>'+esc(s.email||'')+(s.role?' · '+esc(s.role):'')+(s.class_year?' · আলিম '+bn(s.class_year):'')+'</small></div></div>';
@@ -656,6 +663,33 @@ document.addEventListener('click',async function(e){
       await deleteRow('exams',attr('data-del-exam'));renderStats();renderExams();
     }
   }catch(err){alert('❌ হয়নি: '+err.message)}
+});
+
+/* ---------- student CSV export (server mode only; data already admin-gated) ---------- */
+function csvCell(v){v=v==null?'':String(v);return /[",\n\r]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}
+function buildStudentsCsv(list){
+  var head=['নাম','ইমেইল','ভূমিকা (role)','আলিম বর্ষ','যোগদানের তারিখ'];
+  var lines=[head.map(csvCell).join(',')];
+  (list||[]).forEach(function(s){
+    var d=s.created_at?new Date(s.created_at):null;
+    var dateStr=(d&&!isNaN(d.getTime()))
+      ?d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)
+      :(s.created_at||'');
+    lines.push([s.name||'',s.email||'',s.role||'',s.class_year||'',dateStr].map(csvCell).join(','));
+  });
+  return '\uFEFF'+lines.join('\r\n')+'\r\n';
+}
+$('studentCsvBtn').addEventListener('click',function(){
+  if(mode!=='server'||!students||!students.length)return;
+  var blob=new Blob([buildStudentsCsv(students)],{type:'text/csv;charset=utf-8'});
+  var url=URL.createObjectURL(blob);
+  var t=new Date();
+  var a=document.createElement('a');
+  a.href=url;
+  a.download='ilmpath-students-'+t.getFullYear()+'-'+('0'+(t.getMonth()+1)).slice(-2)+'-'+('0'+t.getDate()).slice(-2)+'.csv';
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(url)},1000);
+  setMsg('studentMsg','⬇️ '+bn(students.length)+' জন শিক্ষার্থীর তালিকা CSV ডাউনলোড হয়েছে।',true);
 });
 
 /* ---------- draft export / import ---------- */
