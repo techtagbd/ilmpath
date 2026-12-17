@@ -1,12 +1,12 @@
 <!DOCTYPE html><html lang="bn"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>মাহফিল সফল করুন — ফটোকার্ড বানান | IlmPath ইলমপাথ</title>
-<meta name="description" content="খানেকা ও ওয়াজ মাহফিলের ফটোকার্ড নিজের ছবি ও নাম দিয়ে ফ্রিতে বানিয়ে ডাউনলোড করুন — IlmPath ইলমপাথ">
+<title>যেকোনো মাহফিল ফটোকার্ড মেকার | IlmPath ইলমপাথ</title>
+<meta name="description" content="যেকোনো মাহফিলের ফটোকার্ড নিজে বানান — মাহফিলের নাম, তারিখ, স্থান, আয়োজক ও নিজের ছবি-নাম দিয়ে ফ্রিতে ডাউনলোড করুন — IlmPath ইলমপাথ">
 <link rel="canonical" href="https://ilmpath.smdigital.dpdns.org/mahfil.html">
-<meta property="og:type" content="website"><meta property="og:site_name" content="IlmPath ইলমপাথ"><meta property="og:locale" content="bn_BD"><meta property="og:title" content="মাহফিল সফল করুন — ফটোকার্ড বানান | IlmPath ইলমপাথ"><meta property="og:description" content="নিজের ছবি ও নাম দিয়ে মাহফিলের ফটোকার্ড বানিয়ে ডাউনলোড করুন, সম্পূর্ণ ফ্রি।"><meta property="og:url" content="https://ilmpath.smdigital.dpdns.org/mahfil.html"><meta property="og:image" content="https://ilmpath.smdigital.dpdns.org/og.png">
+<meta property="og:type" content="website"><meta property="og:site_name" content="IlmPath ইলমপাথ"><meta property="og:locale" content="bn_BD"><meta property="og:title" content="যেকোনো মাহফিল ফটোকার্ড মেকার | IlmPath ইলমপাথ"><meta property="og:description" content="যেকোনো মাহফিলের জন্য নিজের ছবি ও নাম দিয়ে ফটোকার্ড বানিয়ে ডাউনলোড করুন, সম্পূর্ণ ফ্রি।"><meta property="og:url" content="https://ilmpath.smdigital.dpdns.org/mahfil.html"><meta property="og:image" content="https://ilmpath.smdigital.dpdns.org/og.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="মাহফিল সফল করুন — ফটোকার্ড বানান | IlmPath ইলমপাথ">
-<meta name="twitter:description" content="নিজের ছবি ও নাম দিয়ে মাহফিলের ফটোকার্ড বানিয়ে ডাউনলোড করুন, সম্পূর্ণ ফ্রি।">
+<meta name="twitter:title" content="যেকোনো মাহফিল ফটোকার্ড মেকার | IlmPath ইলমপাথ">
+<meta name="twitter:description" content="যেকোনো মাহফিলের জন্য নিজের ছবি ও নাম দিয়ে ফটোকার্ড বানিয়ে ডাউনলোড করুন, সম্পূর্ণ ফ্রি।">
 <meta name="twitter:image" content="https://ilmpath.smdigital.dpdns.org/og.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><meta name="theme-color" content="#1663ff">
@@ -19,21 +19,30 @@
 .panel{background:#fff;border-radius:18px;padding:18px;box-shadow:0 4px 14px #1663ff14}
 .panel label{display:block;font-weight:700;margin:14px 0 6px;font-size:14px}
 .panel label:first-child{margin-top:0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:420px){.two{grid-template-columns:1fr}}
 .panel input[type=text]{width:100%;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);font:inherit;font-size:16px;outline:none}
 .panel input[type=text]:focus{border-color:var(--blue)}
 .choices{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .choices label{margin:0;border:2px solid var(--line);border-radius:12px;padding:11px;text-align:center;cursor:pointer;font-weight:700}
-.choices input{display:none}
-.choices label:has(input:checked){border-color:var(--blue);background:#eaf1ff;color:var(--blue)}
+.choices input,.themes input{display:none}
+.choices label:has(input:checked){border-color:#0a7a52;background:#e6f4ec;color:#065f46}
+.themes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.themes label{margin:0;border:2px solid var(--line);border-radius:12px;padding:10px 6px;text-align:center;cursor:pointer;font-weight:700;font-size:13px}
+.themes span{display:block;height:22px;border-radius:8px;margin-bottom:6px;border:2px solid #d9b45b}
+.th-emerald span{background:linear-gradient(90deg,#065f46,#032e21)}
+.th-blue span{background:linear-gradient(90deg,#1450a0,#071f45)}
+.th-maroon span{background:linear-gradient(90deg,#7f1d2d,#380a14)}
+.themes label:has(input:checked){border-color:#0a7a52;background:#e6f4ec;color:#065f46}
 .panel input[type=file]{width:100%;padding:12px;border:2px dashed var(--line);border-radius:12px;background:var(--bg);font:inherit;font-size:14px}
-.panel input[type=range]{width:100%;accent-color:var(--blue)}
+.panel input[type=range]{width:100%;accent-color:#0a7a52}
 .hint{font-size:13px;color:var(--mut);margin:6px 0 0;line-height:1.6}
 .btns{display:grid;gap:10px;margin-top:20px}
 .btns button{font:inherit;font-weight:800;border:0;border-radius:14px;padding:15px;cursor:pointer;font-size:16px}
-.dl{background:var(--blue);color:#fff;box-shadow:0 10px 24px #1663ff33}
-.share{background:#f5c542;color:#3a2a00}
+.dl{background:#0a7a52;color:#fff;box-shadow:0 10px 24px #0a7a5233}
+.share{background:#d9b45b;color:#3a2a00}
 .preview{text-align:center}
-.preview canvas{width:min(100%,540px);height:auto;border-radius:16px;box-shadow:0 18px 44px #12233f33;background:#062a4d}
+.preview canvas{width:min(100%,540px);height:auto;border-radius:16px;box-shadow:0 18px 44px #12233f33;background:#032e21}
 .backlink{display:inline-block;margin-top:12px;color:var(--blue);font-weight:700;font-size:14px}
 </style></head><body>
 <header><a class="logo" href="index.html">IlmPath <small>ইলমপাথ</small></a>
@@ -41,24 +50,45 @@
 <a class="keep btn" href="login.html">লগইন</a></nav></header>
 <main class="wrap">
 <section class="hero"><div class="motto">জ্ঞানের পথে, সাফল্যের সাথে।</div>
-<h1>🕌 মাহফিল সফল করুন — <span>ফটোকার্ড বানান</span></h1>
-<p>নিজের ছবি ও নাম দিন, কার্ড তৈরি হয়ে যাবে — তারপর ডাউনলোড করে শেয়ার করুন। সম্পূর্ণ ফ্রি, ছবি কোথাও আপলোড হয় না।</p>
+<h1>🕌 যেকোনো মাহফিল <span>ফটোকার্ড মেকার</span></h1>
+<p>যেকোনো মাহফিলের নাম, তারিখ, স্থান ও আয়োজক লিখুন, নিজের ছবি-নাম দিন — কার্ড তৈরি। সম্পূর্ণ ফ্রি, ছবি কোথাও আপলোড হয় না।</p>
 <a class="backlink" href="index.html">← হোমে ফিরুন</a>
 </section>
 <div class="mgrid">
+
 <section class="panel" aria-label="কার্ডের তথ্য">
+<label for="event">মাহফিলের নাম</label>
+<input type="text" id="event" value="ওয়াজ মাহফিল" placeholder="যেমন: বার্ষিক ওয়াজ মাহফিল" maxlength="80">
+<div class="two">
+<div><label for="date">তারিখ</label>
+<input type="text" id="date" placeholder="যেমন: ২৫ ডিসেম্বর ২০২৬, শুক্রবার" maxlength="70"></div>
+<div><label for="time">সময়</label>
+<input type="text" id="time" placeholder="যেমন: বাদ মাগরিব থেকে" maxlength="70"></div>
+</div>
+<label for="place">স্থান</label>
+<input type="text" id="place" placeholder="যেমন: কেন্দ্রীয় জামে মসজিদ মাঠ, হবিগঞ্জ" maxlength="110">
+<label for="speaker">প্রধান বক্তা / অতিথি (ঐচ্ছিক)</label>
+<input type="text" id="speaker" placeholder="যেমন: প্রধান বক্তা: হযরত মাওলানা …" maxlength="110">
+<label for="organizer">আয়োজনে</label>
+<input type="text" id="organizer" placeholder="যেমন: যুব সমাজ ও এলাকাবাসী" maxlength="110">
 <label for="name">আপনার নাম</label>
 <input type="text" id="name" placeholder="যেমন: মোঃ আব্দুল্লাহ" maxlength="60" autocomplete="name">
 <label for="role">পরিচয় (ঐচ্ছিক)</label>
-<input type="text" id="role" placeholder="যেমন: সদস্য, তালামীযে ইসলামিয়া" maxlength="70">
+<input type="text" id="role" placeholder="যেমন: সদস্য, মাহফিল পরিচালনা কমিটি" maxlength="80">
 <label>নামের উপরে কী লিখবেন?</label>
 <div class="choices">
 <label><input type="radio" name="label" value="সফলতা কামনায়" checked>সফলতা কামনায়</label>
 <label><input type="radio" name="label" value="সৌজন্যে">সৌজন্যে</label>
 </div>
+<label>কার্ডের রঙ</label>
+<div class="themes">
+<label class="th-emerald"><input type="radio" name="theme" value="emerald" checked><span></span>সবুজ-সোনালি</label>
+<label class="th-blue"><input type="radio" name="theme" value="blue"><span></span>নীল</label>
+<label class="th-maroon"><input type="radio" name="theme" value="maroon"><span></span>মেরুন</label>
+</div>
 <label for="photo">আপনার ছবি</label>
 <input type="file" id="photo" accept="image/*">
-<p class="hint">ছবি গোল করে বসবে। ছবি শুধু আপনার ফোনেই থাকে, সার্ভারে যায় না।</p>
+<p class="hint">ছবি বড় গোল করে বসবে, মুখ স্পষ্ট দেখা যাবে। ছবি শুধু আপনার ফোনেই থাকে, সার্ভারে যায় না। খালি রাখা ঘর কার্ডে দেখা যাবে না।</p>
 <label for="zoom">ছবি বড়/ছোট</label>
 <input type="range" id="zoom" min="100" max="260" value="100">
 <label for="yoff">ছবি উপরে/নিচে</label>
@@ -71,135 +101,164 @@
 <section class="preview" aria-label="প্রিভিউ">
 <canvas id="card" width="1080" height="1350"></canvas>
 </section>
+
 </div>
 </main>
 <footer><b style="color:var(--blue)">IlmPath ইলমপাথ</b> — জ্ঞানের পথে, সাফল্যের সাথে।<br>
 <a href="courses.html">কোর্স</a> · <a href="practice.html">প্র্যাকটিস</a> · <a href="resources.html">রিসোর্স</a> · <a href="privacy.html">গোপনীয়তা নীতি</a> · <a href="terms.html">শর্তাবলি</a><br>
 স্বত্বাধিকারী ও প্রতিষ্ঠাতা: <b>সাইদী আহমেদ</b><br>© ২০২৬ IlmPath</footer>
 <nav class="bottomnav"><a href="index.html"><b>🏠</b>হোম</a><a href="courses.html"><b>🎓</b>কোর্স</a><a href="practice.html"><b>✍️</b>প্র্যাকটিস</a><a href="dashboard.html"><b>📊</b>ড্যাশবোর্ড</a><a href="login.html"><b>👤</b>প্রোফাইল</a></nav>
+
 <script>
 (function(){
 "use strict";
 var W=1080,H=1350,cv=document.getElementById("card"),ctx=cv.getContext("2d");
-var nameEl=document.getElementById("name"),roleEl=document.getElementById("role"),photoEl=document.getElementById("photo"),zoomEl=document.getElementById("zoom"),yoffEl=document.getElementById("yoff");
+var BRAND="IlmPath ইলমপাথ";
+var ids=["event","date","time","place","speaker","organizer","name","role","photo","zoom","yoff"],el={};
+ids.forEach(function(id){el[id]=document.getElementById(id);});
 var img=null;
 var SERIF='"Noto Serif Bengali","Hind Siliguri",serif',SANS='"Hind Siliguri","Noto Sans Bengali",sans-serif';
-
+var THEMES={
+ emerald:{bg1:"#032e21",bg2:"#065f46",gold:"#d9b45b",gold2:"#f3d98b",cream:"#fff9ea",ink:"#17402e",soft:"#cdeedd",pill:"#0a7a52"},
+ blue:{bg1:"#071f45",bg2:"#1450a0",gold:"#d9b45b",gold2:"#f3d98b",cream:"#f4f8ff",ink:"#14315e",soft:"#d7e6ff",pill:"#1663c7"},
+ maroon:{bg1:"#380a14",bg2:"#7f1d2d",gold:"#e0b45c",gold2:"#f6dc9a",cream:"#fff6ec",ink:"#571c26",soft:"#f6d9dc",pill:"#9c2b3f"}
+};
 function rr(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();}
 function text(str,x,y,size,color,font,weight,maxW){
   var s=size;ctx.textAlign="center";ctx.textBaseline="middle";
-  do{ctx.font=(weight||700)+" "+s+"px "+(font||SANS);if(!maxW||ctx.measureText(str).width<=maxW)break;s-=2;}while(s>18);
+  do{ctx.font=(weight||700)+" "+s+"px "+(font||SANS);if(!maxW||ctx.measureText(str).width<=maxW)break;s-=2;}while(s>16);
   ctx.fillStyle=color;ctx.fillText(str,x,y);return s;
 }
 function star(cx,cy,r,color){
   ctx.save();ctx.translate(cx,cy);ctx.fillStyle=color;ctx.beginPath();
-  for(var i=0;i<16;i++){var a=Math.PI*i/8,rad=i%2?r*0.45:r;var px=Math.cos(a)*rad,py=Math.sin(a)*rad;i?ctx.lineTo(px,py):ctx.moveTo(px,py);}
+  for(var i=0;i<16;i++){var a=Math.PI*i/8,rad=i%2?r*0.42:r;var px=Math.cos(a)*rad,py=Math.sin(a)*rad;i?ctx.lineTo(px,py):ctx.moveTo(px,py);}
   ctx.closePath();ctx.fill();ctx.restore();
 }
 function wrap(str,maxW,size,font,weight){
   ctx.font=(weight||600)+" "+size+"px "+(font||SANS);
-  var words=str.split(" "),lines=[],line="";
-  words.forEach(function(w){var t=line?line+" "+w:w;if(ctx.measureText(t).width>maxW&&line){lines.push(line);line=w;}else line=t;});
+  var words=String(str).split(/\s+/).filter(Boolean),lines=[],line="";
+  words.forEach(function(w){var t=line?line+" "+w:w;
+    if(ctx.measureText(t).width>maxW&&line){lines.push(line);line=w;}else line=t;});
   if(line)lines.push(line);return lines;
 }
-
+function mosqueSilhouette(color){
+  ctx.save();ctx.fillStyle=color;
+  /* skyline along the bottom edge, inside the border */
+  ctx.fillRect(56,H-56,W-112,56);
+  function dome(cx,w,h){ctx.beginPath();ctx.moveTo(cx-w/2,H-56);ctx.quadraticCurveTo(cx-w/2,H-56-h*0.75,cx,H-56-h);ctx.quadraticCurveTo(cx+w/2,H-56-h*0.75,cx+w/2,H-56);ctx.closePath();ctx.fill();
+    ctx.fillRect(cx-3,H-56-h-26,6,28);ctx.beginPath();ctx.arc(cx,H-56-h-34,8,0,Math.PI*2);ctx.fill();}
+  function minaret(cx,h){ctx.fillRect(cx-13,H-56-h,26,h);ctx.beginPath();ctx.moveTo(cx-22,H-56-h);ctx.lineTo(cx,H-56-h-52);ctx.lineTo(cx+22,H-56-h);ctx.closePath();ctx.fill();
+    ctx.fillRect(cx-20,H-56-h*0.62,40,10);}
+  dome(W/2,340,150);dome(W/2-300,190,95);dome(W/2+300,190,95);
+  minaret(120,215);minaret(W-120,215);
+  ctx.restore();
+}
 function draw(){
-  var name=nameEl.value.trim()||"আপনার নাম";
-  var role=roleEl.value.trim();
+  var th=THEMES[document.querySelector('input[name="theme"]:checked').value]||THEMES.emerald;
+  var eventName=el.event.value.trim()||"ওয়াজ মাহফিল";
+  var name=el.name.value.trim()||"আপনার নাম";
+  var role=el.role.value.trim();
   var label=document.querySelector('input[name="label"]:checked').value;
-  var eventName="খানেকা ও ওয়াজ মাহফিল";
-  var dateTxt="১৬ ডিসেম্বর ২০২৬, বুধবার",timeTxt="বাদ যোহর থেকে মধ্যরাত পর্যন্ত";
-  var placeTxt="বড় ভাকৈর উত্তরপাড়া, মোঃ হুমায়ুন মিয়ার বাড়ি সংলগ্ন",organizer="বাংলাদেশ আনজুমানে তালামীযে ইসলামিয়া, বড় ভাকৈর";
+
+  var info=[];
+  function addInfo(icon,val,prefix){
+    if(!val)return;
+    wrap(icon+" "+(prefix||"")+val,800,37,SANS,700).forEach(function(l){info.push(l);});
+  }
+  addInfo("📅",el.date.value.trim());
+  addInfo("🕰️",el.time.value.trim());
+  addInfo("📍",el.place.value.trim());
+  addInfo("🎙️",el.speaker.value.trim());
+  addInfo("🤲",el.organizer.value.trim(),"আয়োজনে: ");
 
   /* background */
-  var g=ctx.createLinearGradient(0,0,0,H);
-  g.addColorStop(0,"#0b3d91");g.addColorStop(.45,"#075985");g.addColorStop(.78,"#065f46");g.addColorStop(1,"#042f2e");
+  var g=ctx.createLinearGradient(0,0,W,H);
+  g.addColorStop(0,th.bg2);g.addColorStop(.55,th.bg1);g.addColorStop(1,th.bg1);
   ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+  for(var y=110;y<H;y+=150)for(var x=110;x<W;x+=150)star(x+((y/150)%2)*45,y,24,"rgba(255,255,255,0.05)");
+  mosqueSilhouette("rgba(0,0,0,0.28)");
 
-  /* faint geometric stars */
-  for(var y=70;y<H;y+=130)for(var x=70;x<W;x+=130)star(x+((y/130)%2)*40,y,26,"rgba(255,255,255,0.055)");
-
-  /* arch */
-  ctx.beginPath();
-  ctx.moveTo(70,H-40);ctx.lineTo(70,430);
-  ctx.quadraticCurveTo(70,150,W/2,60);
-  ctx.quadraticCurveTo(W-70,150,W-70,430);
-  ctx.lineTo(W-70,H-40);ctx.closePath();
-  ctx.fillStyle="rgba(255,255,255,0.07)";ctx.fill();
-  ctx.lineWidth=5;ctx.strokeStyle="rgba(245,197,66,0.85)";ctx.stroke();
-  ctx.beginPath();
-  ctx.moveTo(92,H-62);ctx.lineTo(92,435);
-  ctx.quadraticCurveTo(92,172,W/2,84);
-  ctx.quadraticCurveTo(W-92,172,W-92,435);
-  ctx.lineTo(W-92,H-62);ctx.closePath();
-  ctx.lineWidth=2;ctx.strokeStyle="rgba(255,255,255,0.35)";ctx.stroke();
+  /* ornamental double border + corners */
+  ctx.lineWidth=6;ctx.strokeStyle=th.gold;rr(34,34,W-68,H-68,36);ctx.stroke();
+  ctx.lineWidth=2;ctx.strokeStyle="rgba(255,255,255,0.45)";rr(52,52,W-104,H-104,28);ctx.stroke();
+  [[86,86],[W-86,86],[86,H-86],[W-86,H-86]].forEach(function(p){star(p[0],p[1],26,th.gold);});
 
   /* crescent + star */
-  ctx.save();ctx.translate(W/2,150);
-  ctx.fillStyle="#f5c542";ctx.beginPath();
-  ctx.arc(0,0,34,0,Math.PI*2);ctx.arc(15,-9,29,0,Math.PI*2);
-  ctx.fill("evenodd");
-  ctx.restore();
-  star(W/2+34,118,15,"#f5c542");
+  ctx.save();ctx.translate(W/2,126);
+  ctx.fillStyle=th.gold2;ctx.beginPath();ctx.arc(0,0,36,0,Math.PI*2);ctx.arc(16,-10,30,0,Math.PI*2);ctx.fill("evenodd");
+  ctx.restore();star(W/2+38,94,15,th.gold2);
 
-  text("আসসালামু আলাইকুম ওয়া রাহমাতুল্লাহ",W/2,222,34,"#dbeafe",SANS,600,860);
-  text("মাহফিল সফল করুন",W/2,292,86,"#f5c542",SERIF,900,900);
-  text(eventName,W/2,382,74,"#ffffff",SERIF,900,920);
+  text("আসসালামু আলাইকুম ওয়া রাহমাতুল্লাহ",W/2,196,33,th.soft,SANS,600,860);
 
-  /* date / place card */
-  rr(150,438,780,150,26);ctx.fillStyle="rgba(255,255,255,0.96)";ctx.fill();
-  if(dateTxt)text("📅 "+dateTxt,W/2,482,42,"#065f46",SANS,700,720);
-  if(timeTxt)text(timeTxt,W/2,530,36,"#0b3d91",SANS,600,720);
-  var place=placeTxt?wrap("📍 "+placeTxt,880,38,SANS,700):[];
-  place.forEach(function(l,i){text(l,W/2,624+i*44,38,"#ffffff",SANS,700,900);});
+  /* event title, up to 2 lines */
+  var titleLines=wrap(eventName,900,80,SERIF,900).slice(0,2);
+  var ty=268;
+  titleLines.forEach(function(l,i){text(l,W/2,ty+i*86,80,"#ffffff",SERIF,900,920);});
+  var cursor=ty+titleLines.length*86-30;
 
+  /* invitation pill */
+  var pillTxt="মাহফিল সফল করুন — সকলের দাওয়াত রইল";
+  ctx.font="700 34px "+SANS;var pw=Math.min(860,ctx.measureText(pillTxt).width+72);
+  rr(W/2-pw/2,cursor,pw,56,28);ctx.fillStyle=th.pill;ctx.fill();
+  ctx.lineWidth=2;ctx.strokeStyle=th.gold;ctx.stroke();
+  text(pillTxt,W/2,cursor+29,34,"#ffffff",SANS,700,pw-40);
+  cursor+=56;
 
-  /* user photo (round) */
-  var cx=W/2,cy=880,r=185;
+  /* info cream box (only when there is info) */
+  if(info.length){
+    var boxH=info.length*48+38;
+    rr(110,cursor+22,W-220,boxH,26);ctx.fillStyle=th.cream;ctx.fill();
+    ctx.lineWidth=3;ctx.strokeStyle=th.gold;ctx.stroke();
+    info.forEach(function(l,i){text(l,W/2,cursor+22+boxH/2+(i-(info.length-1)/2)*48,37,th.ink,SANS,700,820);});
+    cursor+=22+boxH;
+  }
+
+  /* photo + name block, sized to the space left (no ugly gaps) */
+  var footerY=H-92;
+  var nameBlockH=118+(role?50:0);
+  var avail=footerY-18-(cursor+26)-nameBlockH;
+  var r=Math.max(128,Math.min(185,avail/2));
+  var cy=cursor+26+r+Math.max(0,(avail-r*2)/2);
+  var cx=W/2;
   ctx.save();
-  ctx.beginPath();ctx.arc(cx,cy,r+9,0,Math.PI*2);ctx.fillStyle="#f5c542";ctx.fill();
-  ctx.beginPath();ctx.arc(cx,cy,r+3,0,Math.PI*2);ctx.fillStyle="#ffffff";ctx.fill();
+  ctx.beginPath();ctx.arc(cx,cy,r+11,0,Math.PI*2);ctx.fillStyle=th.gold;ctx.fill();
+  ctx.beginPath();ctx.arc(cx,cy,r+4,0,Math.PI*2);ctx.fillStyle=th.cream;ctx.fill();
   ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.clip();
   if(img){
-    var zoom=Number(zoomEl.value)/100,base=Math.max((r*2)/img.width,(r*2)/img.height)*zoom;
+    var zoom=Number(el.zoom.value)/100,base=Math.max((r*2)/img.width,(r*2)/img.height)*zoom;
     var dw=img.width*base,dh=img.height*base;
-    var dy=cy-dh/2+Number(yoffEl.value)/100*r;
+    var dy=cy-dh/2+Number(el.yoff.value)/100*r;
     ctx.drawImage(img,cx-dw/2,dy,dw,dh);
   }else{
     var pg=ctx.createLinearGradient(cx-r,cy-r,cx+r,cy+r);
-    pg.addColorStop(0,"#0ea5e9");pg.addColorStop(1,"#059669");
+    pg.addColorStop(0,th.bg2);pg.addColorStop(1,th.bg1);
     ctx.fillStyle=pg;ctx.fillRect(cx-r,cy-r,r*2,r*2);
-    text("👤",cx,cy-30,160,"#ffffff",SANS,400);
-    text("আপনার ছবি",cx,cy+95,44,"#ffffff",SANS,700);
+    text("👤",cx,cy-28,150,"#ffffff",SANS,400);
+    text("আপনার ছবি",cx,cy+88,42,"#ffffff",SANS,700);
   }
   ctx.restore();
 
-  /* label + name */
-  text(label,W/2,1102,42,"#f5c542",SANS,700,860);
-  text(name,W/2,1158,66,"#ffffff",SERIF,900,900);
-  if(role)text(role,W/2,1208,34,"#dbeafe",SANS,600,880);
+  var ly=cy+r+42;
+  text(label,W/2,ly,40,th.gold2,SANS,700,860);
+  text(name,W/2,ly+58,64,"#ffffff",SERIF,900,900);
+  if(role)text(role,W/2,ly+110,33,th.soft,SANS,600,880);
 
-  var gy=role?1252:1236;
-  ctx.strokeStyle="rgba(245,197,66,0.7)";ctx.lineWidth=2;
-  ctx.beginPath();ctx.moveTo(240,gy-32);ctx.lineTo(840,gy-32);ctx.stroke();
-  if(organizer)text("আয়োজনে: "+organizer,W/2,gy,34,"#ffe9a8",SANS,700,920);
-  text("IlmPath ইলমপাথ • ফ্রি ফটোকার্ড",W/2,H-34,26,"rgba(255,255,255,0.75)",SANS,600,700);
+  text(BRAND+" • ফ্রি ফটোকার্ড",W/2,footerY,25,"rgba(255,255,255,0.85)",SANS,600,700);
 }
 
-[nameEl,roleEl,zoomEl,yoffEl].forEach(function(el){el.addEventListener("input",draw);});
-document.querySelectorAll('input[name="label"]').forEach(function(el){el.addEventListener("change",draw);});
-photoEl.addEventListener("change",function(){
-  var f=photoEl.files&&photoEl.files[0];if(!f)return;
+["event","date","time","place","speaker","organizer","name","role","zoom","yoff"].forEach(function(id){el[id].addEventListener("input",draw);});
+document.querySelectorAll('input[name="label"],input[name="theme"]').forEach(function(r){r.addEventListener("change",draw);});
+el.photo.addEventListener("change",function(){
+  var f=el.photo.files&&el.photo.files[0];if(!f)return;
   var url=URL.createObjectURL(f),im=new Image();
   im.onload=function(){img=im;draw();};
   im.src=url;
 });
-
-function fileName(ext){
-  var n=(nameEl.value.trim()||"mahfil").replace(/[\\/:*?"<>|]+/g,"").trim()||"mahfil";
-  return "mahfil-photocard-"+n+"."+(ext||"png");
+function fileName(){
+  var n=(el.name.value.trim()||"mahfil").replace(/[\\/:*?"<>|]+/g,"").trim()||"mahfil";
+  return "mahfil-photocard-"+n+".png";
 }
-document.getElementById("download").addEventListener("click",function(){
+function savePng(){
   draw();
   cv.toBlob(function(b){
     if(!b)return;
@@ -207,25 +266,23 @@ document.getElementById("download").addEventListener("click",function(){
     a.href=URL.createObjectURL(b);a.download=fileName();a.click();
     setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
   },"image/png");
-});
+}
+document.getElementById("download").addEventListener("click",savePng);
 document.getElementById("share").addEventListener("click",function(){
   draw();
   cv.toBlob(function(b){
     if(!b)return;
     var file=new File([b],fileName(),{type:"image/png"});
+    var ev=el.event.value.trim()||"ওয়াজ মাহফিল";
     if(navigator.canShare&&navigator.canShare({files:[file]})){
-      navigator.share({files:[file],title:"মাহফিল সফল করুন",text:"খানেকা ও ওয়াজ মাহফিল সফল করুন 🕌"}).catch(function(){});
-    }else{
-      var a=document.createElement("a");
-      a.href=URL.createObjectURL(b);a.download=fileName();a.click();
-      setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
-    }
+      navigator.share({files:[file],title:"যেকোনো মাহফিল ফটোকার্ড মেকার",text:ev+" সফল করুন 🕌"}).catch(function(){});
+    }else savePng();
   },"image/png");
 });
-
 draw();
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(draw);
 })();
 </script>
+
 <script src="owner-popup.js"></script>
 </body></html>
