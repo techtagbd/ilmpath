@@ -195,7 +195,8 @@ function render(){
     .sort(function(a,b){return b.missed-a.missed}).slice(0,10);
   var weakHtml='<h2 class="sec">🎯 দুর্বল টপিক</h2>'+(weak.length
     ?'<div class="weak">এই টপিকগুলোতে সবচেয়ে বেশি ভুল হয়েছে — এগুলো আগে ঝালাই করো:<br>'+
-      weak.map(function(w){return '• <b>'+esc(w.subject)+'</b> — '+esc(w.topic)+' (মোট '+bn(w.missed)+'টি ভুল)'}).join('<br>')+
+      weak.map(function(w){return '• <b>'+esc(w.subject)+'</b> — '+esc(w.topic)+' (মোট '+bn(w.missed)+'টি ভুল) '+
+        '<a href="exam-center.html?mode=chapter&amp;subject='+encodeURIComponent(w.subject)+'&amp;chapter='+encodeURIComponent(w.topic)+'" style="color:var(--blue);font-weight:700">📖 এই অধ্যায়ের টেস্ট দাও</a>'}).join('<br>')+
       '<div style="margin-top:10px"><a class="btn ghost" href="practice.html">✍️ প্র্যাকটিসে যাও</a></div></div>'
     :(attempts.some(function(a){return a.fromServer})&&!attempts.some(function(a){return !a.fromServer})
       ?'<div class="notice">ℹ️ সার্ভারের ফলাফলে টপিকভিত্তিক ভুলের হিসাব থাকে না — দুর্বল টপিক দেখতে এই ব্রাউজারে অনুশীলনী পরীক্ষা দাও।</div>'

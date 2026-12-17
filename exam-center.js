@@ -244,6 +244,22 @@
     }
     if ($('chSubjectSel')) {
       fillChapters();
+      // Deep link from results.html weak topics:
+      // exam-center.html?mode=chapter&subject=...&chapter=...
+      // Only values that exist in the question bank are applied.
+      try {
+        var params = new URLSearchParams(window.location.search);
+        var wantSubject = params.get('subject'), wantChapter = params.get('chapter');
+        if (params.get('mode') === 'chapter' && wantSubject && subjects.indexOf(wantSubject) >= 0) {
+          $('chSubjectSel').value = wantSubject;
+          fillChapters();
+          if (wantChapter && chaptersOf(wantSubject).indexOf(wantChapter) >= 0) {
+            $('chapterSel').value = wantChapter;
+            chapterInfo();
+          }
+          $('chSubjectSel').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+      } catch (e) {}
       $('chSubjectSel').addEventListener('change', fillChapters);
       $('chapterSel').addEventListener('change', chapterInfo);
       $('difficultySel').addEventListener('change', chapterInfo);
