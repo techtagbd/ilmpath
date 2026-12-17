@@ -21,7 +21,7 @@
 <button class="chip" data-course-filter="started" aria-pressed="false">▶️ শুরু করা কোর্স</button>
 </div><input class="search" id="courseSearch" name="course-search" autocomplete="off" enterkeyhint="search" type="search" aria-label="কোর্স বা শিক্ষক খুঁজো" placeholder="🔍 শিক্ষক বা কোর্স খুঁজো… যেমন: তানভীর, সরফ" style="margin:0 0 8px"><div class="sortrow"><label for="courseSort" style="font-size:13px;font-weight:700">সাজাও:</label><select id="courseSort" aria-label="কোর্স সাজানোর ধরন"><option value="default">বিষয় অনুযায়ী (স্বাভাবিক)</option><option value="lessons-desc">বেশি ক্লাস আগে</option><option value="lessons-asc">কম ক্লাস আগে</option><option value="title">নাম অনুযায়ী (অ–হ)</option></select><p class="course-count" id="courseCount" aria-live="polite"></p></div></div>
 <p class="empty" id="courseNone" style="display:none">কোনো কোর্স মিললো না — অন্য নামে খুঁজে দেখো।<br><button class="chip" id="courseReset" type="button" style="margin-top:12px">↺ খোঁজ ও ফিল্টার রিসেট করো</button></p><div id="list"></div></main>
-<script src="courses-data.js"></script><script src="features.js"></script><script src="drive-notes.js"></script><script>
+<script src="courses-data.js?v=55"></script><script src="features.js"></script><script src="drive-notes.js"></script><script>
 (function(){
  var courses=window.ILMPATH_COURSES||[];
  var groups=(window.ILMPATH_SUBJECTS||[]).slice();
@@ -40,7 +40,7 @@
    var note=c.notePdf||(['quran','hadith','arabic1','arabic2','fiqh','english','bangla','ict'].indexOf(s.slug)>-1?('notes/'+s.slug+'.pdf'):'');
    return '<div class="ccard" data-paid="'+(paid?'1':'0')+'" data-started="'+(p.done>0?'1':'0')+'" data-lessons="'+c.lessons.length+'" data-title="'+Ilm.esc(c.title.toLowerCase())+'" data-category="'+Ilm.esc(Ilm.categoryOf(c))+'" data-search="'+Ilm.esc((c.title+' '+c.teacher+' '+c.channel+' '+s.name+' '+Ilm.categoryLabel(c)).toLowerCase())+'"><h3 style="font-size:16px;line-height:1.6">'+Ilm.esc(c.title)+'</h3>'+
    '<p style="color:var(--mut);font-size:13px;line-height:1.7;margin:8px 0">👨‍🏫 '+Ilm.esc(c.teacher)+'<br>'+Ilm.esc(c.channel)+' · '+Ilm.bn(c.lessons.length)+'টি ক্লাস'+
-      ((c.teacher||'').toLowerCase().indexOf('siddique mohsin')>-1?' <span class="tag" style="background:#fff3cd;color:#7a5200">⭐ প্রাধান্য প্রাপ্ত স্যার</span>':'')+
+   ((c.teacher||'').toLowerCase().indexOf('siddique mohsin')>-1?' <span class="tag" style="background:#fff3cd;color:#7a5200">⭐ প্রাধান্য প্রাপ্ত স্যার</span>':'')+
    (c.lessons.length<=2?' <span class="tag">সংক্ষিপ্ত ক্লাস</span>':'')+
    ' <span class="tag">'+Ilm.esc(Ilm.categoryLabel(c))+'</span>'+
    (paid?' <span class="tag" style="background:#ffe4e0;color:#8a1c00">Premium '+Ilm.bn(c.price||0)+'৳</span>':' <span class="tag" style="background:#e6f7ee;color:#066b3c">ফ্রি</span>')+
