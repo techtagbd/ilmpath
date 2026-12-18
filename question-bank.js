@@ -2,6 +2,7 @@
 // Structure: {id, subject, topic, chapter, difficulty (সহজ/মাঝারি/কঠিন), marks, question, options[4], answer (0-3), explanation}
 // chapter = বিষয়ভিত্তিক অধ্যায়/টপিক ট্যাগ (সিলেবাস অনুযায়ী); নিশ্চিত না হলে 'সাধারণ'।
 // q001-q064: existing IlmPath practice MCQs. q065-q096: নতুন মৌলিক প্রশ্ন, AI-সহায়তায় তৈরি খসড়া, যাচাই সাপেক্ষে (2026-12-15)।
+// q113-q120: নতুন মৌলিক প্রশ্ন, AI-সহায়তায় তৈরি খসড়া, শিক্ষক যাচাই সাপেক্ষে (2026-12-18)।
 // Used by: exam-center.html (Exam Center), practice.html (MCQ practice).
 window.ILMPATH_QUESTION_BANK = [
  {
@@ -1907,5 +1908,141 @@ window.ILMPATH_QUESTION_BANK = [
  ],
  "answer": 1,
  "explanation": "i-এর মান 0, 2, 4 — মোট 3 বার; এরপর i=6 হলে শর্ত মিথ্যা।"
+},
+{
+ "id": "q113",
+ "subject": "আল-কুরআন",
+ "topic": "ওহি ও নাজিল",
+ "chapter": "ওহি ও নাজিল",
+ "difficulty": "মাঝারি",
+ "marks": 1,
+ "question": "সর্বপ্রথম ওহিতে সূরা আল-আলাকের কয়টি আয়াত নাজিল হয়েছিল?",
+ "options": [
+  "৩টি",
+  "৫টি",
+  "৭টি",
+  "১০টি"
+ ],
+ "answer": 1,
+ "explanation": "প্রথম ওহিতে সূরা আল-আলাকের প্রথম ৫টি আয়াত নাজিল হয় (৯৬:১–৫)।"
+},
+{
+ "id": "q114",
+ "subject": "আল-হাদিস",
+ "topic": "হাদিসের শিক্ষা",
+ "chapter": "হাদিসের শিক্ষা",
+ "difficulty": "মাঝারি",
+ "marks": 1,
+ "question": "\"তোমাদের কেউ পূর্ণ মুমিন হতে পারবে না, যতক্ষণ না সে নিজের জন্য যা ভালোবাসে তা তার ভাইয়ের জন্যও ভালোবাসে\" — হাদিসটির বর্ণনাকারী সাহাবি কে?",
+ "options": [
+  "আবু হুরায়রা (রা.)",
+  "আনাস ইবনে মালিক (রা.)",
+  "আব্দুল্লাহ ইবনে উমর (রা.)",
+  "আয়েশা (রা.)"
+ ],
+ "answer": 1,
+ "explanation": "হাদিসটি আনাস ইবনে মালিক (রা.) থেকে বর্ণিত; সহিহ বুখারি ও মুসলিমে রয়েছে।"
+},
+{
+ "id": "q115",
+ "subject": "আরবি ১ম",
+ "topic": "সাহিত্যিক পরিচিতি",
+ "chapter": "সাহিত্যিক পরিচিতি",
+ "difficulty": "মাঝারি",
+ "marks": 1,
+ "question": "كِتَابُ الْحَيَوَانِ (কিতাবুল হায়াওয়ান) গ্রন্থের লেখক কে?",
+ "options": [
+  "আল-জাহিয",
+  "ইবনে খালদুন",
+  "আল-মুতানাব্বি",
+  "হাসসান ইবনে সাবিত"
+ ],
+ "answer": 0,
+ "explanation": "কিতাবুল হায়াওয়ান আব্বাসীয় যুগের সাহিত্যিক আল-জাহিযের বিখ্যাত গ্রন্থ।"
+},
+{
+ "id": "q116",
+ "subject": "আরবি ২য়",
+ "topic": "নাহু: হরফ",
+ "chapter": "নাহু: হরফ",
+ "difficulty": "মাঝারি",
+ "marks": 1,
+ "question": "لَنْ يَكْتُبَ বাক্যে لَنْ মুদারি ক্রিয়ায় কী আমল করে?",
+ "options": [
+  "মারফু করে",
+  "মানসুব করে ও ভবিষ্যৎ অস্বীকার বোঝায়",
+  "মাজযুম করে",
+  "কোনো পরিবর্তন করে না"
+ ],
+ "answer": 1,
+ "explanation": "لَنْ হরফে নাসব; মুদারিকে মানসুব করে এবং ভবিষ্যতে কাজটি না হওয়ার অর্থ দেয়।"
+},
+{
+ "id": "q117",
+ "subject": "ফিকহ",
+ "topic": "হজ",
+ "chapter": "হজ",
+ "difficulty": "মাঝারি",
+ "marks": 1,
+ "question": "হজে সাফা ও মারওয়ার মধ্যে সাঈ মোট কতবার করতে হয়?",
+ "options": [
+  "৩ বার",
+  "৫ বার",
+  "৭ বার",
+  "৯ বার"
+ ],
+ "answer": 2,
+ "explanation": "সাফা থেকে শুরু করে মারওয়ায় শেষ — মোট ৭ বার সাঈ করতে হয়।"
+},
+{
+ "id": "q118",
+ "subject": "ইংরেজি",
+ "topic": "Narration",
+ "chapter": "Narration",
+ "difficulty": "মাঝারি",
+ "marks": 1,
+ "question": "He said to me, \"Where do you live?\" — indirect speech কোনটি?",
+ "options": [
+  "He asked me where do I live.",
+  "He asked me where I lived.",
+  "He told me where I live.",
+  "He asked me where did I live."
+ ],
+ "answer": 1,
+ "explanation": "Wh-question-এর indirect speech-এ asked + wh-word + subject + verb (past) হয়: where I lived."
+},
+{
+ "id": "q119",
+ "subject": "বাংলা",
+ "topic": "কারক",
+ "chapter": "কারক",
+ "difficulty": "মাঝারি",
+ "marks": 1,
+ "question": "'গাছ থেকে পাতা পড়ে' — এখানে 'গাছ থেকে' কোন কারক?",
+ "options": [
+  "কর্তৃকারক",
+  "কর্মকারক",
+  "অপাদান কারক",
+  "অধিকরণ কারক"
+ ],
+ "answer": 2,
+ "explanation": "যা থেকে কোনো কিছু বিচ্ছিন্ন হয় বা পড়ে, তা অপাদান কারক।"
+},
+{
+ "id": "q120",
+ "subject": "ICT",
+ "topic": "নেটওয়ার্ক",
+ "chapter": "নেটওয়ার্ক",
+ "difficulty": "মাঝারি",
+ "marks": 1,
+ "question": "ডোমেইন নামকে IP address-এ রূপান্তর করে কোনটি?",
+ "options": [
+  "HTTP",
+  "DNS",
+  "FTP",
+  "SMTP"
+ ],
+ "answer": 1,
+ "explanation": "DNS (Domain Name System) ডোমেইন নামকে সংশ্লিষ্ট IP address-এ রূপান্তর করে।"
 }
 ];
