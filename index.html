@@ -18,6 +18,13 @@ button,.btn,a.btn{background:#1865f2!important;color:#fff!important;border:0!imp
 a{color:#1865f2}
 input,select,textarea{background:rgba(255,255,255,.7)!important;color:#0b3d91!important;border:1px solid rgba(11,61,145,.2)!important;border-radius:14px!important}
 footer{background:transparent!important;color:#33587f!important}
+</style><style id="aurora-anim">
+body{background:linear-gradient(115deg,#dbeafe,#e0f2fe,#ede9fe,#dbeafe)!important;background-size:280% 280%!important;background-attachment:fixed!important;animation:auroraShift 18s ease infinite}
+@keyframes auroraShift{0%,100%{background-position:0% 40%}50%{background-position:100% 60%}}
+.card{animation:auroraFloat 6s ease-in-out infinite}
+.card:nth-child(3n+2){animation-delay:1.2s}.card:nth-child(3n){animation-delay:2.4s}
+@keyframes auroraFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@media (prefers-reduced-motion:reduce){body,.card{animation:none!important}}
 </style></head><body>
 <a class="skip-link" href="#main">মূল অংশে যাও</a>
 <header><a class="logo" href="index.html">IlmPath <small>ইলমপাথ</small></a>
