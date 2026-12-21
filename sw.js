@@ -4,7 +4,7 @@
 // (47 courses/64 MCQ) because background refresh was not kept alive with
 // waitUntil and cache keys kept query strings. Pages and data files are now
 // network-first when online; cache is only the offline fallback.
-const CACHE_VERSION = 'ilmpath-v29'; // v28 (2026-12-20): question bank 128→136. // v27 (2026-12-19): question bank 120→128. // v26 (2026-12-19): courses 100→103. // v25 (2026-12-18): question bank 112→120. // v23 (2026-12-17): course 55 HTML5 added, force cache refresh // v19 (2026-12-16): Siddique Mohsin Patwary pinned first in English + dashboard card; network-first unchanged
+const CACHE_VERSION = 'ilmpath-v30'; // v30 (2026-12-21): question bank 136→144. // v29 (2026-12-21): ICT ch3 + English passage courses. // v28 (2026-12-20): question bank 128→136. // v27 (2026-12-19): question bank 120→128. // v26 (2026-12-19): courses 100→103. // v25 (2026-12-18): question bank 112→120. // v23 (2026-12-17): course 55 HTML5 added, force cache refresh // v19 (2026-12-16): Siddique Mohsin Patwary pinned first in English + dashboard card; network-first unchanged
 const CORE = [
   './',
   './index.html',
