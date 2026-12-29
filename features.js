@@ -151,5 +151,5 @@
     isPaid: isPaid, categoryOf: categoryOf, categoryLabel: categoryLabel, progress: progress,
     unlocked: unlocked, tryUnlock: tryUnlock, sha256Hex: sha256Hex,
     touchActivity: touchActivity, streak: streak, practiceStats: practiceStats, totals: totals,
-    PAY: { bkash: '01567471920', nagad: '01330166146', telegram: 'https://t.me/museaihelper_bot' } };
+    PAY: { bkash: '01576471920', nagad: '01330166146', telegram: 'https://t.me/SMDigitalMarketBot' } };
 })();
