@@ -135,14 +135,8 @@ btn.addEventListener('click',clear);update();})();
 <script src="config.js"></script><script src="auth.js"></script>
 <script src="owner-popup.js"></script>
 <div style="position:fixed;right:8px;top:64px;z-index:99;background:linear-gradient(135deg,#0b3d91,#1976d2);border-radius:14px;box-shadow:0 6px 18px rgba(11,61,145,.35);padding:3px 5px;display:flex;gap:4px;align-items:center">
-<button id="ilmGojolBtn" style="background:#fff;color:#0b3d91;border:0;border-radius:99px;padding:4px 10px;font-size:12px;font-weight:700">🕌 গজল</button>
-<button id="ilmGojolNext" style="background:rgba(255,255,255,.2);color:#fff;border:0;border-radius:99px;padding:3px 6px;font-size:11px">পরেরটা</button></div>
-<audio id="ilmGojolAudio" loop preload="none"></audio>
-<script>
-var itracks=['/gojol-khodar-preme.mp3','/gojol-ami-jodi.mp3'],iti=0,ia=document.getElementById('ilmGojolAudio'),ib=document.getElementById('ilmGojolBtn');
-ib.onclick=function(){if(ia.paused){ia.src=itracks[iti];ia.play();ib.textContent='⏸️ থামান'}else{ia.pause();ib.textContent='🕌 গজল'}};
-document.getElementById('ilmGojolNext').onclick=function(){iti=(iti+1)%itracks.length;ia.src=itracks[iti];ia.play();ib.textContent='⏸️ থামান'};
-</script><script id="glass-break">
+<a href="https://github.com/techtagbd/ilmpath/releases/download/v1.0.0/IlmPath-v1.0.0.apk" style="background:#fff;color:#0b3d91;border:0;border-radius:99px;padding:4px 10px;font-size:12px;font-weight:700;text-decoration:none;white-space:nowrap">📱 App Download করুন</a></div>
+<script id="glass-break">
 document.addEventListener('click',function(e){
  var c=document.createElement('canvas');c.width=innerWidth;c.height=innerHeight;
  c.style.cssText='position:fixed;inset:0;pointer-events:none;z-index:99998';document.body.appendChild(c);
