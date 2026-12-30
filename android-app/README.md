@@ -4,7 +4,8 @@ IlmPath ওয়েবসাইটের (https://ilmpath.smdigital.dpdns.org) 
 অ্যাপ খুললেই লাইভ সাইট লোড হয় — কোর্স, login, Premium সব ওয়েবসাইটের মতোই কাজ করে।
 
 - Package: `org.smdigital.ilmpath`
-- Version: `1.0.0` (versionCode 1)
+- Version: `1.0.1` (versionCode 2)
+- App icon: IlmPath মূল লোগো (নেভি-হলুদ গোল খোলা-বই), ওয়েবসাইটের লোগোর সঙ্গে একই
 
 ## Auto / force update
 
