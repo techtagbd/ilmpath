@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Open book with a light above it, IlmPath blue/white/gold. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M54,38 C46,31 34,29 24,32 L24,74 C34,71 46,73 54,80 C62,73 74,71 84,74 L84,32 C74,29 62,31 54,38 Z" />
+    <path
+        android:fillColor="#1865f2"
+        android:pathData="M54,42 C47,36 37,34 29,36 L29,69 C37,67 47,69 54,74 C61,69 71,67 79,69 L79,36 C71,34 61,36 54,42 Z" />
+    <path
+        android:fillColor="#FFC107"
+        android:pathData="M54,14 L57,23 L66,23 L59,29 L61,38 L54,32 L47,38 L49,29 L42,23 L51,23 Z" />
+</vector>

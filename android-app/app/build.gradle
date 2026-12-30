@@ -1,0 +1,42 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'org.smdigital.ilmpath'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'org.smdigital.ilmpath'
+        minSdk 24
+        targetSdk 34
+        // Bump BOTH of these for every new GitHub release (tag vX.Y.Z must match versionName).
+        versionCode 1
+        versionName '1.0.0'
+    }
+
+    signingConfigs {
+        release {
+            // Keystore is decoded from release-keystore.p12.b64 by the GitHub Actions workflow.
+            // This is a public sideload signing key (not for Play Store): it only guarantees
+            // that update APKs can install over older ones with the same signature.
+            storeFile file('../release-keystore.p12')
+            storePassword 'ilmpath-release'
+            keyAlias 'ilmpath'
+            keyPassword 'ilmpath-release'
+            storeType 'PKCS12'
+        }
+    }
+
+    buildTypes {
+        release {
+            signingConfig signingConfigs.release
+            minifyEnabled false
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
